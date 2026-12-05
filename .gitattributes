@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Preserve historical snapshot bytes and whitespace; validate target code normally.
+referensi/koswata/** -text -whitespace

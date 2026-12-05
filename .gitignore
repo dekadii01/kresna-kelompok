@@ -1,0 +1,26 @@
+# Cache, build, database, dan file lokal semua aplikasi
+**/.dart_tool/
+**/build/
+**/.pub/
+**/.pub-cache/
+**/.flutter-plugins-dependencies
+**/coverage/
+**/.gradle/
+**/local.properties
+**/key.properties
+**/*.jks
+**/*.keystore
+**/*.apk
+**/*.aab
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+*.tmp
+**/.idea/
+**/*.iml
+.DS_Store
+Thumbs.db
