@@ -28,7 +28,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | B5 | Bima | Deposit manual | Berjalan — menunggu R1, R4, R7, B2, A2 | `codex/bima/b5-deposit` (berantai dari B3, belum PR) | Bagian mandiri: model/status deposit, batas kumulatif diterima/dikembalikan, kolom check-in dari snapshot, kolom schema untuk `penghuni` dan kontrak DAO; commit `b5fe6e3`; 13 tes domain; CI [run 48506136941](https://github.com/dekadii01/kresna-kelompok/actions/runs/48506136941) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B6 | Bima | Perpanjangan | Berjalan — menunggu R1, R4, R5, R7, A2 | `codex/bima/b6-perpanjangan` (berantai dari B5, belum PR) | Bagian mandiri: model `SewaLanjutan` bersama B6/B7, penawaran/input perpanjangan dengan harga terkunci, keputusan pemilik, tagihan tambahan tanpa mengubah tagihan lama, DDL dan kontrak DAO; commit `d460116`; 19 tes domain; CI [run 48507156882](https://github.com/dekadii01/kresna-kelompok/actions/runs/48507156882) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B7 | Bima | Pengajuan keluar | Berjalan — menunggu R1, R4, R5, R7, A2 | `codex/bima/b7-keluar` (berantai dari B6, belum PR) | Bagian mandiri: input rencana keluar, guard penarikan terhadap reservasi berikutnya, keputusan tanpa mengosongkan kamar, konfirmasi check-out aktual dan penutupan pengajuan untuk `checkoutIn`; commit `5945e98`; 14 tes domain; CI [run 48507820501](https://github.com/dekadii01/kresna-kelompok/actions/runs/48507820501) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
-| B8 | Bima | Kos Saya/dashboard pemilik | Berjalan — menunggu R1–R5, A1, A2, A7 | `codex/bima/b8-kos-saya-dashboard` (berantai dari B2, belum PR) | Bagian mandiri: ringkasan dashboard pemilik dari model B1–B7, mode dan empty state Kos Saya, ringkasan hunian aktif; 11 tes domain lulus di harness Dart lokal; bukti CI dicatat setelah push. |
+| B8 | Bima | Kos Saya/dashboard pemilik | Berjalan — menunggu R1–R5, A1, A2, A7 | `codex/bima/b8-kos-saya-dashboard` (berantai dari B2, belum PR) | Bagian mandiri: ringkasan dashboard pemilik dari model B1–B7, mode dan empty state Kos Saya, ringkasan hunian aktif; commit `53cf3a5`; 11 tes domain; CI [run 48515561708](https://github.com/dekadii01/kresna-kelompok/actions/runs/48515561708) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 
 ## Catatan integrasi
 
@@ -195,7 +195,7 @@ Branch `codex/bima/b8-kos-saya-dashboard` dibuat **berantai dari `codex/bima/b2-
 
 Adaptasi referensi: `OwnerDashboard`, `PembayaranDao.dashboard`, `pages/pemilik/dashboard_pemilik_page.dart` dan `pages/penghuni/kos_saya_page.dart`, ditulis ulang tanpa import dari referensi.
 
-Validasi lokal: 140 tes domain (B1 29 + B4 24 + B3 18 + B5 13 + B6 19 + B7 14 + B2 12 + B8 11) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih.
+Validasi lokal: 140 tes domain (B1 29 + B4 24 + B3 18 + B5 13 + B6 19 + B7 14 + B2 12 + B8 11) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih. Commit `53cf3a5` lulus CI GitHub Actions [run 48515561708](https://github.com/dekadii01/kresna-kelompok/actions/runs/48515561708): format, verifikasi referensi, `flutter analyze --fatal-infos`, dan `flutter test` (Flutter 3.47.2).
 
 Belum terhubung (B8 belum selesai):
 
