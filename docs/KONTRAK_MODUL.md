@@ -35,6 +35,20 @@ Referensi schema akhir ada pada `referensi/koswata/flutter_app/lib/database/db_h
 
 Nama dan parameter lengkap mengikuti referensi. Jika perlu merapikan pemisahan file, pertahankan perilaku dan dokumentasikan perubahan signature. Jangan mengimpor implementasi langsung dari folder referensi atau menggandakan logic lintas DAO agar cepat compile.
 
+## Kontrak B1 yang sudah tersedia (branch `codex/bima/b1-reservasi`)
+
+Dicatat 10 Desember 2026 oleh Bima. Belum di `main`; signature dapat dipakai untuk merancang UI/DAO.
+
+| API | Lokasi | Catatan untuk pemakai |
+| --- | --- | --- |
+| `PengajuanStatus.menunggu/diterima/ditolak/dibatalkan` (+ turunan `check_in`, `tidak_datang`), `label`, `derive`, `isOpen` | `lib/models/pengajuan.dart` | Kolom `status` hanya menyimpan empat nilai; check-in = `diterima` + `penghuni_id`, tidak datang = `tidak_datang = 1`. |
+| `SnapshotSewa(hargaBulanan, deposit, listrik, air)`, `sewaDasar`, `totalAwal`, `Utilitas` | `lib/models/pengajuan.dart` | Snapshot pada baris `pengajuan` (`harga_sewa`, `deposit`, `listrik`, `air`). R3 cukup menyediakan nilai kamar terkini; B1 membandingkan dan membekukannya. |
+| `Pengajuan.fromMap`, `cekBolehDiterima/Ditolak/DibatalkanPencari` | `lib/models/pengajuan.dart` | Kolom gabungan opsional: `kos_id`, `kos_nama`, `kamar_nomor`, `user_email`, `kamar_terisi`. |
+| `PengajuanInput(nama, noHp, asal, rencanaMasuk, durasiBulan, catatan, biayaDilihat)`, `errors/firstError`, `akhirSewa`, `toRow`, `cekPengajuanTerbuka` | `lib/models/pengajuan_input.dart` | A4 meneruskan kamar, tanggal masuk, durasi dan `SnapshotSewa` yang ditampilkan ke form. |
+| `KalenderSewa` (`today`, `addDays`, `addMonths`, `isDate`) | `lib/models/kalender_sewa.dart` | Kontrak sementara; implementasi produksi = adapter ke `Clock` R7, bukan aturan tanggal kedua. |
+| `PengajuanSchema.statements` | `lib/database/pengajuan_schema.dart` | R1 menjalankannya setelah `users`, `kamar`, `penghuni`. Trigger irisan reservasi tetap milik R5. |
+| `PengajuanRepository` | `lib/database/pengajuan_repository.dart` | Signature `create/mine/cancel/listForOwner/pendingCount/accept/reject`; `checkIn`/`cancelByOwner` menyusul di B2. `cancel` mewajibkan alasan. |
+
 ## Transaksi yang harus dijaga
 
 1. `accept` mengonfirmasi reservasi dan menahan periode; **belum** membuat penghuni/tagihan.
