@@ -23,7 +23,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | R7 | Rezya | Waktu/validator/exception bersama | Belum dimulai | — | — |
 | B1 | Bima | Pengajuan sewa dan reservasi | Berjalan — menunggu R7, R1, R3, R5, A1, A2 | `codex/bima/b1-reservasi` (belum PR) | Bagian mandiri: model/status/input/snapshot, DDL dan kontrak DAO; commit `00e2c3c`; 29 tes domain; CI [run 48501535670](https://github.com/dekadii01/kresna-kelompok/actions/runs/48501535670) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
-| B3 | Bima | Pembayaran | Berjalan — menunggu R1, R4, R7, A2 | `codex/bima/b3-pembayaran` (berantai dari B4, belum PR) | Bagian mandiri: model/input pembayaran, satu catatan total per periode, batas terhadap tagihan B4, filter/total, DDL dan kontrak DAO; 18 tes domain lulus di harness Dart lokal; bukti CI dicatat setelah push. |
+| B3 | Bima | Pembayaran | Berjalan — menunggu R1, R4, R7, A2 | `codex/bima/b3-pembayaran` (berantai dari B4, belum PR) | Bagian mandiri: model/input pembayaran, satu catatan total per periode, batas terhadap tagihan B4, filter/total, DDL dan kontrak DAO; commit `4e139c4`; 18 tes domain; CI [run 48504307695](https://github.com/dekadii01/kresna-kelompok/actions/runs/48504307695) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B4 | Bima | Tagihan dan Belum Bayar | Berjalan — menunggu R1, R4, R7, B2, B3, A2 | `codex/bima/b4-tagihan` (berantai dari B1, belum PR) | Bagian mandiri: model/status tagihan, jadwal tagihan kontrak/bulanan/check-out, DDL dan kontrak DAO; commit `00798e4`; 24 tes domain; CI [run 48503505637](https://github.com/dekadii01/kresna-kelompok/actions/runs/48503505637) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B5 | Bima | Deposit manual | Belum dimulai | — | — |
 | B6 | Bima | Perpanjangan | Belum dimulai | — | — |
@@ -93,7 +93,7 @@ Branch `codex/bima/b3-pembayaran` dibuat **berantai dari `codex/bima/b4-tagihan`
 
 Adaptasi referensi: `models/pembayaran.dart` dan `PembayaranInput`/aturan `PembayaranDao`, ditulis ulang tanpa import dari referensi. Deposit tidak masuk tabel pembayaran (B5 terpisah).
 
-Validasi lokal: 71 tes domain (B1 29 + B4 24 + B3 18) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih; DDL `pembayaran` diuji dengan `sqlite3` (unique penghuni/bulan, ubah total, CHECK nominal/bulan, `ON DELETE RESTRICT`).
+Validasi lokal: 71 tes domain (B1 29 + B4 24 + B3 18) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih; DDL `pembayaran` diuji dengan `sqlite3` (unique penghuni/bulan, ubah total, CHECK nominal/bulan, `ON DELETE RESTRICT`). Commit `4e139c4` lulus CI GitHub Actions [run 48504307695](https://github.com/dekadii01/kresna-kelompok/actions/runs/48504307695): format, verifikasi referensi, `flutter analyze --fatal-infos`, dan `flutter test` (Flutter 3.47.2).
 
 Belum terhubung (B3 belum selesai):
 
