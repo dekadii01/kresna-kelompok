@@ -61,6 +61,18 @@ Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B1; belum di `main`.
 | `TagihanSchema.statements` | `lib/database/tagihan_schema.dart` | R1 menjalankannya setelah `penghuni`. `penghuni` tidak dapat dihapus selama punya tagihan (`ON DELETE RESTRICT`). |
 | `TagihanRepository.list/belumBayar` | `lib/database/tagihan_repository.dart` | `belumBayar` mengembalikan `List<Tagihan>` bulan berjalan, bukan `Penghuni`. |
 
+## Kontrak B3 yang sudah tersedia (branch `codex/bima/b3-pembayaran`)
+
+Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B4; belum di `main`.
+
+| API | Lokasi | Catatan untuk pemakai |
+| --- | --- | --- |
+| `Pembayaran.fromMap` | `lib/models/pembayaran.dart` | Kolom gabungan: `penghuni_nama`, `penghuni_keluar` (tanggal keluar atau null), `kos_id`, `kos_nama`. |
+| `PembayaranInput(penghuniId, bulan, jumlah, tanggalBayar)`, `errors/firstError(kalender, tagihan:)`, `cekDuplikat`, `snapshotKamar`, `toRow` | `lib/models/pembayaran.dart` | DAO membaca tagihan `(penghuni_id, bulan)` dalam transaksi yang sama lalu memvalidasi; cicilan = ubah total. |
+| `DaftarPembayaran.filter/total` | `lib/models/pembayaran.dart` | Total halaman Pembayaran dan dashboard B8 mengikuti filter aktif; deposit tidak termasuk. |
+| `PembayaranSchema.statements` | `lib/database/pembayaran_schema.dart` | R1 menjalankannya setelah `penghuni`. |
+| `PembayaranRepository` | `lib/database/pembayaran_repository.dart` | Hanya pemilik; Belum Bayar ada di `TagihanRepository.belumBayar` (B4). |
+
 ## Transaksi yang harus dijaga
 
 1. `accept` mengonfirmasi reservasi dan menahan periode; **belum** membuat penghuni/tagihan.

@@ -23,7 +23,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | R7 | Rezya | Waktu/validator/exception bersama | Belum dimulai | — | — |
 | B1 | Bima | Pengajuan sewa dan reservasi | Berjalan — menunggu R7, R1, R3, R5, A1, A2 | `codex/bima/b1-reservasi` (belum PR) | Bagian mandiri: model/status/input/snapshot, DDL dan kontrak DAO; commit `00e2c3c`; 29 tes domain; CI [run 48501535670](https://github.com/dekadii01/kresna-kelompok/actions/runs/48501535670) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
-| B3 | Bima | Pembayaran | Belum dimulai | — | — |
+| B3 | Bima | Pembayaran | Berjalan — menunggu R1, R4, R7, A2 | `codex/bima/b3-pembayaran` (berantai dari B4, belum PR) | Bagian mandiri: model/input pembayaran, satu catatan total per periode, batas terhadap tagihan B4, filter/total, DDL dan kontrak DAO; 18 tes domain lulus di harness Dart lokal; bukti CI dicatat setelah push. |
 | B4 | Bima | Tagihan dan Belum Bayar | Berjalan — menunggu R1, R4, R7, B2, B3, A2 | `codex/bima/b4-tagihan` (berantai dari B1, belum PR) | Bagian mandiri: model/status tagihan, jadwal tagihan kontrak/bulanan/check-out, DDL dan kontrak DAO; commit `00798e4`; 24 tes domain; CI [run 48503505637](https://github.com/dekadii01/kresna-kelompok/actions/runs/48503505637) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B5 | Bima | Deposit manual | Belum dimulai | — | — |
 | B6 | Bima | Perpanjangan | Belum dimulai | — | — |
@@ -81,3 +81,23 @@ Belum terhubung (B4 belum selesai):
 | `TagihanDao` SQLite (`list`, `belumBayar`, sinkronisasi hunian bulanan lama) | R1 (database/`requireActor`), R4 (`penghuni`), R7 (`Clock`), B3 (tabel `pembayaran` untuk kolom `dibayar`) |
 | Pembuatan tagihan saat check-in / perpanjangan / check-out | B2, B6, B7 dan `checkoutIn` R4 |
 | Halaman Tagihan Sewa (pencari/pemilik) dan Belum Bayar | A2 (widget/tema/`AppScope`), A7 (navigasi) |
+
+### 10 Desember 2026 — Bima / B3 (bagian mandiri)
+
+Branch `codex/bima/b3-pembayaran` dibuat **berantai dari `codex/bima/b4-tagihan`** karena pembayaran divalidasi terhadap model `Tagihan`. Urutan gabung: B1 → B4 → B3.
+
+- `lib/models/pembayaran.dart`: `Pembayaran` (snapshot nomor kamar, tanda penghuni sudah keluar), `PembayaranInput` (bulan 2000-01…2100-12, nominal Rp 1…1.000.000.000, tanggal bayar tidak di masa depan, wajib ada tagihan untuk penghuni/periode yang sama, total tidak melebihi tagihan, satu catatan per penghuni/periode, snapshot kamar dipertahankan saat ubah total), `DaftarPembayaran` (filter bulan/kos/nama tanpa beda kapital, urutan, total).
+- `lib/database/pembayaran_schema.dart`: DDL final tabel `pembayaran` + index bulan untuk R1.
+- `lib/database/pembayaran_repository.dart`: signature `listForOwner/getOwned/create/update/delete/exists`.
+- Tes: `test/pembayaran/` termasuk alur cicilan bersama tagihan B4 (sebagian → ubah total → lunas → hapus mengembalikan sisa).
+
+Adaptasi referensi: `models/pembayaran.dart` dan `PembayaranInput`/aturan `PembayaranDao`, ditulis ulang tanpa import dari referensi. Deposit tidak masuk tabel pembayaran (B5 terpisah).
+
+Validasi lokal: 71 tes domain (B1 29 + B4 24 + B3 18) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih; DDL `pembayaran` diuji dengan `sqlite3` (unique penghuni/bulan, ubah total, CHECK nominal/bulan, `ON DELETE RESTRICT`).
+
+Belum terhubung (B3 belum selesai):
+
+| Bagian | Menunggu |
+| --- | --- |
+| `PembayaranDao` SQLite dengan guard kepemilikan pemilik | R1 (database/`requireActor`), R4 (`penghuni`/kos milik), R7 (`Clock`, `DataException`/`AccessDenied`) |
+| Halaman Pembayaran (daftar/filter/total) dan form catat/ubah/hapus dengan konfirmasi | A2 (widget/tema/`AppScope`), A7 (navigasi pemilik) |
