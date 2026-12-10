@@ -21,7 +21,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | R5 | Rezya | Ketersediaan periode | Belum dimulai | — | — |
 | R6 | Rezya | Admin dashboard/verifikasi/kos | Belum dimulai | — | — |
 | R7 | Rezya | Waktu/validator/exception bersama | Belum dimulai | — | — |
-| B1 | Bima | Pengajuan sewa dan reservasi | Berjalan — menunggu R7, R1, R3, R5, A1, A2 | `codex/bima/b1-reservasi` (belum PR) | Bagian mandiri: model/status/input/snapshot, DDL dan kontrak DAO; 29 tes domain lulus di harness Dart lokal; analyze/format lulus. `flutter analyze`/`flutter test` menunggu CI (SDK Flutter belum ada di laptop Bima). |
+| B1 | Bima | Pengajuan sewa dan reservasi | Berjalan — menunggu R7, R1, R3, R5, A1, A2 | `codex/bima/b1-reservasi` (belum PR) | Bagian mandiri: model/status/input/snapshot, DDL dan kontrak DAO; commit `00e2c3c`; 29 tes domain; CI [run 48501535670](https://github.com/dekadii01/kresna-kelompok/actions/runs/48501535670) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
 | B3 | Bima | Pembayaran | Belum dimulai | — | — |
 | B4 | Bima | Tagihan dan Belum Bayar | Belum dimulai | — | — |
@@ -49,7 +49,7 @@ Selesai pada branch `codex/bima/b1-reservasi` (belum digabung ke `main`):
 
 Adaptasi referensi: `models/pengajuan.dart` dan `PengajuanInput`/aturan `PengajuanDao` dari `referensi/koswata/flutter_app/lib`, ditulis ulang tanpa import dari referensi.
 
-Validasi yang benar-benar dijalankan: Flutter SDK belum terpasang di laptop Bima, jadi tes dijalankan dengan harness Dart murni offline (`package:test` menggantikan `flutter_test`) → 29 tes lulus; `dart analyze --fatal-infos` tanpa isu (tanpa set `flutter_lints` karena paketnya tidak tersedia offline); `dart format --set-exit-if-changed lib test` bersih; DDL diuji dengan `sqlite3` 3.51 memakai tabel induk tiruan (unique pengajuan terbuka per akun, CHECK durasi/akhir/status/utilitas, FK). `flutter analyze`/`flutter test` resmi mengikuti CI GitHub Actions setelah push.
+Validasi yang benar-benar dijalankan: Flutter SDK belum terpasang di laptop Bima, jadi tes dijalankan dengan harness Dart murni offline (`package:test` menggantikan `flutter_test`) → 29 tes lulus; `dart analyze --fatal-infos` tanpa isu (tanpa set `flutter_lints` karena paketnya tidak tersedia offline); `dart format --set-exit-if-changed lib test` bersih; DDL diuji dengan `sqlite3` 3.51 memakai tabel induk tiruan (unique pengajuan terbuka per akun, CHECK durasi/akhir/status/utilitas, FK). Commit `00e2c3c` lalu lulus CI GitHub Actions [run 48501535670](https://github.com/dekadii01/kresna-kelompok/actions/runs/48501535670): format, verifikasi referensi, `flutter analyze --fatal-infos`, dan `flutter test` (Flutter 3.47.2).
 
 Belum terhubung (B1 belum selesai):
 
