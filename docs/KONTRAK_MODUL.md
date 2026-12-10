@@ -73,6 +73,18 @@ Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B4; belum di `main`.
 | `PembayaranSchema.statements` | `lib/database/pembayaran_schema.dart` | R1 menjalankannya setelah `penghuni`. |
 | `PembayaranRepository` | `lib/database/pembayaran_repository.dart` | Hanya pemilik; Belum Bayar ada di `TagihanRepository.belumBayar` (B4). |
 
+## Kontrak B5 yang sudah tersedia (branch `codex/bima/b5-deposit`)
+
+Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B3; belum di `main`.
+
+| API | Lokasi | Catatan untuk pemakai |
+| --- | --- | --- |
+| `DepositSchema.columns` | `lib/database/deposit_schema.dart` | **Permintaan ke R4/R1:** sisipkan empat kolom ini ke `CREATE TABLE penghuni` (default 0/null, CHECK `0 ≤ dikembalikan ≤ diterima ≤ wajib`). |
+| `DepositRecord.fromMap`, `status`, `dipegang`, `kolomCheckIn(SnapshotSewa)` | `lib/models/deposit.dart` | Kolom gabungan: `nama`, `kos_nama`, `kamar_nomor` atau `nomor`, `tanggal_keluar`. B2 memasukkan `kolomCheckIn` ke baris penghuni baru. |
+| `DepositInput(diterima, dikembalikan, catatan)`, `errors(wajib)`, `toUpdate` | `lib/models/deposit.dart` | Nilai kumulatif; tidak mengubah `deposit_wajib`. |
+| `RingkasanDeposit.daftar/totalDipegang` | `lib/models/deposit.dart` | Dashboard B8 menampilkan deposit terpisah dari pendapatan sewa. |
+| `DepositRepository.list/update` | `lib/database/deposit_repository.dart` | Pencari baca saja; pemilik hanya hunian pada kos miliknya. |
+
 ## Transaksi yang harus dijaga
 
 1. `accept` mengonfirmasi reservasi dan menahan periode; **belum** membuat penghuni/tagihan.

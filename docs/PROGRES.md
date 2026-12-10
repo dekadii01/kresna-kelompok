@@ -25,7 +25,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
 | B3 | Bima | Pembayaran | Berjalan — menunggu R1, R4, R7, A2 | `codex/bima/b3-pembayaran` (berantai dari B4, belum PR) | Bagian mandiri: model/input pembayaran, satu catatan total per periode, batas terhadap tagihan B4, filter/total, DDL dan kontrak DAO; commit `4e139c4`; 18 tes domain; CI [run 48504307695](https://github.com/dekadii01/kresna-kelompok/actions/runs/48504307695) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B4 | Bima | Tagihan dan Belum Bayar | Berjalan — menunggu R1, R4, R7, B2, B3, A2 | `codex/bima/b4-tagihan` (berantai dari B1, belum PR) | Bagian mandiri: model/status tagihan, jadwal tagihan kontrak/bulanan/check-out, DDL dan kontrak DAO; commit `00798e4`; 24 tes domain; CI [run 48503505637](https://github.com/dekadii01/kresna-kelompok/actions/runs/48503505637) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
-| B5 | Bima | Deposit manual | Belum dimulai | — | — |
+| B5 | Bima | Deposit manual | Berjalan — menunggu R1, R4, R7, B2, A2 | `codex/bima/b5-deposit` (berantai dari B3, belum PR) | Bagian mandiri: model/status deposit, batas kumulatif diterima/dikembalikan, kolom check-in dari snapshot, kolom schema untuk `penghuni` dan kontrak DAO; 13 tes domain lulus di harness Dart lokal; bukti CI dicatat setelah push. |
 | B6 | Bima | Perpanjangan | Belum dimulai | — | — |
 | B7 | Bima | Pengajuan keluar | Belum dimulai | — | — |
 | B8 | Bima | Kos Saya/dashboard pemilik | Belum dimulai | — | — |
@@ -101,3 +101,25 @@ Belum terhubung (B3 belum selesai):
 | --- | --- |
 | `PembayaranDao` SQLite dengan guard kepemilikan pemilik | R1 (database/`requireActor`), R4 (`penghuni`/kos milik), R7 (`Clock`, `DataException`/`AccessDenied`) |
 | Halaman Pembayaran (daftar/filter/total) dan form catat/ubah/hapus dengan konfirmasi | A2 (widget/tema/`AppScope`), A7 (navigasi pemilik) |
+
+### 10 Desember 2026 — Bima / B5 (bagian mandiri)
+
+Branch `codex/bima/b5-deposit` dibuat **berantai dari `codex/bima/b3-pembayaran`** (memakai `SnapshotSewa` B1 dan menjaga satu urutan gabung B1 → B4 → B3 → B5).
+
+- `lib/models/deposit.dart`: `DepositRecord` (disepakati/diterima/dikembalikan kumulatif, sisa dipegang, kekurangan, status, riwayat setelah keluar), `kolomCheckIn` dari snapshot pengajuan untuk B2, `DepositInput` (0 ≤ dikembalikan ≤ diterima ≤ disepakati, catatan ≤ 300, pembaruan tidak mengubah kesepakatan), `RingkasanDeposit` (hanya hunian dengan deposit, total dipegang terpisah dari pembayaran sewa).
+- `lib/database/deposit_schema.dart`: definisi kolom `deposit_*` untuk dimasukkan R4/R1 ke `CREATE TABLE penghuni`; B5 tidak mengedit tabel milik R4.
+- `lib/database/deposit_repository.dart`: signature `list/update`.
+- Tes: `test/deposit/`.
+
+Adaptasi referensi: `DepositRecord`/`DepositDao` dan `pages/shared/deposit_page.dart`, ditulis ulang tanpa import dari referensi. Tidak ada transfer, potongan atau refund otomatis.
+
+Validasi lokal: 84 tes domain (B1 29 + B4 24 + B3 18 + B5 13) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih; kolom deposit diuji dengan `sqlite3` pada tabel `penghuni` tiruan (diterima ≤ disepakati, dikembalikan ≤ diterima, catatan ≤ 300).
+
+Belum terhubung (B5 belum selesai):
+
+| Bagian | Menunggu |
+| --- | --- |
+| Kolom `deposit_*` pada tabel `penghuni` | R4/R1 memasukkan `DepositSchema.columns` |
+| `DepositDao` SQLite (akses pemilik/penghuni, update dalam transaksi) | R1 (database/`requireActor`), R4, R7 (exception domain) |
+| Pengisian `deposit_wajib` saat check-in | B2 |
+| Halaman Deposit (daftar, form pemilik, tampilan baca penghuni) | A2 (widget/tema/`AppScope`) |
