@@ -1,3 +1,4 @@
+import '../models/pengajuan_keluar.dart';
 import '../models/perpanjangan.dart';
 import '../models/sewa_lanjutan.dart';
 
@@ -5,8 +6,7 @@ import '../models/sewa_lanjutan.dart';
 /// `SewaLanjutanDao` setelah R1, R4 (hunian/`checkoutIn`), R5
 /// (`Availability.ensureIn` dengan `exceptResident`) dan R7 tersedia.
 ///
-/// Bagian B6 (perpanjangan) didefinisikan di sini; `requestExit` dan
-/// `confirmCheckout` ditambahkan pada B7.
+/// Mencakup perpanjangan (B6) dan pengajuan keluar (B7).
 abstract interface class SewaLanjutanRepository {
   /// Penghuni aktif mengajukan perpanjangan atas huniannya sendiri.
   /// Menolak bila periode/harga berubah dari `penawaranDilihat`, masih ada
@@ -25,7 +25,18 @@ abstract interface class SewaLanjutanRepository {
     int? kosId,
   });
 
-  /// Pencari membatalkan pengajuan terbuka miliknya.
+  /// Penghuni aktif mengajukan rencana keluar atas huniannya sendiri.
+  /// Divalidasi dengan `PengajuanKeluarInput.errors(akhirKontrak:)`; menolak
+  /// bila masih ada pengajuan terbuka.
+  Future<int> requestExit(
+    int actorId,
+    int penghuniId,
+    PengajuanKeluarInput input,
+  );
+
+  /// Pencari membatalkan pengajuan terbuka miliknya. Rencana keluar yang
+  /// sudah disetujui hanya dapat ditarik bila tidak ada reservasi yang
+  /// bergantung padanya (`RencanaKeluar.cekBolehDitarik`).
   Future<void> cancel(int actorId, int id);
 
   /// Pemilik memutuskan dengan alasan (wajib saat menolak). Persetujuan
@@ -37,4 +48,11 @@ abstract interface class SewaLanjutanRepository {
     required bool approve,
     String reason = '',
   });
+
+  /// Pemilik mengonfirmasi check-out aktual dari rencana keluar yang
+  /// disetujui. Memanggil `checkoutIn` R4 di transaksi yang sama (tanpa
+  /// transaksi bersarang); `checkoutIn` menerapkan
+  /// `RencanaKeluar.penutupanSaatCheckout` dan
+  /// `JadwalTagihan.dihapusSaatCheckout`.
+  Future<void> confirmCheckout(int actorId, int id, String tanggalAktual);
 }

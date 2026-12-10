@@ -27,7 +27,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | B4 | Bima | Tagihan dan Belum Bayar | Berjalan — menunggu R1, R4, R7, B2, B3, A2 | `codex/bima/b4-tagihan` (berantai dari B1, belum PR) | Bagian mandiri: model/status tagihan, jadwal tagihan kontrak/bulanan/check-out, DDL dan kontrak DAO; commit `00798e4`; 24 tes domain; CI [run 48503505637](https://github.com/dekadii01/kresna-kelompok/actions/runs/48503505637) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B5 | Bima | Deposit manual | Berjalan — menunggu R1, R4, R7, B2, A2 | `codex/bima/b5-deposit` (berantai dari B3, belum PR) | Bagian mandiri: model/status deposit, batas kumulatif diterima/dikembalikan, kolom check-in dari snapshot, kolom schema untuk `penghuni` dan kontrak DAO; commit `b5fe6e3`; 13 tes domain; CI [run 48506136941](https://github.com/dekadii01/kresna-kelompok/actions/runs/48506136941) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B6 | Bima | Perpanjangan | Berjalan — menunggu R1, R4, R5, R7, A2 | `codex/bima/b6-perpanjangan` (berantai dari B5, belum PR) | Bagian mandiri: model `SewaLanjutan` bersama B6/B7, penawaran/input perpanjangan dengan harga terkunci, keputusan pemilik, tagihan tambahan tanpa mengubah tagihan lama, DDL dan kontrak DAO; commit `d460116`; 19 tes domain; CI [run 48507156882](https://github.com/dekadii01/kresna-kelompok/actions/runs/48507156882) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
-| B7 | Bima | Pengajuan keluar | Belum dimulai | — | — |
+| B7 | Bima | Pengajuan keluar | Berjalan — menunggu R1, R4, R5, R7, A2 | `codex/bima/b7-keluar` (berantai dari B6, belum PR) | Bagian mandiri: input rencana keluar, guard penarikan terhadap reservasi berikutnya, keputusan tanpa mengosongkan kamar, konfirmasi check-out aktual dan penutupan pengajuan untuk `checkoutIn`; 14 tes domain lulus di harness Dart lokal; bukti CI dicatat setelah push. |
 | B8 | Bima | Kos Saya/dashboard pemilik | Belum dimulai | — | — |
 
 ## Catatan integrasi
@@ -144,3 +144,23 @@ Belum terhubung (B6 belum selesai):
 | --- | --- |
 | `SewaLanjutanDao` SQLite (`requestRenewal/list/cancel/decide`) dan transaksi persetujuan (akhir kontrak + tagihan tambahan) | R1 (database/`requireActor`), R4 (hunian), R5 (`Availability.ensureIn` dengan `exceptResident`), R7 (`Clock`, exception domain) |
 | Halaman Kelanjutan Sewa (form, riwayat, keputusan pemilik) | A2 (widget/tema/`AppScope`), B8 (tautan dari Kos Saya) |
+
+### 10 Desember 2026 — Bima / B7 (bagian mandiri)
+
+Branch `codex/bima/b7-keluar` dibuat **berantai dari `codex/bima/b6-perpanjangan`** (memakai `SewaLanjutan` B6 dan `Pengajuan` B1). Urutan gabung: B1 → B4 → B3 → B5 → B6 → B7. Tidak ada tabel baru; B7 memakai `sewa_lanjutan` dari B6.
+
+- `lib/models/pengajuan_keluar.dart`: `PengajuanKeluarInput` (rencana hari ini s.d. 365 hari, tidak melewati akhir kontrak yang masih berjalan, catatan ≤ 300, baris jenis keluar tanpa periode/harga), `RencanaKeluar.cekBolehDitarik` (rencana disetujui tidak dapat ditarik bila kamar atau akun penghuni sudah memiliki reservasi sebelum check-in yang berakhir setelah rencana), `barisKeputusan` (persetujuan hanya mengubah status, tidak mengisi `tanggal_keluar`), `cekKonfirmasiCheckout` (hanya rencana disetujui, tanggal aktual antara tanggal masuk dan hari ini), `penutupanSaatCheckout` (keluar terbuka → selesai dengan tanggal aktual, perpanjangan menunggu → dibatalkan, riwayat lain tetap).
+- `lib/database/sewa_lanjutan_repository.dart`: ditambah `requestExit` dan `confirmCheckout`.
+- Tes: `test/sewa_lanjutan/pengajuan_keluar_test.dart`.
+
+Adaptasi referensi: `SewaLanjutanDao.validateExitDate/requestExit/cancel/confirmCheckout` dan bagian penutupan pada `PenghuniDao.checkoutIn`, ditulis ulang tanpa import dari referensi. Proses `checkoutIn` sendiri tetap milik R4; B7 menyediakan perubahan status pengajuan yang dipanggil di dalamnya.
+
+Validasi lokal: 117 tes domain (B1 29 + B4 24 + B3 18 + B5 13 + B6 19 + B7 14) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih.
+
+Belum terhubung (B7 belum selesai):
+
+| Bagian | Menunggu |
+| --- | --- |
+| `requestExit/cancel/confirmCheckout` di `SewaLanjutanDao` | R1 (database/`requireActor`), R4 (`checkoutIn` yang menerapkan `penutupanSaatCheckout` dan `JadwalTagihan.dihapusSaatCheckout`), R7 (`Clock`, exception domain) |
+| Rencana keluar disetujui membuka jadwal berikutnya | R5 (`Availability`) |
+| Form keluar, daftar/keputusan pemilik, konfirmasi check-out | A2 (widget/tema/`AppScope`), B8 (tautan dari Kos Saya) |

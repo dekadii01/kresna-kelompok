@@ -96,6 +96,18 @@ Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B5; belum di `main`.
 | `SewaLanjutanSchema.statements` | `lib/database/sewa_lanjutan_schema.dart` | R1 menjalankannya setelah `users` dan `penghuni`. |
 | `SewaLanjutanRepository.requestRenewal/list/cancel/decide` | `lib/database/sewa_lanjutan_repository.dart` | `requestExit/confirmCheckout` ditambahkan di B7. |
 
+## Kontrak B7 yang sudah tersedia (branch `codex/bima/b7-keluar`)
+
+Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B6; belum di `main`.
+
+| API | Lokasi | Catatan untuk pemakai |
+| --- | --- | --- |
+| `PengajuanKeluarInput(rencanaKeluar, catatan)`, `errors(kalender, akhirKontrak:)`, `toRow` | `lib/models/pengajuan_keluar.dart` | `akhirKontrak` = `penghuni.akhir_sewa` (R4). |
+| `RencanaKeluar.cekBolehDitarik(item, kamarId:, userId:, reservasi:)` | `lib/models/pengajuan_keluar.dart` | DAO mengirim reservasi `diterima` sebelum check-in pada kamar hunian atau milik akun penghuni. |
+| `RencanaKeluar.barisKeputusan`, `cekKonfirmasiCheckout` | `lib/models/pengajuan_keluar.dart` | Persetujuan rencana tidak menyentuh `penghuni`. |
+| `RencanaKeluar.penutupanSaatCheckout(milikHunian, tanggalAktual:, today:)` | `lib/models/pengajuan_keluar.dart` | **Permintaan ke R4:** `checkoutIn` menerapkan map ini ke `sewa_lanjutan` dan `JadwalTagihan.dihapusSaatCheckout` (B4) ke `tagihan`, di transaksi yang sama. |
+| `SewaLanjutanRepository.requestExit/confirmCheckout` | `lib/database/sewa_lanjutan_repository.dart` | `confirmCheckout` memanggil `checkoutIn` tanpa transaksi bersarang. |
+
 ## Transaksi yang harus dijaga
 
 1. `accept` mengonfirmasi reservasi dan menahan periode; **belum** membuat penghuni/tagihan.
