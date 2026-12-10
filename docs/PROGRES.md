@@ -22,7 +22,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | R6 | Rezya | Admin dashboard/verifikasi/kos | Belum dimulai | — | — |
 | R7 | Rezya | Waktu/validator/exception bersama | Belum dimulai | — | — |
 | B1 | Bima | Pengajuan sewa dan reservasi | Berjalan — menunggu R7, R1, R3, R5, A1, A2 | `codex/bima/b1-reservasi` (belum PR) | Bagian mandiri: model/status/input/snapshot, DDL dan kontrak DAO; commit `00e2c3c`; 29 tes domain; CI [run 48501535670](https://github.com/dekadii01/kresna-kelompok/actions/runs/48501535670) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
-| B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
+| B2 | Bima | Check-in/pembatalan/no-show | Berjalan — menunggu R1, R4, R5, R7, A2 | `codex/bima/b2-checkin` (berantai dari B7, belum PR) | Bagian mandiri: syarat check-in, baris penghuni dari snapshot, tagihan awal kontrak, pembatalan pemilik dan tidak datang dengan alasan; 12 tes domain lulus di harness Dart lokal; bukti CI dicatat setelah push. |
 | B3 | Bima | Pembayaran | Berjalan — menunggu R1, R4, R7, A2 | `codex/bima/b3-pembayaran` (berantai dari B4, belum PR) | Bagian mandiri: model/input pembayaran, satu catatan total per periode, batas terhadap tagihan B4, filter/total, DDL dan kontrak DAO; commit `4e139c4`; 18 tes domain; CI [run 48504307695](https://github.com/dekadii01/kresna-kelompok/actions/runs/48504307695) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B4 | Bima | Tagihan dan Belum Bayar | Berjalan — menunggu R1, R4, R7, B2, B3, A2 | `codex/bima/b4-tagihan` (berantai dari B1, belum PR) | Bagian mandiri: model/status tagihan, jadwal tagihan kontrak/bulanan/check-out, DDL dan kontrak DAO; commit `00798e4`; 24 tes domain; CI [run 48503505637](https://github.com/dekadii01/kresna-kelompok/actions/runs/48503505637) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B5 | Bima | Deposit manual | Berjalan — menunggu R1, R4, R7, B2, A2 | `codex/bima/b5-deposit` (berantai dari B3, belum PR) | Bagian mandiri: model/status deposit, batas kumulatif diterima/dikembalikan, kolom check-in dari snapshot, kolom schema untuk `penghuni` dan kontrak DAO; commit `b5fe6e3`; 13 tes domain; CI [run 48506136941](https://github.com/dekadii01/kresna-kelompok/actions/runs/48506136941) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
@@ -164,3 +164,22 @@ Belum terhubung (B7 belum selesai):
 | `requestExit/cancel/confirmCheckout` di `SewaLanjutanDao` | R1 (database/`requireActor`), R4 (`checkoutIn` yang menerapkan `penutupanSaatCheckout` dan `JadwalTagihan.dihapusSaatCheckout`), R7 (`Clock`, exception domain) |
 | Rencana keluar disetujui membuka jadwal berikutnya | R5 (`Availability`) |
 | Form keluar, daftar/keputusan pemilik, konfirmasi check-out | A2 (widget/tema/`AppScope`), B8 (tautan dari Kos Saya) |
+
+### 10 Desember 2026 — Bima / B2 (bagian mandiri)
+
+Branch `codex/bima/b2-checkin` dibuat **berantai dari `codex/bima/b7-keluar`** (memakai `Pengajuan` B1, `JadwalTagihan` B4 dan `DepositRecord` B5). Urutan gabung: B1 → B4 → B3 → B5 → B6 → B7 → B2.
+
+- `lib/models/check_in.dart`: `CheckIn.cek` (hanya reservasi sebelum check-in, mulai tanggal masuk sampai sebelum akhir sewa, kamar harus kosong aktual, akun belum punya hunian aktif), `CheckIn.barisPenghuni` (tanggal masuk aktual, kontrak/harga/deposit dari snapshot), `CheckIn.tagihanAwal` (tagihan mengikuti kontrak meski check-in terlambat, harga snapshot), `Pembatalan.cekOlehPemilik` (alasan wajib ≤ 240, hanya reservasi sebelum check-in, tidak datang mulai tanggal masuk), `Pembatalan.baris` (status dibatalkan, alasan, tanda tidak datang; periode terlepas karena tidak lagi berstatus reservasi).
+- `lib/database/pengajuan_repository.dart`: ditambah `checkIn` dan `cancelByOwner`.
+- Tes: `test/reservasi/check_in_test.dart`.
+
+Adaptasi referensi: `PengajuanDao.checkIn/cancelByOwner` dan `pages/shared/cancellation_sheet.dart`, ditulis ulang tanpa import dari referensi. Tidak ada denda, transfer atau refund otomatis.
+
+Validasi lokal: 129 tes domain (B1 29 + B4 24 + B3 18 + B5 13 + B6 19 + B7 14 + B2 12) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih.
+
+Belum terhubung (B2 belum selesai):
+
+| Bagian | Menunggu |
+| --- | --- |
+| Transaksi `checkIn` (penghuni + `penghuni_id` + tagihan awal) dan `cancelByOwner` di `PengajuanDao` | R1 (database/`requireActor`), R4 (tabel `penghuni` dengan kolom `akhir_sewa`, `harga_sewa`, `kontrak_mulai`, `deposit_*`), R5 (`Availability.ensureIn`), R7 (`Clock`, exception domain) |
+| Tombol check-in, Catat tidak datang dan sheet alasan pembatalan | A2 (widget/sheet/tema/`AppScope`) |

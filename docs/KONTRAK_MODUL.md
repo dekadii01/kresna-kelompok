@@ -108,6 +108,18 @@ Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B6; belum di `main`.
 | `RencanaKeluar.penutupanSaatCheckout(milikHunian, tanggalAktual:, today:)` | `lib/models/pengajuan_keluar.dart` | **Permintaan ke R4:** `checkoutIn` menerapkan map ini ke `sewa_lanjutan` dan `JadwalTagihan.dihapusSaatCheckout` (B4) ke `tagihan`, di transaksi yang sama. |
 | `SewaLanjutanRepository.requestExit/confirmCheckout` | `lib/database/sewa_lanjutan_repository.dart` | `confirmCheckout` memanggil `checkoutIn` tanpa transaksi bersarang. |
 
+## Kontrak B2 yang sudah tersedia (branch `codex/bima/b2-checkin`)
+
+Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B7; belum di `main`.
+
+| API | Lokasi | Catatan untuk pemakai |
+| --- | --- | --- |
+| `CheckIn.cek(item, today:, akunPunyaHunianAktif:)` | `lib/models/check_in.dart` | `item.kamarTerisi` diisi query DAO dari hunian aktif pada kamar. |
+| `CheckIn.barisPenghuni(item, today:)` | `lib/models/check_in.dart` | **Permintaan ke R4:** tabel `penghuni` memiliki kolom `akhir_sewa`, `harga_sewa`, `kontrak_mulai` dan `DepositSchema.columns` selain kolom dasar. |
+| `CheckIn.tagihanAwal(item, kalender)` | `lib/models/check_in.dart` | Disimpan dengan `PeriodeTagihan.toRow(penghuniId)` di transaksi check-in yang sama. |
+| `Pembatalan.cekOlehPemilik`, `Pembatalan.baris` | `lib/models/check_in.dart` | `baris` juga dipakai pembatalan oleh pencari (B1) dengan `tidakDatang: false`. |
+| `PengajuanRepository.checkIn/cancelByOwner` | `lib/database/pengajuan_repository.dart` | `cancelByOwner` mewajibkan alasan. |
+
 ## Transaksi yang harus dijaga
 
 1. `accept` mengonfirmasi reservasi dan menahan periode; **belum** membuat penghuni/tagihan.
