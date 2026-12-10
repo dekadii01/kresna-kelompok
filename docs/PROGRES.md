@@ -28,7 +28,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | B5 | Bima | Deposit manual | Berjalan — menunggu R1, R4, R7, B2, A2 | `codex/bima/b5-deposit` (berantai dari B3, belum PR) | Bagian mandiri: model/status deposit, batas kumulatif diterima/dikembalikan, kolom check-in dari snapshot, kolom schema untuk `penghuni` dan kontrak DAO; commit `b5fe6e3`; 13 tes domain; CI [run 48506136941](https://github.com/dekadii01/kresna-kelompok/actions/runs/48506136941) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B6 | Bima | Perpanjangan | Berjalan — menunggu R1, R4, R5, R7, A2 | `codex/bima/b6-perpanjangan` (berantai dari B5, belum PR) | Bagian mandiri: model `SewaLanjutan` bersama B6/B7, penawaran/input perpanjangan dengan harga terkunci, keputusan pemilik, tagihan tambahan tanpa mengubah tagihan lama, DDL dan kontrak DAO; commit `d460116`; 19 tes domain; CI [run 48507156882](https://github.com/dekadii01/kresna-kelompok/actions/runs/48507156882) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B7 | Bima | Pengajuan keluar | Berjalan — menunggu R1, R4, R5, R7, A2 | `codex/bima/b7-keluar` (berantai dari B6, belum PR) | Bagian mandiri: input rencana keluar, guard penarikan terhadap reservasi berikutnya, keputusan tanpa mengosongkan kamar, konfirmasi check-out aktual dan penutupan pengajuan untuk `checkoutIn`; commit `5945e98`; 14 tes domain; CI [run 48507820501](https://github.com/dekadii01/kresna-kelompok/actions/runs/48507820501) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
-| B8 | Bima | Kos Saya/dashboard pemilik | Belum dimulai | — | — |
+| B8 | Bima | Kos Saya/dashboard pemilik | Berjalan — menunggu R1–R5, A1, A2, A7 | `codex/bima/b8-kos-saya-dashboard` (berantai dari B2, belum PR) | Bagian mandiri: ringkasan dashboard pemilik dari model B1–B7, mode dan empty state Kos Saya, ringkasan hunian aktif; 11 tes domain lulus di harness Dart lokal; bukti CI dicatat setelah push. |
 
 ## Catatan integrasi
 
@@ -183,3 +183,24 @@ Belum terhubung (B2 belum selesai):
 | --- | --- |
 | Transaksi `checkIn` (penghuni + `penghuni_id` + tagihan awal) dan `cancelByOwner` di `PengajuanDao` | R1 (database/`requireActor`), R4 (tabel `penghuni` dengan kolom `akhir_sewa`, `harga_sewa`, `kontrak_mulai`, `deposit_*`), R5 (`Availability.ensureIn`), R7 (`Clock`, exception domain) |
 | Tombol check-in, Catat tidak datang dan sheet alasan pembatalan | A2 (widget/sheet/tema/`AppScope`) |
+
+### 10 Desember 2026 — Bima / B8 (bagian mandiri)
+
+Branch `codex/bima/b8-kos-saya-dashboard` dibuat **berantai dari `codex/bima/b2-checkin`** karena menggabungkan model B1–B7. Urutan gabung: B1 → B4 → B3 → B5 → B6 → B7 → B2 → B8.
+
+- `lib/models/dashboard_pemilik.dart`: `DashboardPemilik.hitung` (pembayaran diterima hanya periode bulan berjalan, Belum Bayar dari `RingkasanTagihan.belumBayar` dengan penghuni dihitung sekali, pengajuan menunggu, kelanjutan terbuka, deposit dipegang terpisah dari pendapatan sewa; kamar kosong tidak pernah negatif, tingkat hunian).
+- `lib/models/kos_saya.dart`: `KosSaya.tentukan` (tamu, hunian aktif, menunggu check-in, menunggu keputusan, belum terhubung; tab tetap tersedia tanpa hunian), `pengajuanTampil` (yang terbuka + tiga riwayat terakhir), `pesanKosong`, `RingkasanHunian.hitung` (total sisa, tagihan berikut, jumlah terlambat, deposit, kelanjutan terbuka, jumlah barang).
+- `lib/database/dashboard_repository.dart`: signature `dashboard`.
+- Tes: `test/kos_saya/`.
+
+Adaptasi referensi: `OwnerDashboard`, `PembayaranDao.dashboard`, `pages/pemilik/dashboard_pemilik_page.dart` dan `pages/penghuni/kos_saya_page.dart`, ditulis ulang tanpa import dari referensi.
+
+Validasi lokal: 140 tes domain (B1 29 + B4 24 + B3 18 + B5 13 + B6 19 + B7 14 + B2 12 + B8 11) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih.
+
+Belum terhubung (B8 belum selesai):
+
+| Bagian | Menunggu |
+| --- | --- |
+| Jumlah kos/kamar/penghuni aktif/kamar direservasi untuk dashboard | R2, R3, R4, R5 |
+| `tenancyDetail` hunian aktif dan jumlah barang untuk Kos Saya | R4, A6 |
+| Halaman Kos Saya dan Dashboard pemilik, tautan ke Tagihan/Deposit/Kelanjutan/Barang | A1 (sesi), A2 (widget/tema/`AppScope`), A7 (shell/navigasi) |

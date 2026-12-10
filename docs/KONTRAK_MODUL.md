@@ -120,6 +120,17 @@ Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B7; belum di `main`.
 | `Pembatalan.cekOlehPemilik`, `Pembatalan.baris` | `lib/models/check_in.dart` | `baris` juga dipakai pembatalan oleh pencari (B1) dengan `tidakDatang: false`. |
 | `PengajuanRepository.checkIn/cancelByOwner` | `lib/database/pengajuan_repository.dart` | `cancelByOwner` mewajibkan alasan. |
 
+## Kontrak B8 yang sudah tersedia (branch `codex/bima/b8-kos-saya-dashboard`)
+
+Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B2; belum di `main`.
+
+| API | Lokasi | Catatan untuk pemakai |
+| --- | --- | --- |
+| `DashboardPemilik.hitung(...)`, `emptyRooms`, `occupancyRate`, `unpaidLabel` | `lib/models/dashboard_pemilik.dart` | DAO menyediakan `kosCount`, `totalRooms`, `activeResidents` (R2–R4) dan `reservedRooms` (R5) dari kos milik pemilik. |
+| `KosSaya.tentukan/pengajuanTampil/pesanKosong`, `KosSayaMode` | `lib/models/kos_saya.dart` | A7 memasang tab Kos Saya untuk semua akun pencari; `punyaHunianAktif` dari `activeTenancy` R4. |
+| `RingkasanHunian.hitung(...)` | `lib/models/kos_saya.dart` | `jumlahBarang` dari modul barang A6. |
+| `DashboardRepository.dashboard` | `lib/database/dashboard_repository.dart` | Hanya pemilik. |
+
 ## Transaksi yang harus dijaga
 
 1. `accept` mengonfirmasi reservasi dan menahan periode; **belum** membuat penghuni/tagihan.
