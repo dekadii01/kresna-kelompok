@@ -85,6 +85,17 @@ Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B3; belum di `main`.
 | `RingkasanDeposit.daftar/totalDipegang` | `lib/models/deposit.dart` | Dashboard B8 menampilkan deposit terpisah dari pendapatan sewa. |
 | `DepositRepository.list/update` | `lib/database/deposit_repository.dart` | Pencari baca saja; pemilik hanya hunian pada kos miliknya. |
 
+## Kontrak B6 yang sudah tersedia (branch `codex/bima/b6-perpanjangan`)
+
+Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B5; belum di `main`.
+
+| API | Lokasi | Catatan untuk pemakai |
+| --- | --- | --- |
+| `SewaLanjutan` (jenis `perpanjangan`/`keluar`, status `menunggu/disetujui/ditolak/dibatalkan/selesai`, `isOpen`, `statusLabel`, `cekPengajuanTerbuka`, `cekBolehDibatalkan`) | `lib/models/sewa_lanjutan.dart` | Dipakai B6/B7 dan R5: rencana keluar yang membuka jadwal berikutnya = jenis `keluar` berstatus `disetujui`. |
+| `PenawaranPerpanjangan.dari`, `PerpanjanganInput`, `KeputusanPerpanjangan.cek/tagihanTambahan` | `lib/models/perpanjangan.dart` | Penawaran dihitung dari `penghuni.akhir_sewa` dan harga kamar terbaru (R3/R4). Persetujuan: cek → `Availability.ensureIn(... exceptResident)` → tagihan tambahan → `akhir_sewa = selesai`, semua dalam satu transaksi. |
+| `SewaLanjutanSchema.statements` | `lib/database/sewa_lanjutan_schema.dart` | R1 menjalankannya setelah `users` dan `penghuni`. |
+| `SewaLanjutanRepository.requestRenewal/list/cancel/decide` | `lib/database/sewa_lanjutan_repository.dart` | `requestExit/confirmCheckout` ditambahkan di B7. |
+
 ## Transaksi yang harus dijaga
 
 1. `accept` mengonfirmasi reservasi dan menahan periode; **belum** membuat penghuni/tagihan.

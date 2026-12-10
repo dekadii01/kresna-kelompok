@@ -26,7 +26,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | B3 | Bima | Pembayaran | Berjalan — menunggu R1, R4, R7, A2 | `codex/bima/b3-pembayaran` (berantai dari B4, belum PR) | Bagian mandiri: model/input pembayaran, satu catatan total per periode, batas terhadap tagihan B4, filter/total, DDL dan kontrak DAO; commit `4e139c4`; 18 tes domain; CI [run 48504307695](https://github.com/dekadii01/kresna-kelompok/actions/runs/48504307695) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B4 | Bima | Tagihan dan Belum Bayar | Berjalan — menunggu R1, R4, R7, B2, B3, A2 | `codex/bima/b4-tagihan` (berantai dari B1, belum PR) | Bagian mandiri: model/status tagihan, jadwal tagihan kontrak/bulanan/check-out, DDL dan kontrak DAO; commit `00798e4`; 24 tes domain; CI [run 48503505637](https://github.com/dekadii01/kresna-kelompok/actions/runs/48503505637) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B5 | Bima | Deposit manual | Berjalan — menunggu R1, R4, R7, B2, A2 | `codex/bima/b5-deposit` (berantai dari B3, belum PR) | Bagian mandiri: model/status deposit, batas kumulatif diterima/dikembalikan, kolom check-in dari snapshot, kolom schema untuk `penghuni` dan kontrak DAO; commit `b5fe6e3`; 13 tes domain; CI [run 48506136941](https://github.com/dekadii01/kresna-kelompok/actions/runs/48506136941) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
-| B6 | Bima | Perpanjangan | Belum dimulai | — | — |
+| B6 | Bima | Perpanjangan | Berjalan — menunggu R1, R4, R5, R7, A2 | `codex/bima/b6-perpanjangan` (berantai dari B5, belum PR) | Bagian mandiri: model `SewaLanjutan` bersama B6/B7, penawaran/input perpanjangan dengan harga terkunci, keputusan pemilik, tagihan tambahan tanpa mengubah tagihan lama, DDL dan kontrak DAO; 19 tes domain lulus di harness Dart lokal; bukti CI dicatat setelah push. |
 | B7 | Bima | Pengajuan keluar | Belum dimulai | — | — |
 | B8 | Bima | Kos Saya/dashboard pemilik | Belum dimulai | — | — |
 
@@ -123,3 +123,24 @@ Belum terhubung (B5 belum selesai):
 | `DepositDao` SQLite (akses pemilik/penghuni, update dalam transaksi) | R1 (database/`requireActor`), R4, R7 (exception domain) |
 | Pengisian `deposit_wajib` saat check-in | B2 |
 | Halaman Deposit (daftar, form pemilik, tampilan baca penghuni) | A2 (widget/tema/`AppScope`) |
+
+### 10 Desember 2026 — Bima / B6 (bagian mandiri)
+
+Branch `codex/bima/b6-perpanjangan` dibuat **berantai dari `codex/bima/b5-deposit`** (memakai `KalenderSewa` B1 dan `JadwalTagihan` B4). Urutan gabung: B1 → B4 → B3 → B5 → B6.
+
+- `lib/models/sewa_lanjutan.dart`: model bersama perpanjangan (B6) dan keluar (B7): jenis/status, label, pengajuan terbuka, satu pengajuan terbuka per hunian, pembatalan hanya untuk yang terbuka (perpanjangan disetujui sudah menjadi kontrak), validasi catatan/alasan keputusan.
+- `lib/models/perpanjangan.dart`: `PenawaranPerpanjangan` (mulai tepat pada akhir kontrak; hunian bulanan lama mulai tanggal 1 bulan depan; harga kamar terbaru), `PerpanjanganInput` (1–12 bulan, catatan ≤ 300, kontrak berakhir ditolak, penawaran berubah ditolak, baris dengan harga terkunci), `KeputusanPerpanjangan` (alasan wajib saat menolak, tidak diputuskan dua kali, kontrak berubah ditolak, tagihan tambahan memakai `JadwalTagihan` dan ditolak bila bentrok dengan tagihan lama).
+- `lib/database/sewa_lanjutan_schema.dart`: DDL final tabel `sewa_lanjutan` (bersama B6/B7) + index untuk R1.
+- `lib/database/sewa_lanjutan_repository.dart`: signature `requestRenewal/list/cancel/decide`; `requestExit/confirmCheckout` menyusul di B7.
+- Tes: `test/sewa_lanjutan/`.
+
+Adaptasi referensi: `models/sewa_lanjutan.dart` dan `SewaLanjutanDao.renewalStart/requestRenewal/cancel/decide`, ditulis ulang tanpa import dari referensi. Pemeriksaan konflik periode tambahan tetap memakai `Availability.ensureIn` R5 di DAO; deposit tidak ditagih ulang.
+
+Validasi lokal: 103 tes domain (B1 29 + B4 24 + B3 18 + B5 13 + B6 19) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih; DDL `sewa_lanjutan` diuji dengan `sqlite3` (satu pengajuan terbuka per hunian, CHECK jenis/durasi/harga dan status selesai, `user_id` menjadi null saat akun dihapus).
+
+Belum terhubung (B6 belum selesai):
+
+| Bagian | Menunggu |
+| --- | --- |
+| `SewaLanjutanDao` SQLite (`requestRenewal/list/cancel/decide`) dan transaksi persetujuan (akhir kontrak + tagihan tambahan) | R1 (database/`requireActor`), R4 (hunian), R5 (`Availability.ensureIn` dengan `exceptResident`), R7 (`Clock`, exception domain) |
+| Halaman Kelanjutan Sewa (form, riwayat, keputusan pemilik) | A2 (widget/tema/`AppScope`), B8 (tautan dari Kos Saya) |
