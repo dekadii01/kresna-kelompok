@@ -49,6 +49,18 @@ Dicatat 10 Desember 2026 oleh Bima. Belum di `main`; signature dapat dipakai unt
 | `PengajuanSchema.statements` | `lib/database/pengajuan_schema.dart` | R1 menjalankannya setelah `users`, `kamar`, `penghuni`. Trigger irisan reservasi tetap milik R5. |
 | `PengajuanRepository` | `lib/database/pengajuan_repository.dart` | Signature `create/mine/cancel/listForOwner/pendingCount/accept/reject`; `checkIn`/`cancelByOwner` menyusul di B2. `cancel` mewajibkan alasan. |
 
+## Kontrak B4 yang sudah tersedia (branch `codex/bima/b4-tagihan`)
+
+Dicatat 10 Desember 2026 oleh Bima. Branch berantai dari B1; belum di `main`.
+
+| API | Lokasi | Catatan untuk pemakai |
+| --- | --- | --- |
+| `Tagihan` (`sisa`, `isLunas`, `penghuniAktif`, `statusPada(today)`, `cekTotalPembayaran`), `TagihanStatus` | `lib/models/tagihan.dart` | Status tidak disimpan. Kolom gabungan: `dibayar`, `pembayaran_id`, `nama`, `kos_id`, `kos_nama`, `tanggal_keluar`. B3 memakai `cekTotalPembayaran` sebelum menyimpan total pembayaran. |
+| `RingkasanTagihan.untukKos/belumLunas/totalSisa/belumBayar` | `lib/models/tagihan.dart` | Dashboard pemilik (B8) dan Belum Bayar memakai perhitungan yang sama. |
+| `JadwalTagihan.kontrak/bulanan/cekBentrok/dihapusSaatCheckout`, `PeriodeTagihan.toRow` | `lib/models/jadwal_tagihan.dart` | B2/B6 memanggil `kontrak` di dalam transaksinya; `checkoutIn` R4 memakai `dihapusSaatCheckout` untuk menyelaraskan tagihan tanpa menghapus yang sudah dibayar. |
+| `TagihanSchema.statements` | `lib/database/tagihan_schema.dart` | R1 menjalankannya setelah `penghuni`. `penghuni` tidak dapat dihapus selama punya tagihan (`ON DELETE RESTRICT`). |
+| `TagihanRepository.list/belumBayar` | `lib/database/tagihan_repository.dart` | `belumBayar` mengembalikan `List<Tagihan>` bulan berjalan, bukan `Penghuni`. |
+
 ## Transaksi yang harus dijaga
 
 1. `accept` mengonfirmasi reservasi dan menahan periode; **belum** membuat penghuni/tagihan.

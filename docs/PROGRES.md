@@ -24,7 +24,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | B1 | Bima | Pengajuan sewa dan reservasi | Berjalan — menunggu R7, R1, R3, R5, A1, A2 | `codex/bima/b1-reservasi` (belum PR) | Bagian mandiri: model/status/input/snapshot, DDL dan kontrak DAO; commit `00e2c3c`; 29 tes domain; CI [run 48501535670](https://github.com/dekadii01/kresna-kelompok/actions/runs/48501535670) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
 | B3 | Bima | Pembayaran | Belum dimulai | — | — |
-| B4 | Bima | Tagihan dan Belum Bayar | Belum dimulai | — | — |
+| B4 | Bima | Tagihan dan Belum Bayar | Berjalan — menunggu R1, R4, R7, B2, B3, A2 | `codex/bima/b4-tagihan` (berantai dari B1, belum PR) | Bagian mandiri: model/status tagihan, jadwal tagihan kontrak/bulanan/check-out, DDL dan kontrak DAO; 24 tes domain lulus di harness Dart lokal; bukti CI dicatat setelah push. |
 | B5 | Bima | Deposit manual | Belum dimulai | — | — |
 | B6 | Bima | Perpanjangan | Belum dimulai | — | — |
 | B7 | Bima | Pengajuan keluar | Belum dimulai | — | — |
@@ -59,3 +59,25 @@ Belum terhubung (B1 belum selesai):
 | `SnapshotSewa` dari data kamar terkini | R3 (`Kamar`/`BiayaSewa`) |
 | Form pengajuan pencari, status/riwayat, daftar/keputusan pemilik | A2 (widget/tema/`AppScope`), A1 (sesi/role), A4 (tombol ajukan + periode dari Detail Kos) |
 | Ganti `KalenderUji`/validator lokal dengan `Clock`/`V` | R7 |
+
+### 10 Desember 2026 — Bima / B4 (bagian mandiri)
+
+Branch `codex/bima/b4-tagihan` dibuat **berantai dari `codex/bima/b1-reservasi`** karena memakai kontrak `KalenderSewa` B1 untuk ulang bulan. Gabungkan PR B1 lebih dulu; setelah itu PR B4 hanya berisi commit B4.
+
+- `lib/models/tagihan.dart`: `Tagihan` (sisa tidak negatif, status Lunas/Terlambat/Dibayar sebagian/Belum dibayar dihitung terhadap `today` WITA), `cekTotalPembayaran` untuk B3 (cicilan = ubah total, tidak melebihi tagihan), `RingkasanTagihan` (filter kos, belum lunas, total sisa, Belum Bayar bulan berjalan untuk penghuni aktif).
+- `lib/models/jadwal_tagihan.dart`: `JadwalTagihan.kontrak` (satu periode per bulan dari tanggal mulai, harga snapshot, tidak bergeser setelah akhir bulan pendek; dipakai check-in B2 dan perpanjangan B6), `bulanan` (hunian bulanan lama tanpa akhir kontrak, mulai dari bulan pencatatan), `cekBentrok` (perpanjangan tidak menimpa tagihan lama), `dihapusSaatCheckout` (hanya periode mendatang yang belum dibayar).
+- `lib/database/tagihan_schema.dart`: DDL final tabel `tagihan` + index bulan untuk diintegrasikan R1.
+- `lib/database/tagihan_repository.dart`: signature `list` dan `belumBayar`.
+- Tes: `test/tagihan/` (memakai fixture `KalenderUji` dari B1).
+
+Adaptasi referensi: `models/tagihan.dart`, `TagihanDao.syncIn`, pembuatan tagihan pada `PengajuanDao.checkIn`/`SewaLanjutanDao`, dan query `unpaid` di `PembayaranDao`, ditulis ulang tanpa import dari referensi. Perbedaan: Belum Bayar mengembalikan `Tagihan`, bukan `Penghuni` dengan kolom `harga` berisi sisa.
+
+Validasi lokal: 53 tes domain (29 B1 + 24 B4) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih; DDL `tagihan` diuji dengan `sqlite3` (unique penghuni/bulan, CHECK bulan/periode/nominal, FK dan `ON DELETE RESTRICT`).
+
+Belum terhubung (B4 belum selesai):
+
+| Bagian | Menunggu |
+| --- | --- |
+| `TagihanDao` SQLite (`list`, `belumBayar`, sinkronisasi hunian bulanan lama) | R1 (database/`requireActor`), R4 (`penghuni`), R7 (`Clock`), B3 (tabel `pembayaran` untuk kolom `dibayar`) |
+| Pembuatan tagihan saat check-in / perpanjangan / check-out | B2, B6, B7 dan `checkoutIn` R4 |
+| Halaman Tagihan Sewa (pencari/pemilik) dan Belum Bayar | A2 (widget/tema/`AppScope`), A7 (navigasi) |
