@@ -259,7 +259,7 @@ Isi satu baris per paket saat pekerjaan berjalan. Tautkan bukti GitHub yang nyat
 | Bima | B1 | — | `codex/bima/b1-reservasi` | `00e2c3c` | Tes domain reservasi (`test/reservasi/`) | Berjalan — menunggu R7/R1/R3/R5/A1/A2 |
 | Bima | B4 | — | `codex/bima/b4-tagihan` (berantai dari B1) | `00798e4` | Tes domain tagihan (`test/tagihan/`) | Berjalan — menunggu R1/R4/R7/B2/B3/A2 |
 | Bima | B3 | — | `codex/bima/b3-pembayaran` (berantai dari B4) | `4e139c4` | Tes domain pembayaran (`test/pembayaran/`) | Berjalan — menunggu R1/R4/R7/A2 |
-| Bima | B5 | — | `codex/bima/b5-deposit` (berantai dari B3) | lihat PROGRES | Tes domain deposit (`test/deposit/`) | Berjalan — menunggu R1/R4/R7/B2/A2 |
+| Bima | B5 | — | `codex/bima/b5-deposit` (berantai dari B3) | `b5fe6e3` | Tes domain deposit (`test/deposit/`) | Berjalan — menunggu R1/R4/R7/B2/A2 |
 | Bima | B2, B6–B8 | — | — | — | — | Belum dimulai |
 
 Saat menyiapkan presentasi, setiap anggota mendemokan dan menjelaskan fitur miliknya, menunjukkan commit/PR, serta menjelaskan aturan database dan pengujiannya. Dokumentasi akhir memuat kontribusi ketiganya beserta pekerjaan integrasi yang benar-benar dilakukan.

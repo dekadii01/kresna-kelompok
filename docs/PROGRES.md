@@ -25,7 +25,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
 | B3 | Bima | Pembayaran | Berjalan — menunggu R1, R4, R7, A2 | `codex/bima/b3-pembayaran` (berantai dari B4, belum PR) | Bagian mandiri: model/input pembayaran, satu catatan total per periode, batas terhadap tagihan B4, filter/total, DDL dan kontrak DAO; commit `4e139c4`; 18 tes domain; CI [run 48504307695](https://github.com/dekadii01/kresna-kelompok/actions/runs/48504307695) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B4 | Bima | Tagihan dan Belum Bayar | Berjalan — menunggu R1, R4, R7, B2, B3, A2 | `codex/bima/b4-tagihan` (berantai dari B1, belum PR) | Bagian mandiri: model/status tagihan, jadwal tagihan kontrak/bulanan/check-out, DDL dan kontrak DAO; commit `00798e4`; 24 tes domain; CI [run 48503505637](https://github.com/dekadii01/kresna-kelompok/actions/runs/48503505637) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
-| B5 | Bima | Deposit manual | Berjalan — menunggu R1, R4, R7, B2, A2 | `codex/bima/b5-deposit` (berantai dari B3, belum PR) | Bagian mandiri: model/status deposit, batas kumulatif diterima/dikembalikan, kolom check-in dari snapshot, kolom schema untuk `penghuni` dan kontrak DAO; 13 tes domain lulus di harness Dart lokal; bukti CI dicatat setelah push. |
+| B5 | Bima | Deposit manual | Berjalan — menunggu R1, R4, R7, B2, A2 | `codex/bima/b5-deposit` (berantai dari B3, belum PR) | Bagian mandiri: model/status deposit, batas kumulatif diterima/dikembalikan, kolom check-in dari snapshot, kolom schema untuk `penghuni` dan kontrak DAO; commit `b5fe6e3`; 13 tes domain; CI [run 48506136941](https://github.com/dekadii01/kresna-kelompok/actions/runs/48506136941) lulus (format, `flutter analyze --fatal-infos`, `flutter test`). |
 | B6 | Bima | Perpanjangan | Belum dimulai | — | — |
 | B7 | Bima | Pengajuan keluar | Belum dimulai | — | — |
 | B8 | Bima | Kos Saya/dashboard pemilik | Belum dimulai | — | — |
@@ -113,7 +113,7 @@ Branch `codex/bima/b5-deposit` dibuat **berantai dari `codex/bima/b3-pembayaran`
 
 Adaptasi referensi: `DepositRecord`/`DepositDao` dan `pages/shared/deposit_page.dart`, ditulis ulang tanpa import dari referensi. Tidak ada transfer, potongan atau refund otomatis.
 
-Validasi lokal: 84 tes domain (B1 29 + B4 24 + B3 18 + B5 13) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih; kolom deposit diuji dengan `sqlite3` pada tabel `penghuni` tiruan (diterima ≤ disepakati, dikembalikan ≤ diterima, catatan ≤ 300).
+Validasi lokal: 84 tes domain (B1 29 + B4 24 + B3 18 + B5 13) lulus di harness Dart offline; `dart analyze --fatal-infos` pada file domain tanpa isu; `dart format --set-exit-if-changed lib test` bersih; kolom deposit diuji dengan `sqlite3` pada tabel `penghuni` tiruan (diterima ≤ disepakati, dikembalikan ≤ diterima, catatan ≤ 300). Commit `b5fe6e3` lulus CI GitHub Actions [run 48506136941](https://github.com/dekadii01/kresna-kelompok/actions/runs/48506136941): format, verifikasi referensi, `flutter analyze --fatal-infos`, dan `flutter test` (Flutter 3.47.2).
 
 Belum terhubung (B5 belum selesai):
 
