@@ -123,3 +123,10 @@ Profil/shell role dan kontrak penyambungan halaman tersedia pada branch
 `codex/saya/a7-profil-navigasi` (berantai A1/A2). Baca
 [handoff A7](docs/HANDOFF_A7.md). Penyambungan halaman bisnis serta bootstrap
 R1/R7 masih menunggu paket pemiliknya; slot kosong tidak dianggap fitur selesai.
+
+## Progres A3
+
+Branch `codex/saya/a3-beranda-pencarian` menyediakan UI Beranda/pencarian dan
+kontrak data untuk KosDao/Clock serta detail/favorit. [Handoff A3](docs/HANDOFF_A3.md)
+menjelaskan adapter dan periode yang diteruskan ke A4/Bima. Runtime penuh masih
+menunggu dependency kelompok; tidak ada fitur bisnis palsu atau merge main otomatis.

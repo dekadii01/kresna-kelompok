@@ -102,3 +102,16 @@ aturan body tab, guard role, guest, ringkasan profil dan route pushed.
 Slot belum diisi adalah halaman belum tersedia, bukan fitur selesai/data kosong.
 Ringkasan favorit/ulasan/hunian menunggu data A5/R4; A7 tidak mengarang hitungan.
 R1/R7 masih diperlukan agar bootstrap produksi membuka sesi dan database bersama.
+
+## A3 — Proyeksi baca pencarian dan sambungan detail
+
+Branch `codex/saya/a3-beranda-pencarian` berantai A7. Beranda/Cari menjadi default
+slot pencari A7. [HANDOFF_A3.md](HANDOFF_A3.md) memetakan KosListing milik Rezya
+ke SearchListing/SearchKos/SearchRoom (DTO baca saja), SearchRepository.searchable,
+SearchCalendar R7, SearchFavorites A5, dan detailBuilder A4.
+
+Proyeksi bukan model/tabel bisnis baru. Adapter wajib memanggil KosDao yang sama,
+meneruskan start/end, dan hanya memakai kamar yang tersedia dari R5. Filter
+harga/fasilitas cocok pada kamar yang sama; periode dan durasi diteruskan ke A4.
+Tanpa adapter, tampil error/retry, bukan data demo permanen atau hasil kosong palsu.
+A3 masih menunggu R1/R2/R3/R5/R7 dan sambungan A4/A5.
