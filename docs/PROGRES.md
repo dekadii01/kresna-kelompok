@@ -12,7 +12,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | A4 | Saya | Detail kos dan kontak | Belum dimulai | — | — |
 | A5 | Saya | Favorit, ulasan, moderasi | Belum dimulai | — | — |
 | A6 | Saya | Barang penghuni | Belum dimulai | — | — |
-| A7 | Saya | Profil dan navigasi | Belum dimulai | — | — |
+| A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | `codex/saya/a7-profil-navigasi` (berantai A1/A2, belum PR) | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
 | A8 | Saya | Admin kelola user | Belum dimulai | — | — |
 | R1 | Rezya | Database/schema/seed | Belum dimulai | — | — |
 | R2 | Rezya | Kelola kos | Belum dimulai | — | — |
@@ -80,3 +80,28 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   `flutter_app/build/app/outputs/flutter-apk/app-debug.apk` (hasil lokal diabaikan Git).
   Gradle memberi peringatan native-access Java dan versi XML SDK; keduanya tidak
   menghalangi build. Tidak ada perubahan versi SDK/dependensi untuk membungkamnya.
+
+### 14 Desember 2026 — Saya / A7 (shell/profil dan kontrak integrasi)
+
+- Branch `codex/saya/a7-profil-navigasi` berantai A1/A2. Shell lima tab sesuai
+  role, profil sesi, verifikasi pemilik, guest, bantuan/tentang, tautan Kos Saya/
+  riwayat/Favorit, logout konfirmasi dan registry body halaman tersedia.
+- Acuan/adaptasi, API `featureBuilders/pencariSummary`, pemetaan B8/B3 serta batas
+  paket dijelaskan pada [HANDOFF_A7.md](HANDOFF_A7.md). Tidak ada DAO/seed/database
+  baru atau data bisnis palsu. Ringkasan profil A5/R4 belum dipasang, tidak dianggap 0.
+- Hasil akhir: `flutter analyze --no-pub --fatal-infos` tanpa isu;
+  `flutter test --no-pub` **41 tes lulus** (33 tes target sebelumnya dengan alur
+  auth disambungkan ke profil A7 + 8 tes navigasi). Test meliputi role/akses langsung,
+  lazy tab/retensi state, goTab dari route, back ke beranda, pergantian akun,
+  guest/Kos Saya, status pemilik, konfirmasi/logout persisten dan layar sempit/teks besar.
+- Build `flutter build apk --debug --no-pub` berhasil. APK lokal di
+  `flutter_app/build/app/outputs/flutter-apk/app-debug.apk`, tidak masuk Git.
+  Peringatan native-access Java tidak menghalangi build.
+- Snapshot 106 file sesuai hash. File Dart berubah diformat. Tidak ada perangkat/
+  emulator Android terhubung (Windows/Chrome/Edge saja); belum review langsung di HP.
+- **Berjalan — menunggu R1 dan integrasi halaman/data**: A3/A5, R2–R6, B3/B8
+  belum menyediakan body tab bersama; ringkasan bisnis A5/R4 menunggu DAO/query.
+  Default aplikasi tetap menunggu callback AppDatabase R1/Clock R7 di splash A1.
+  Kos Saya tetap ada tanpa hunian, tetapi halaman bisnisnya milik B8, belum selesai A7.
+- Review Bima memakai diff A7 terhadap A1. Main belum di-merge; urutan integrasi
+  A2 → A1 → A7 dan pertahankan progres/commit seluruh anggota.
