@@ -6,7 +6,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 
 | ID | Anggota | Fitur | Status | Branch / PR | Bukti validasi / commit |
 | --- | --- | --- | --- | --- | --- |
-| A1 | Saya | Auth dan sesi | Belum dimulai | — | — |
+| A1 | Saya | Auth dan sesi | Berjalan — menunggu R1, R7 | `codex/saya/a1-auth` (berantai dari A2, belum PR) | 14 Desember: DAO SQLite dan UI auth/sesi diuji; analyze bersih, 33 tes target lulus; lihat HANDOFF_A1.md. |
 | A2 | Saya | Fondasi UI/state bersama | Siap review | `codex/saya/a2-fondasi-ui` (belum PR) | 14 Desember 2026: tema/widget/state/DataLoader terpasang; analyze bersih, 18 tes lulus; lihat HANDOFF_A2.md. |
 | A3 | Saya | Beranda dan pencarian | Belum dimulai | — | — |
 | A4 | Saya | Detail kos dan kontak | Belum dimulai | — | — |
@@ -54,3 +54,29 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   fondasi SQLite/availability/penghuni dari Rezya untuk DAO alur lengkap.
 - Status paket Bima di main ini masih baseline; saat integrasi dengan branch
   Bima, pertahankan pembaruan B1–B8 miliknya dan tambahkan catatan A2 ini.
+
+### 14 Desember 2026 — Saya / A1 (bagian mandiri teruji)
+
+- Branch `codex/saya/a1-auth` berantai dari A2 (`ba1c815`), bukan merge main.
+- Adaptasi UI auth, DAO login/registrasi SQLite, validasi input auth, hash+salt,
+  SessionStore ID saja, gateway A2, splash/error/retry, mode tamu, routing per
+  role dan refresh saat resume. Kontrak/source reuse: [HANDOFF_A1.md](HANDOFF_A1.md).
+- Validasi akhir: analyze tanpa isu; **33 tes target lulus** (9 tes auth SQLite,
+  6 tes alur auth, 17 tes fondasi A2 dan 1 bootstrap). Fixture SQLite file sementara
+  membuktikan normalisasi/duplikat email, batas role, hash/salt, login invalid,
+  status pemilik, reopen DB dan pemulihan/logout, sesi hilang/nonaktif, retry,
+  routing, resume, teks besar/keyboard/reduced motion dan storage error.
+- Snapshot referensi **106 file sesuai hash**. Format seluruh file target bersih.
+- Tidak ada perangkat/emulator Android terhubung (hanya Windows/Chrome/Edge);
+  belum review langsung di Android. APK debug adalah bukti compile, bukan bukti
+  alur produksi atau layout sempurna di HP.
+- Status **Berjalan — menunggu R1, R7**: tidak ada AppDatabase/schema/seed/Clock
+  produksi dari Rezya di remote. DDL users hanya kontrak untuk R1; A1 tidak membuka
+  database auth kedua. Default `flutter run` menampilkan error/retry splash sampai
+  callback R1 terpasang. Shell lima menu tetap A7; tersedia callback tujuan role.
+- Reviewer Bima: review diff A1 terhadap A2. Setelah instruksi integrasi,
+  gabungkan A2 sebelum A1, pertahankan commit/progres seluruh anggota.
+- Build final `flutter build apk --debug --no-pub` **berhasil**:
+  `flutter_app/build/app/outputs/flutter-apk/app-debug.apk` (hasil lokal diabaikan Git).
+  Gradle memberi peringatan native-access Java dan versi XML SDK; keduanya tidak
+  menghalangi build. Tidak ada perubahan versi SDK/dependensi untuk membungkamnya.

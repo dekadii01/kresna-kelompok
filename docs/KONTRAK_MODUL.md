@@ -72,3 +72,21 @@ Kontrak lengkap dan perubahan terhadap signature referensi dicatat pada
 `DataLoader(deps, load, builder, errorBuilder)`. A1 menyediakan implementasi
 SessionGateway; R7 tetap memasok Clock/exception/validasi. DateField menerima
 DateTime value/batas dari caller, tanpa menghitung waktu/aturan domain sendiri.
+
+## A1 — Kontrak autentikasi yang tersedia (14 Desember 2026)
+
+Branch `codex/saya/a1-auth` berantai dari A2. Status alur produksi **menunggu R1/R7**.
+Lihat [handoff A1](HANDOFF_A1.md) untuk implementasi dan contoh penyambungan.
+
+| Pemilik | API / kewajiban | Pemakai |
+| --- | --- | --- |
+| A1 | `AuthSchema.createUsers` (DDL saja), `UserDao(Database db, {required String Function() today})` | R1 memasang pada koneksi/registry DB bersama dan memakai Clock.today R7 |
+| A1 | `AuthRepository.findById/login/register`, `AuthRules`, `AuthFailure.message` | Form auth, SessionGateway; aturan admin/link penghuni masih A8/R4 |
+| A1 | `AuthServices(openAuth: callback)` implements SessionGateway; `SessionStore` hanya ID | AppState A2, Splash A1, main |
+| A1 | `KoswataBootstrapApp(openAuth:, destinations:)` dan RootGate key per role/akun | R1 memasok DAO; A7 memasok WidgetBuilder shell menurut Role |
+
+Jangan membuat database auth terpisah. `findById` untuk internal sesi, bukan API
+publik profil user. Otorisasi DAO Bima/Rezya tetap wajib walau user sudah login.
+AuthRules hanya input auth; R7 tidak perlu membuat salinan aturan yang berbeda.
+Saat ini main entrypoint default belum memiliki callback R1: error/retry splash
+adalah batas integrasi nyata, bukan login palsu/seed ulang.

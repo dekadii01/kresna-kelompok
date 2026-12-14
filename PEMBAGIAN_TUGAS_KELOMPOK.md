@@ -255,7 +255,8 @@ Isi satu baris per paket saat pekerjaan berjalan. Tautkan bukti GitHub yang nyat
 | Anggota | ID paket | Issue | Branch / PR | Commit utama | Bukti UI / uji | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | Saya | A2 | — | `codex/saya/a2-fondasi-ui` | Commit A2 pada branch tersebut | Analyze bersih, 18 tes lulus; HANDOFF_A2.md | Siap review Bima |
-| Saya | A1, A3–A8 | — | — | — | — | Belum dimulai |
+| Saya | A1 | — | `codex/saya/a1-auth` (berantai A2) | Commit A1 pada branch tersebut | Analyze bersih; 33 tes target lulus; HANDOFF_A1.md | Berjalan — menunggu R1, R7 |
+| Saya | A3–A8 | — | — | — | — | Belum dimulai |
 | Rezya | R1–R7; isi satu baris per paket | — | — | — | — | Belum dimulai |
 | Bima | B1–B8; isi satu baris per paket | — | — | — | — | Belum dimulai |
 

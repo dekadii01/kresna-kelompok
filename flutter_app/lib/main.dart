@@ -2,76 +2,95 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'app/app_state.dart';
+import 'app/auth_services.dart';
+import 'app/root_gate.dart';
 import 'app/theme.dart';
-import 'widgets/common.dart';
+import 'models/auth.dart';
+import 'pages/auth/splash_page.dart';
 import 'widgets/sheet.dart';
 
 void main() => runApp(const KoswataBootstrapApp());
 
-/// A2 memasang fondasi nyata; routing dan sesi produksi menyusul di A1/A7.
+/// R1 memasok openAuth: buka AppDatabase bersama dan kembalikan UserDao.
+/// Tanpa R1, Splash menampilkan error/retry; tidak membuat database kedua.
 class KoswataBootstrapApp extends StatefulWidget {
-  const KoswataBootstrapApp({super.key});
+  const KoswataBootstrapApp({
+    super.key,
+    this.openAuth,
+    this.destinations = const {},
+  });
+  final Future<AuthRepository> Function()? openAuth;
+  final Map<String, WidgetBuilder> destinations;
   @override
   State<KoswataBootstrapApp> createState() => _KoswataBootstrapAppState();
 }
 
-class _KoswataBootstrapAppState extends State<KoswataBootstrapApp> {
-  final _state = AppState();
+class _KoswataBootstrapAppState extends State<KoswataBootstrapApp>
+    with WidgetsBindingObserver {
+  late final AuthServices _services = AuthServices(
+    openAuth: widget.openAuth ?? _missingDatabase,
+  );
+  late final AppState _state = AppState(sessions: _services);
+  bool _refreshing = false;
+
+  Future<AuthRepository> _missingDatabase() =>
+      Future.error(StateError('R1 AppDatabase belum tersedia.'));
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _refresh();
+  }
+
+  Future<void> _refresh() async {
+    if (_refreshing || !_state.signedIn) return;
+    _refreshing = true;
+    try {
+      await _state.refreshSession();
+    } catch (_) {
+      if (!mounted) return;
+      // Gagal memvalidasi sesi: tutup akses akun sampai DB dapat dibaca ulang.
+      try {
+        await _state.signOut(
+          notice: 'Sesi belum dapat diperiksa. Silakan masuk kembali.',
+        );
+      } catch (_) {
+        showToast('Sesi perangkat belum dapat dihapus. Coba lagi.');
+      }
+    } finally {
+      _refreshing = false;
+    }
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _state.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => AppScope(
-    state: _state,
-    child: MaterialApp(
-      title: 'Koswata',
-      debugShowCheckedModeBanner: false,
-      navigatorKey: rootNavigatorKey,
-      scaffoldMessengerKey: rootMessengerKey,
-      theme: buildTheme(),
-      locale: const Locale('id', 'ID'),
-      supportedLocales: const [Locale('id', 'ID')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: const _FoundationHome(),
-    ),
-  );
-}
-
-class _FoundationHome extends StatelessWidget {
-  const _FoundationHome();
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        children: [
-          const PageHeader(
-            title: 'Koswata',
-            subtitle: 'Cari tempat, temukan nyaman.',
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: gutter(context)),
-            child: EmptyState(
-              icon: 'house',
-              title: 'Sampai jumpa di Koswata',
-              message: 'Persiapan aplikasi sedang berlangsung.',
-              action: PillButton(
-                label: 'Tentang Koswata',
-                onPressed: () => showAppSheet<void>(
-                  context,
-                  title: 'Nyaman dimulai dari sini',
-                  builder: (_) => Text(
-                    'Temukan kos di Bali dan kelola kebutuhan tinggalmu bersama Koswata.',
-                    style: T.body(),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
+  Widget build(BuildContext context) => AuthScope(
+    services: _services,
+    child: AppScope(
+      state: _state,
+      child: AuthDestinations(
+        builders: widget.destinations,
+        child: MaterialApp(
+          title: 'Koswata',
+          debugShowCheckedModeBanner: false,
+          navigatorKey: rootNavigatorKey,
+          scaffoldMessengerKey: rootMessengerKey,
+          theme: buildTheme(),
+          locale: const Locale('id', 'ID'),
+          supportedLocales: const [Locale('id', 'ID')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: const SplashPage(),
+        ),
       ),
     ),
   );
