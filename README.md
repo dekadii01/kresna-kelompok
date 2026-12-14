@@ -100,3 +100,10 @@ Versi Flutter dipin dan action dipin pada commit yang diverifikasi ketika setup.
 ## Batas scope
 
 Pertahankan fitur akhir referensi: auth/role, pencarian per periode, detail/peta/kontak, kos/kamar/penghuni/barang, favorit/ulasan/admin, reservasi/check-in, tagihan/pembayaran/deposit, perpanjangan, pengajuan keluar, pembatalan dan tidak datang. Tidak menambah backend, pembayaran online, chat, notifikasi, ekspor, promo/AI, atau modul lain pada rebuild ini.
+
+## Fondasi A2
+
+Branch `codex/saya/a2-fondasi-ui` memasang tema, komponen bersama dan state
+pada bootstrap. Kontrak dan cara melanjutkan ada di [handoff A2](docs/HANDOFF_A2.md).
+Pernyataan semua paket belum dimulai di atas menjelaskan baseline 5 Desember;
+status terbaru per branch ada di PROGRES. Main menunggu review/instruksi integrasi.

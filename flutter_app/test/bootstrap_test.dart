@@ -8,7 +8,7 @@ void main() {
     await tester.pumpWidget(const KoswataBootstrapApp());
     expect(find.text('Koswata'), findsOneWidget);
     expect(
-      find.textContaining('Kerangka proyek kelompok siap'),
+      find.textContaining('Persiapan aplikasi sedang berlangsung.'),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);

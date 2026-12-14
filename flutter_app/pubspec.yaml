@@ -32,6 +32,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: DM Sans
+      fonts:
+        - asset: assets/fonts/DMSans.ttf
   assets:
     # Foto seed kos (lihat assets/images/README.md). Jika file belum ada,
     # aplikasi memakai URL ilustrasi lalu placeholder rumah monokrom.
