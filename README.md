@@ -138,3 +138,10 @@ peta/kontak dan callback pilihan kamar/periode/biaya ke form B1. Baca
 [handoff A4](docs/HANDOFF_A4.md) untuk wiring detail publik R2/R5, ulasan A5,
 kalender, helper foto R2 dan batas validasi produksi. Dependency kelompok tetap
 harus dihubungkan sebelum alur produksi dianggap selesai.
+
+## Progres A5
+
+Branch `codex/saya/a5-favorit-ulasan` berantai A4 menyediakan DAO SQLite favorit/ulasan,
+UI favorit, editor dan komponen moderasi admin. Baca [handoff A5](docs/HANDOFF_A5.md)
+untuk DDL bersama, wiring SocialServices, query rating dan titik masuk R6.
+Produksi masih menunggu R1/R2/R7 dan pemasangan R6; tidak ada DB bisnis kedua.

@@ -63,3 +63,10 @@ WhatsApp/Maps. Lihat [handoff A4](../docs/HANDOFF_A4.md) untuk adapter DetailSer
 proyeksi publik R2/R3/R5 dan RentalSelection ke form Bima. PhotoStorage tersedia
 untuk R2. Produksi masih menunggu DB/Clock/adapter Rezya serta B1/A5; tidak ada
 pembuatan data bisnis palsu atau database detail kedua. Belum merge main otomatis.
+
+## A5 — Favorit dan ulasan
+
+Branch `codex/saya/a5-favorit-ulasan` berantai A4 menyediakan DAO SQLite favorit/ulasan,
+UI favorit, editor dan komponen moderasi admin. Baca [handoff A5](../docs/HANDOFF_A5.md)
+untuk DDL bersama, wiring SocialServices, query rating dan titik masuk R6.
+Produksi masih menunggu R1/R2/R7 dan pemasangan R6; tidak ada DB bisnis kedua.

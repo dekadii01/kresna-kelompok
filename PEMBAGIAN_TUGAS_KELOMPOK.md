@@ -259,7 +259,8 @@ Isi satu baris per paket saat pekerjaan berjalan. Tautkan bukti GitHub yang nyat
 | Saya | A7 | — | `codex/saya/a7-profil-navigasi` (berantai A1/A2) | Commit A7 pada branch tersebut | Analyze bersih, 41 tes target, APK debug; HANDOFF_A7.md | Berjalan — menunggu R1 dan integrasi halaman/data |
 | Saya | A3 | — | `codex/saya/a3-beranda-pencarian` (berantai A7) | Commit A3 pada branch tersebut | Analyze bersih, 53 tes target, APK debug; HANDOFF_A3.md | Berjalan — menunggu dependency data/A4/A5 |
 | Saya | A4 | — | `codex/saya/a4-detail-peta-kontak` (berantai A3) | Commit A4 pada branch tersebut | Analyze bersih, 71 tes target, APK debug; HANDOFF_A4.md | Berjalan — menunggu integrasi R/A5/B1 |
-| Saya | A5–A6, A8 | — | — | — | — | Belum dimulai |
+| Saya | A5 | — | `codex/saya/a5-favorit-ulasan` (berantai A4) | Commit A5 pada branch tersebut | Analyze bersih, 86 tes target, APK debug; HANDOFF_A5.md | Berjalan — menunggu R1/R2/R7 dan pemasangan R6 |
+| Saya | A6, A8 | — | — | — | — | Belum dimulai |
 | Rezya | R1–R7; isi satu baris per paket | — | — | — | — | Belum dimulai |
 | Bima | B1–B8; isi satu baris per paket | — | — | — | — | Belum dimulai |
 

@@ -10,7 +10,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | A2 | Saya | Fondasi UI/state bersama | Siap review | `codex/saya/a2-fondasi-ui` ([PR #1](https://github.com/dekadii01/kresna-kelompok/pull/1)) | 14 Desember 2026: tema/widget/state/DataLoader terpasang; analyze bersih, 18 tes lulus; lihat HANDOFF_A2.md. |
 | A3 | Saya | Beranda dan pencarian | Berjalan — menunggu R1/R2/R3/R5/R7, A4/A5 | `codex/saya/a3-beranda-pencarian` ([PR #4](https://github.com/dekadii01/kresna-kelompok/pull/4); base A7) | UI/filter/kontrak baca teruji; analyze bersih, 53 tes target lulus, APK debug; HANDOFF_A3.md. |
 | A4 | Saya | Detail kos dan kontak | Berjalan — menunggu R1/R2/R3/R5/R7, A5 dan B1 | `codex/saya/a4-detail-peta-kontak` (berantai A3, belum PR) | Detail/peta/kontak dan callback pengajuan teruji; analyze bersih, 71 tes target, APK debug; HANDOFF_A4.md. |
-| A5 | Saya | Favorit, ulasan, moderasi | Belum dimulai | — | — |
+| A5 | Saya | Favorit, ulasan, moderasi | Berjalan — menunggu R1/R2/R7 dan pemasangan R6 | `codex/saya/a5-favorit-ulasan` (berantai A4, belum PR) | 15 Desember: DAO SQLite, tab favorit, editor A4 dan moderasi teruji; analyze bersih, 86 tes target lulus, APK debug; HANDOFF_A5.md. |
 | A6 | Saya | Barang penghuni | Belum dimulai | — | — |
 | A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | `codex/saya/a7-profil-navigasi` ([PR #3](https://github.com/dekadii01/kresna-kelompok/pull/3); base A1) | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
 | A8 | Saya | Admin kelola user | Belum dimulai | — | — |
@@ -166,3 +166,26 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 - PR A2/A1/A7/A3 yang telah dibuka dicantumkan pada baris rekap di atas; tidak ada
   klaim approve/review selesai. Review A4 oleh Bima memakai diff terhadap A3;
   urutan integrasi A2 → A1 → A7 → A3 → A4, tanpa merge main otomatis.
+
+## Progres A5 — 15 Desember 2026
+
+Saya/dekadii01 mengadaptasi FavoritPage, editor ulasan dan komponen moderasi dari
+snapshot Koswata pada branch berantai A4. FavoritDao/UlasanDao memakai koneksi
+SQLite caller yang sama; SocialSchema menyediakan DDL domain kepada R1.
+Pemeriksaan role/akun aktif pada baca privat dan mutasi, satu ulasan per akun/kos,
+validasi 1–5 bintang/komentar 5–600, hapus sendiri dan moderasi admin tersedia.
+A7 tab Favorit serta callback A3/A4 terhubung melalui SocialServices root.
+
+Validasi: `flutter analyze --no-pub --fatal-infos` bersih; seluruh `flutter test
+--no-pub` **86 tes lulus** (15 tes A5 baru: 8 domain/SQLite + 7 UI/integrasi).
+Mencakup persistensi buka ulang, FK/unique/CHECK, isolasi aktor, AVG setelah hapus,
+root A7→Favorit→A4→simpan/hapus sendiri, moderasi batal/konfirmasi, keyboard/teks
+besar dan error simpan. Format file Dart berubah diperiksa; snapshot 106 hash utuh.
+`flutter build apk --debug --no-pub` berhasil. Perangkat tersedia hanya
+Windows/Chrome/Edge, tidak ada Android; belum review HP.
+
+Status **Berjalan — menunggu R1/R2/R7 dan pemasangan R6**. Runtime default masih
+berhenti pada error/retry splash tanpa registry/bootstrap DB. R2 perlu menyediakan
+listing favorit termasuk kos penuh/tersembunyi dan agregat rating langsung dari
+tabel ulasan; R6 memasang pembuka moderasi. Tidak ada DB/seed palsu kedua dan
+belum merge main/PR A5. Kontrak lengkap: [HANDOFF_A5.md](HANDOFF_A5.md).

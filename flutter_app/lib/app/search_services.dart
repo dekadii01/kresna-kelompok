@@ -110,7 +110,7 @@ Future<void> toggleSearchFavorite(BuildContext context, int id) async {
     );
     return;
   }
-  if (!user.isPencari) {
+  if (!user.isPencari || !user.isActive) {
     showToast('Favorit tersedia untuk akun pencari kos.');
     return;
   }
@@ -123,7 +123,7 @@ Future<void> toggleSearchFavorite(BuildContext context, int id) async {
       return;
     }
     await favorites.toggle(user.id, id);
-    state.bump();
+    if (state.user?.id == user.id) state.bump();
   } catch (_) {
     showToast('Favorit belum dapat disimpan. Coba lagi.');
   } finally {
