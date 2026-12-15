@@ -130,3 +130,11 @@ Branch `codex/saya/a3-beranda-pencarian` menyediakan UI Beranda/pencarian dan
 kontrak data untuk KosDao/Clock serta detail/favorit. [Handoff A3](docs/HANDOFF_A3.md)
 menjelaskan adapter dan periode yang diteruskan ke A4/Bima. Runtime penuh masih
 menunggu dependency kelompok; tidak ada fitur bisnis palsu atau merge main otomatis.
+
+## Progres A4
+
+Branch `codex/saya/a4-detail-peta-kontak` berantai A3 menyediakan Detail Kos,
+peta/kontak dan callback pilihan kamar/periode/biaya ke form B1. Baca
+[handoff A4](docs/HANDOFF_A4.md) untuk wiring detail publik R2/R5, ulasan A5,
+kalender, helper foto R2 dan batas validasi produksi. Dependency kelompok tetap
+harus dihubungkan sebelum alur produksi dianggap selesai.

@@ -527,21 +527,29 @@ class InfoRow extends StatelessWidget {
   final Widget? valueWidget;
   final double fontSize;
   @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(label, style: T.s(fontSize, color: AppColors.subtle, height: 20)),
-      const SizedBox(width: 20),
-      Expanded(
-        child:
-            valueWidget ??
-            Text(
-              value,
-              textAlign: TextAlign.right,
-              style: T.s(fontSize, height: 20),
-            ),
-      ),
-    ],
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: constraints.maxWidth * .55),
+          child: Text(
+            label,
+            style: T.s(fontSize, color: AppColors.subtle, height: 20),
+          ),
+        ),
+        const SizedBox(width: 20),
+        Expanded(
+          child:
+              valueWidget ??
+              Text(
+                value,
+                textAlign: TextAlign.right,
+                style: T.s(fontSize, height: 20),
+              ),
+        ),
+      ],
+    ),
   );
 }
 
