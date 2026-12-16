@@ -37,3 +37,12 @@ mode tamu, splash, sesi persisten dan routing ke shell melalui callback. Baca
 `flutter run` saat ini menampilkan error/retry splash. Tes memakai SQLite file
 sementara untuk membuktikan operasi auth; aplikasi tidak menyimpan akun bisnis
 palsu di memori atau membuat database auth terpisah. Akun demo menunggu seed R1.
+
+## A7 — Profil dan navigasi
+
+Shell lima menu per role dan profil tersedia di branch berantai A7, berikut
+parameter `featureBuilders` untuk memasang halaman Bima/Rezya/Saya. Lihat
+[handoff A7](../docs/HANDOFF_A7.md). Profil membaca sesi A1; ringkasan bisnis
+menunggu callback data A5/R4. Slot kosong menampilkan halaman belum tersedia.
+Default aplikasi masih menunggu koneksi database R1/R7 di splash; ini belum
+aplikasi dengan seluruh menu bisnis selesai. Main belum digabung otomatis.

@@ -116,3 +116,10 @@ bersama dan Clock WITA. Tanpa callback tersebut, entrypoint default menampilkan
 error/retry splash; akun demo belum tersedia. Implementasi SQLite dan alur UI
 diuji dengan fixture terisolasi. [Handoff A1](docs/HANDOFF_A1.md) menjelaskan
 kontrak untuk Rezya/Bima dan pemasangan shell A7. A1/A2 belum masuk main.
+
+## Progres A7
+
+Profil/shell role dan kontrak penyambungan halaman tersedia pada branch
+`codex/saya/a7-profil-navigasi` (berantai A1/A2). Baca
+[handoff A7](docs/HANDOFF_A7.md). Penyambungan halaman bisnis serta bootstrap
+R1/R7 masih menunggu paket pemiliknya; slot kosong tidak dianggap fitur selesai.

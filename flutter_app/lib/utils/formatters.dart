@@ -6,6 +6,13 @@ class Fmt {
   static String money(num value) =>
       'Rp ${NumberFormat('#,##0', 'id_ID').format(value)}';
   static String twoDigits(int value) => value.toString().padLeft(2, '0');
+
+  /// Format presentasi dari tanggal yang sudah divalidasi domain R7.
+  static String date(String? value) {
+    final date = DateTime.tryParse(value ?? '');
+    return date == null ? '-' : DateFormat('dd MMM yyyy', 'id_ID').format(date);
+  }
+
   static String initials(String name) {
     final parts = name
         .trim()

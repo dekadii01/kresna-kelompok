@@ -90,3 +90,15 @@ publik profil user. Otorisasi DAO Bima/Rezya tetap wajib walau user sudah login.
 AuthRules hanya input auth; R7 tidak perlu membuat salinan aturan yang berbeda.
 Saat ini main entrypoint default belum memiliki callback R1: error/retry splash
 adalah batas integrasi nyata, bukan login palsu/seed ulang.
+
+## A7 — Titik sambungan profil dan shell
+
+Branch `codex/saya/a7-profil-navigasi` berantai dari A1/A2. RootGate sekarang
+memakai shell lima menu A7 secara default. `KoswataBootstrapApp(featureBuilders:,
+pencariSummary:)` menerima body halaman dari pemilik paket, dengan key `AppPage`
+pada `app/feature_pages.dart`. Baca [HANDOFF_A7.md](HANDOFF_A7.md) untuk contoh B8/B3,
+aturan body tab, guard role, guest, ringkasan profil dan route pushed.
+
+Slot belum diisi adalah halaman belum tersedia, bukan fitur selesai/data kosong.
+Ringkasan favorit/ulasan/hunian menunggu data A5/R4; A7 tidak mengarang hitungan.
+R1/R7 masih diperlukan agar bootstrap produksi membuka sesi dan database bersama.

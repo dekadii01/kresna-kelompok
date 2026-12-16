@@ -23,6 +23,13 @@ Future<void> settleAuth(WidgetTester tester) async {
 }
 
 Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      finder,
+      250,
+      scrollable: find.byType(Scrollable).last,
+    );
+  }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
@@ -97,8 +104,10 @@ void main() {
     expect(find.text('Email atau password salah.'), findsOneWidget);
     await tester.enterText(fields.at(1), 'rahasia123');
     await tapVisible(tester, find.text('Masuk'));
-    expect(find.textContaining('Halo, Made.'), findsOneWidget);
-    await tapVisible(tester, find.text('Keluar'));
+    await tapVisible(tester, find.text('Profil'));
+    expect(find.text('Made'), findsOneWidget);
+    await tapVisible(tester, find.text('Keluar dari akun'));
+    await tapVisible(tester, find.text('Ya, keluar'));
     expect(find.byType(LoginPage), findsOneWidget);
     expect(await SessionStore().read(), isNull);
     await tester.pumpWidget(const SizedBox());
@@ -124,10 +133,8 @@ void main() {
       await tester.enterText(fields.at(3), 'rahasia123');
       await tapVisible(tester, find.text('Daftar'));
       expect(find.byType(RegisterPage), findsNothing);
-      expect(
-        find.textContaining('Verifikasi pemilik: Menunggu.'),
-        findsOneWidget,
-      );
+      await tapVisible(tester, find.text('Profil'));
+      expect(find.textContaining('Verifikasi: Menunggu'), findsOneWidget);
       final rows = await tester.runAsync(() => fixture.db.query('users'));
       expect(rows, hasLength(1));
       expect(rows!.single['role'], Role.pemilik);
@@ -151,7 +158,8 @@ void main() {
     );
     await settleAuth(tester);
     await tapVisible(tester, find.text('Jelajahi kos dulu'));
-    expect(find.textContaining('Jelajahi sebagai tamu.'), findsOneWidget);
+    await tapVisible(tester, find.text('Profil'));
+    expect(find.text('Halo, penjelajah.'), findsOneWidget);
     expect(await SessionStore().read(), isNull);
     await tapVisible(tester, find.text('Masuk ke akun'));
     await tester.enterText(
