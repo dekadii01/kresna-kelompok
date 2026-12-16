@@ -78,7 +78,7 @@ Android application ID kelompok adalah `com.kresna.koswata`, sehingga instalasi 
 | --- | --- | --- | --- |
 | Anggota pertama / Saya | `dekadii01`; nama lengkap diisi oleh pemilik | A1–A8 | A2: fondasi UI/state bersama |
 | Rezya | Diisi Rezya memakai akun sendiri | R1–R7 | R7: waktu/validator, lalu R1: database/schema/seed |
-| Bima | Diisi Bima memakai akun sendiri | B1–B8 | Bagian mandiri B1: model/status/input reservasi dan kontrak transaksi |
+| Bima | `Bmntr77` (Bimantara Giri) | B1–B8 | Bagian mandiri B1: model/status/input reservasi dan kontrak transaksi |
 
 Branch fitur: `codex/<anggota>/<paket>-<ringkasan>`. Agent melakukan commit dan push otomatis setelah satu hasil yang terukur selesai dan validasi sesuai aturan lulus. Update `docs/PROGRES.md` pada commit yang sama; hash bisa dicatat sesudah tersedia tanpa membuat rangkaian commit hanya untuk memperbarui hash sendiri.
 
