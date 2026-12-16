@@ -95,14 +95,13 @@ class AppState extends ChangeNotifier {
   Future<void> signOut({String? notice}) async {
     final gateway = _gateway;
     final generation = ++_sessionGeneration;
-    await _persist(generation, gateway.clear);
-    if (_disposed || generation != _sessionGeneration) return;
     _popToRoot();
     _user = null;
     _guest = false;
     _notice = notice;
     tab.value = 0;
     bump();
+    await _persist(generation, gateway.clear);
   }
 
   Future<void> refreshSession() async {

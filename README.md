@@ -107,3 +107,12 @@ Branch `codex/saya/a2-fondasi-ui` memasang tema, komponen bersama dan state
 pada bootstrap. Kontrak dan cara melanjutkan ada di [handoff A2](docs/HANDOFF_A2.md).
 Pernyataan semua paket belum dimulai di atas menjelaskan baseline 5 Desember;
 status terbaru per branch ada di PROGRES. Main menunggu review/instruksi integrasi.
+
+## Progres A1 — 14 Desember 2026
+
+Autentikasi/sesi tersedia pada branch berantai `codex/saya/a1-auth`.
+Status **Berjalan — menunggu R1/R7** untuk wiring produksi ke satu AppDatabase
+bersama dan Clock WITA. Tanpa callback tersebut, entrypoint default menampilkan
+error/retry splash; akun demo belum tersedia. Implementasi SQLite dan alur UI
+diuji dengan fixture terisolasi. [Handoff A1](docs/HANDOFF_A1.md) menjelaskan
+kontrak untuk Rezya/Bima dan pemasangan shell A7. A1/A2 belum masuk main.

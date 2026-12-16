@@ -26,3 +26,14 @@ AppState/AppScope dan DataLoader sudah terpasang pada bootstrap. Baca
 [handoff A2](../docs/HANDOFF_A2.md) untuk signature, contoh integrasi, kontrak
 SessionGateway A1 dan batas dependensi. Login/database bisnis tetap menunggu
 paket terkait. A2 belum otomatis masuk main; lihat PROGRES untuk validasi/review.
+
+## A1 — Autentikasi dan sesi
+
+Branch `codex/saya/a1-auth` berantai dari A2 menyediakan DAO auth, login/registrasi,
+mode tamu, splash, sesi persisten dan routing ke shell melalui callback. Baca
+[handoff A1](../docs/HANDOFF_A1.md) sebelum mengintegrasikan R1/R7/A7.
+
+**Status produksi masih menunggu R1/R7:** tanpa callback database bersama,
+`flutter run` saat ini menampilkan error/retry splash. Tes memakai SQLite file
+sementara untuk membuktikan operasi auth; aplikasi tidak menyimpan akun bisnis
+palsu di memori atau membuat database auth terpisah. Akun demo menunggu seed R1.
