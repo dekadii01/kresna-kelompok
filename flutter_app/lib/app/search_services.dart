@@ -5,6 +5,7 @@ import '../widgets/common.dart';
 import '../widgets/data_loader.dart';
 import '../widgets/sheet.dart';
 import '../pages/auth/login_page.dart';
+import '../pages/pencari/detail_kos_page.dart';
 import 'app_state.dart';
 
 abstract interface class SearchRepository {
@@ -82,22 +83,7 @@ void openSearchDetail(
     MaterialPageRoute<void>(
       builder: (ctx) =>
           builder?.call(ctx, id, start, months) ??
-          Scaffold(
-            body: SafeArea(
-              child: Column(
-                children: [
-                  PageHeader(
-                    title: 'Detail kos',
-                    onBack: () => Navigator.of(ctx).pop(),
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text('Detail kos belum tersedia.'),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          DetailKosPage(kosId: id, startDate: start, months: months),
     ),
   );
 }

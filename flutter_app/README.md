@@ -54,3 +54,12 @@ Beranda/Cari mengikuti UI referensi dan terpasang pada shell A7 di branch
 urutan dan periode tersedia dengan kontrak data. Baca [handoff A3](../docs/HANDOFF_A3.md).
 Produksi tetap menunggu adapter KosDao/Clock Rezya serta detail/favorit A4/A5.
 Tidak ada database pencarian atau seed kedua; fixture uji tidak ikut runtime.
+
+## A4 — Detail Kos, peta dan kontak
+
+Detail Kos terhubung sebagai tujuan default A3 pada branch A4: hero/statistik,
+kamar/periode/biaya, galeri referensi, ulasan, FAQ, peta native dan kontak draf
+WhatsApp/Maps. Lihat [handoff A4](../docs/HANDOFF_A4.md) untuk adapter DetailServices,
+proyeksi publik R2/R3/R5 dan RentalSelection ke form Bima. PhotoStorage tersedia
+untuk R2. Produksi masih menunggu DB/Clock/adapter Rezya serta B1/A5; tidak ada
+pembuatan data bisnis palsu atau database detail kedua. Belum merge main otomatis.
