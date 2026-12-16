@@ -18,3 +18,11 @@ flutter run
 ```
 
 Dependensi, lockfile, dan foto bersama sudah disediakan sebagai fondasi. Database, sesi, komponen tema final, halaman dan aturan bisnis diimplementasikan oleh pemilik paketnya. Akun demo referensi baru dapat digunakan setelah seed/auth selesai; jangan mengklaim tersedia pada bootstrap ini.
+
+## A2 — Fondasi bersama tersedia
+
+Pada branch `codex/saya/a2-fondasi-ui`, tema DM Sans lokal/monokrom, komponen UI,
+AppState/AppScope dan DataLoader sudah terpasang pada bootstrap. Baca
+[handoff A2](../docs/HANDOFF_A2.md) untuk signature, contoh integrasi, kontrak
+SessionGateway A1 dan batas dependensi. Login/database bisnis tetap menunggu
+paket terkait. A2 belum otomatis masuk main; lihat PROGRES untuk validasi/review.

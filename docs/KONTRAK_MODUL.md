@@ -63,3 +63,12 @@ Nama dan parameter lengkap mengikuti referensi. Jika perlu merapikan pemisahan f
 - Commit hasil mandiri yang benar-benar selesai dan lulus validasi. Catat paket masih **Berjalan — menunggu <ID>** bila alur lengkap belum terhubung.
 - Jangan menyalin seluruh paket anggota lain untuk membuka dependensi. Setelah PR dependensi masuk main, perbarui baseline yang bersih lalu sambungkan ke SQLite dan jalankan tes integrasi.
 - Semua paket tetap memerlukan alur end-to-end dan bukti validasi sebelum status **Selesai**.
+
+## Handoff fondasi A2 — 14 Desember 2026
+
+Implementasi tersedia di branch `codex/saya/a2-fondasi-ui`, belum masuk main.
+Kontrak lengkap dan perubahan terhadap signature referensi dicatat pada
+[HANDOFF_A2.md](HANDOFF_A2.md). Gunakan `AppScope.read/of`, `AppState.bump`,
+`DataLoader(deps, load, builder, errorBuilder)`. A1 menyediakan implementasi
+SessionGateway; R7 tetap memasok Clock/exception/validasi. DateField menerima
+DateTime value/batas dari caller, tanpa menghitung waktu/aturan domain sendiri.

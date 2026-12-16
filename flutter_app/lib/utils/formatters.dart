@@ -1,0 +1,20 @@
+import 'package:intl/intl.dart';
+
+/// Format tampilan saja; aturan tanggal/nominal domain tetap milik R7.
+class Fmt {
+  Fmt._();
+  static String money(num value) =>
+      'Rp ${NumberFormat('#,##0', 'id_ID').format(value)}';
+  static String twoDigits(int value) => value.toString().padLeft(2, '0');
+  static String initials(String name) {
+    final parts = name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .take(2);
+    final text = parts
+        .map((p) => String.fromCharCode(p.runes.first).toUpperCase())
+        .join();
+    return text.isEmpty ? '?' : text;
+  }
+}
