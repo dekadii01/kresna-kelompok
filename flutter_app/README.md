@@ -46,3 +46,11 @@ parameter `featureBuilders` untuk memasang halaman Bima/Rezya/Saya. Lihat
 menunggu callback data A5/R4. Slot kosong menampilkan halaman belum tersedia.
 Default aplikasi masih menunggu koneksi database R1/R7 di splash; ini belum
 aplikasi dengan seluruh menu bisnis selesai. Main belum digabung otomatis.
+
+## A3 — Beranda dan pencarian
+
+Beranda/Cari mengikuti UI referensi dan terpasang pada shell A7 di branch
+`codex/saya/a3-beranda-pencarian`. Filter nama/alamat, Bali, jenis, harga/fasilitas,
+urutan dan periode tersedia dengan kontrak data. Baca [handoff A3](../docs/HANDOFF_A3.md).
+Produksi tetap menunggu adapter KosDao/Clock Rezya serta detail/favorit A4/A5.
+Tidak ada database pencarian atau seed kedua; fixture uji tidak ikut runtime.

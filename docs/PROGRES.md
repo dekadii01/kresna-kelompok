@@ -8,7 +8,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | --- | --- | --- | --- | --- | --- |
 | A1 | Saya | Auth dan sesi | Berjalan — menunggu R1, R7 | `codex/saya/a1-auth` (berantai dari A2, belum PR) | 14 Desember: DAO SQLite dan UI auth/sesi diuji; analyze bersih, 33 tes target lulus; lihat HANDOFF_A1.md. |
 | A2 | Saya | Fondasi UI/state bersama | Siap review | `codex/saya/a2-fondasi-ui` (belum PR) | 14 Desember 2026: tema/widget/state/DataLoader terpasang; analyze bersih, 18 tes lulus; lihat HANDOFF_A2.md. |
-| A3 | Saya | Beranda dan pencarian | Belum dimulai | — | — |
+| A3 | Saya | Beranda dan pencarian | Berjalan — menunggu R1/R2/R3/R5/R7, A4/A5 | `codex/saya/a3-beranda-pencarian` (berantai A7, belum PR) | UI/filter/kontrak baca teruji; analyze bersih, 53 tes target lulus, APK debug; HANDOFF_A3.md. |
 | A4 | Saya | Detail kos dan kontak | Belum dimulai | — | — |
 | A5 | Saya | Favorit, ulasan, moderasi | Belum dimulai | — | — |
 | A6 | Saya | Barang penghuni | Belum dimulai | — | — |
@@ -105,3 +105,30 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   Kos Saya tetap ada tanpa hunian, tetapi halaman bisnisnya milik B8, belum selesai A7.
 - Review Bima memakai diff A7 terhadap A1. Main belum di-merge; urutan integrasi
   A2 → A1 → A7 dan pertahankan progres/commit seluruh anggota.
+
+### 14 Desember 2026 — Saya / A3 (UI, filter dan kontrak baca)
+
+- Branch `codex/saya/a3-beranda-pencarian` berantai A7 (`71a682a`), A1/A2.
+  Beranda/Cari menjadi default shell pencari. Adaptasi stack, lokasi, daftar,
+  filter, sort dan formatter referensi dijelaskan di [HANDOFF_A3.md](HANDOFF_A3.md).
+- Nama/alamat, Bali, jenis, harga/fasilitas pada kamar yang sama, tanggal/durasi,
+  akhir eksklusif, reset dan callback detail tersedia. Snapshot baca immutabel
+  untuk kamar; DataLoader menjaga hasil lama saat periode/actor/adapter berubah.
+- Validasi akhir: `flutter analyze --no-pub --fatal-infos` tanpa isu;
+  `flutter test --no-pub` **53 tes lulus** (41 sebelumnya + 5 aturan A3 + 7 widget A3).
+  Tes mencakup konflik filter antar-kamar, urutan harga kamar cocok, query/filter,
+  batas tanggal/durasi, penerusan periode ke repository/detail, reset/empty,
+  respons terlambat, error/retry, deck/lokasi dan layar sempit/keyboard/teks besar.
+  Error state tanpa adapter juga lulus regresi teks besar A7 setelah dapat digulir.
+- `flutter build apk --debug --no-pub` berhasil. APK lokal ada di
+  `flutter_app/build/app/outputs/flutter-apk/app-debug.apk`, tidak masuk Git.
+  Peringatan native-access Java tidak menghalangi build.
+- Snapshot **106 file sesuai hash**; file Dart diformat. Review langsung Android
+  belum dilakukan: perangkat Android/emulator belum tersedia pada pemeriksaan sesi ini.
+- **Berjalan — menunggu R1/R2/R3/R5/R7 dan A4/A5.** Tidak membuat database/seed,
+  model persisten kos/kamar, atau mesin availability kedua. Adapter produksi harus
+  membaca KosDao yang sama. Kalender dan data fixture hanya untuk tes. Tanpa
+  adapter tampil error/retry; default bootstrap masih menunggu database R1.
+- A4 memasang detailBuilder dan meneruskan periode ke form Bima; A5 memasang port
+  favorit. Sampai itu tersedia, tidak ada klaim alur cari → reservasi selesai.
+  Review Bima memakai diff A3 terhadap A7; main belum digabung otomatis.

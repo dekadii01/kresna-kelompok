@@ -6,6 +6,11 @@ class Fmt {
   static String money(num value) =>
       'Rp ${NumberFormat('#,##0', 'id_ID').format(value)}';
   static String twoDigits(int value) => value.toString().padLeft(2, '0');
+  static String rupiah(int value) => money(value);
+  static String rating(double value) =>
+      NumberFormat('0.0', 'id_ID').format(value);
+  static String ratingShort(double value) =>
+      NumberFormat('0.#', 'id_ID').format(value);
 
   /// Format presentasi dari tanggal yang sudah divalidasi domain R7.
   static String date(String? value) {

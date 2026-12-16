@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'app/app_state.dart';
 import 'app/auth_services.dart';
 import 'app/feature_pages.dart';
+import 'app/search_services.dart';
 import 'app/root_gate.dart';
 import 'app/theme.dart';
 import 'models/auth.dart';
@@ -21,11 +22,13 @@ class KoswataBootstrapApp extends StatefulWidget {
     this.destinations = const {},
     this.featureBuilders = const {},
     this.pencariSummary,
+    this.searchServices = const SearchServices(),
   });
   final Future<AuthRepository> Function()? openAuth;
   final Map<String, WidgetBuilder> destinations;
   final Map<AppPage, WidgetBuilder> featureBuilders;
   final WidgetBuilder? pencariSummary;
+  final SearchServices searchServices;
   @override
   State<KoswataBootstrapApp> createState() => _KoswataBootstrapAppState();
 }
@@ -83,21 +86,24 @@ class _KoswataBootstrapAppState extends State<KoswataBootstrapApp>
     services: _services,
     child: AppScope(
       state: _state,
-      child: FeaturePages(
-        builders: widget.featureBuilders,
-        pencariSummary: widget.pencariSummary,
-        child: AuthDestinations(
-          builders: widget.destinations,
-          child: MaterialApp(
-            title: 'Koswata',
-            debugShowCheckedModeBanner: false,
-            navigatorKey: rootNavigatorKey,
-            scaffoldMessengerKey: rootMessengerKey,
-            theme: buildTheme(),
-            locale: const Locale('id', 'ID'),
-            supportedLocales: const [Locale('id', 'ID')],
-            localizationsDelegates: GlobalMaterialLocalizations.delegates,
-            home: const SplashPage(),
+      child: SearchScope(
+        services: widget.searchServices,
+        child: FeaturePages(
+          builders: widget.featureBuilders,
+          pencariSummary: widget.pencariSummary,
+          child: AuthDestinations(
+            builders: widget.destinations,
+            child: MaterialApp(
+              title: 'Koswata',
+              debugShowCheckedModeBanner: false,
+              navigatorKey: rootNavigatorKey,
+              scaffoldMessengerKey: rootMessengerKey,
+              theme: buildTheme(),
+              locale: const Locale('id', 'ID'),
+              supportedLocales: const [Locale('id', 'ID')],
+              localizationsDelegates: GlobalMaterialLocalizations.delegates,
+              home: const SplashPage(),
+            ),
           ),
         ),
       ),
