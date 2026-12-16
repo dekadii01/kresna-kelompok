@@ -254,13 +254,15 @@ Isi satu baris per paket saat pekerjaan berjalan. Tautkan bukti GitHub yang nyat
 
 | Anggota | ID paket | Issue | Branch / PR | Commit utama | Bukti UI / uji | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Saya | A2 | — | `codex/saya/a2-fondasi-ui` | Commit A2 pada branch tersebut | Analyze bersih, 18 tes lulus; HANDOFF_A2.md | Siap review Bima |
-| Saya | A1 | — | `codex/saya/a1-auth` (berantai A2) | Commit A1 pada branch tersebut | Analyze bersih; 33 tes target lulus; HANDOFF_A1.md | Berjalan — menunggu R1, R7 |
-| Saya | A7 | — | `codex/saya/a7-profil-navigasi` (berantai A1/A2) | Commit A7 pada branch tersebut | Analyze bersih, 41 tes target, APK debug; HANDOFF_A7.md | Berjalan — menunggu R1 dan integrasi halaman/data |
-| Saya | A3 | — | `codex/saya/a3-beranda-pencarian` (berantai A7) | Commit A3 pada branch tersebut | Analyze bersih, 53 tes target, APK debug; HANDOFF_A3.md | Berjalan — menunggu dependency data/A4/A5 |
-| Saya | A4–A6, A8 | — | — | — | — | Belum dimulai |
+| Saya | A2 | — | [PR #1](https://github.com/dekadii01/kresna-kelompok/pull/1) merged main | Commit A2 pada branch tersebut | Analyze bersih, 18 tes lulus; HANDOFF_A2.md | Berjalan — menunggu review HP |
+| Saya | A1 | — | [PR #2](https://github.com/dekadii01/kresna-kelompok/pull/2) merged main | Commit A1 pada branch tersebut | Analyze bersih; 33 tes target lulus; HANDOFF_A1.md | Berjalan — menunggu R1, R7 |
+| Saya | A7 | — | [PR #3](https://github.com/dekadii01/kresna-kelompok/pull/3) merged main | Commit A7 pada branch tersebut | Analyze bersih, 41 tes target, APK debug; HANDOFF_A7.md | Berjalan — menunggu R1 dan integrasi halaman/data |
+| Saya | A3 | — | [PR #4](https://github.com/dekadii01/kresna-kelompok/pull/4) merged main | Commit A3 pada branch tersebut | Analyze bersih, 53 tes target, APK debug; HANDOFF_A3.md | Berjalan — menunggu dependency data/A4/A5 |
+| Saya | A4 | — | [Draft PR #13](https://github.com/dekadii01/kresna-kelompok/pull/13) | 1c6fadc | Validasi branch: 71 tes/analyze/APK | Berjalan — menunggu dependensi/review |
+| Saya | A5 | — | [Draft PR #14](https://github.com/dekadii01/kresna-kelompok/pull/14) | fa6b67b | Validasi branch: 86 tes/analyze/APK | Berjalan — menunggu dependensi/review |
+| Saya | A6, A8 | — | — | — | — | Belum dimulai |
 | Rezya | R1–R7; isi satu baris per paket | — | — | — | — | Belum dimulai |
-| Bima | B1–B8; isi satu baris per paket | — | — | — | — | Belum dimulai |
+| Bima | B1–B8 | — | Draft PR #5–#12; rincian docs/PROGRES.md | Commit asli Bima pada tiap PR | PR diverifikasi, bukan klaim produksi selesai | Berjalan — menunggu dependensi/review |
 
 Saat menyiapkan presentasi, setiap anggota mendemokan dan menjelaskan fitur miliknya, menunjukkan commit/PR, serta menjelaskan aturan database dan pengujiannya. Dokumentasi akhir memuat kontribusi ketiganya beserta pekerjaan integrasi yang benar-benar dilakukan.
 

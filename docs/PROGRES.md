@@ -6,13 +6,13 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 
 | ID | Anggota | Fitur | Status | Branch / PR | Bukti validasi / commit |
 | --- | --- | --- | --- | --- | --- |
-| A1 | Saya | Auth dan sesi | Berjalan — menunggu R1, R7 | `codex/saya/a1-auth` (berantai dari A2, belum PR) | 14 Desember: DAO SQLite dan UI auth/sesi diuji; analyze bersih, 33 tes target lulus; lihat HANDOFF_A1.md. |
-| A2 | Saya | Fondasi UI/state bersama | Siap review | `codex/saya/a2-fondasi-ui` (belum PR) | 14 Desember 2026: tema/widget/state/DataLoader terpasang; analyze bersih, 18 tes lulus; lihat HANDOFF_A2.md. |
-| A3 | Saya | Beranda dan pencarian | Berjalan — menunggu R1/R2/R3/R5/R7, A4/A5 | `codex/saya/a3-beranda-pencarian` (berantai A7, belum PR) | UI/filter/kontrak baca teruji; analyze bersih, 53 tes target lulus, APK debug; HANDOFF_A3.md. |
-| A4 | Saya | Detail kos dan kontak | Belum dimulai | — | — |
-| A5 | Saya | Favorit, ulasan, moderasi | Belum dimulai | — | — |
+| A1 | Saya | Auth dan sesi | Berjalan — menunggu R1, R7 | [PR #2](https://github.com/dekadii01/kresna-kelompok/pull/2), merged ke main | 14 Desember: DAO SQLite dan UI auth/sesi diuji; analyze bersih, 33 tes target lulus; lihat HANDOFF_A1.md. |
+| A2 | Saya | Fondasi UI/state bersama | Berjalan — menunggu review HP | [PR #1](https://github.com/dekadii01/kresna-kelompok/pull/1), merged ke main | 14 Desember 2026: tema/widget/state/DataLoader terpasang; analyze bersih, 18 tes lulus; lihat HANDOFF_A2.md. |
+| A3 | Saya | Beranda dan pencarian | Berjalan — menunggu R1/R2/R3/R5/R7, A4/A5 | [PR #4](https://github.com/dekadii01/kresna-kelompok/pull/4), merged ke main | UI/filter/kontrak baca teruji; analyze bersih, 53 tes target lulus, APK debug; HANDOFF_A3.md. |
+| A4 | Saya | Detail kos dan kontak | Berjalan — menunggu data/R7/A5/B1 dan review | [Draft PR #13](https://github.com/dekadii01/kresna-kelompok/pull/13), base main | Commit 1c6fadc; validasi branch A4: 71 tes/analyze/APK. Belum masuk main. |
+| A5 | Saya | Favorit, ulasan, moderasi | Berjalan — menunggu R1/R2/R7/R6 dan review | [Draft PR #14](https://github.com/dekadii01/kresna-kelompok/pull/14), base A4 | Commit fa6b67b; validasi branch A5: 86 tes/analyze/APK. Belum masuk main. |
 | A6 | Saya | Barang penghuni | Belum dimulai | — | — |
-| A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | `codex/saya/a7-profil-navigasi` (berantai A1/A2, belum PR) | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
+| A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | [PR #3](https://github.com/dekadii01/kresna-kelompok/pull/3), merged ke main | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
 | A8 | Saya | Admin kelola user | Belum dimulai | — | — |
 | R1 | Rezya | Database/schema/seed | Belum dimulai | — | — |
 | R2 | Rezya | Kelola kos | Belum dimulai | — | — |
@@ -21,18 +21,19 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | R5 | Rezya | Ketersediaan periode | Belum dimulai | — | — |
 | R6 | Rezya | Admin dashboard/verifikasi/kos | Belum dimulai | — | — |
 | R7 | Rezya | Waktu/validator/exception bersama | Belum dimulai | — | — |
-| B1 | Bima | Pengajuan sewa dan reservasi | Belum dimulai | — | — |
-| B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
-| B3 | Bima | Pembayaran | Belum dimulai | — | — |
-| B4 | Bima | Tagihan dan Belum Bayar | Belum dimulai | — | — |
-| B5 | Bima | Deposit manual | Belum dimulai | — | — |
-| B6 | Bima | Perpanjangan | Belum dimulai | — | — |
-| B7 | Bima | Pengajuan keluar | Belum dimulai | — | — |
-| B8 | Bima | Kos Saya/dashboard pemilik | Belum dimulai | — | — |
+| B1 | Bima | Pengajuan sewa dan reservasi | Berjalan — menunggu dependensi/review | [Draft PR #5](https://github.com/dekadii01/kresna-kelompok/pull/5) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B2 | Bima | Check-in/pembatalan/no-show | Berjalan — menunggu dependensi/review | [Draft PR #11](https://github.com/dekadii01/kresna-kelompok/pull/11) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B3 | Bima | Pembayaran | Berjalan — menunggu dependensi/review | [Draft PR #7](https://github.com/dekadii01/kresna-kelompok/pull/7) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B4 | Bima | Tagihan dan Belum Bayar | Berjalan — menunggu dependensi/review | [Draft PR #6](https://github.com/dekadii01/kresna-kelompok/pull/6) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B5 | Bima | Deposit manual | Berjalan — menunggu dependensi/review | [Draft PR #8](https://github.com/dekadii01/kresna-kelompok/pull/8) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B6 | Bima | Perpanjangan | Berjalan — menunggu dependensi/review | [Draft PR #9](https://github.com/dekadii01/kresna-kelompok/pull/9) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B7 | Bima | Pengajuan keluar | Berjalan — menunggu dependensi/review | [Draft PR #10](https://github.com/dekadii01/kresna-kelompok/pull/10) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B8 | Bima | Kos Saya/dashboard pemilik | Berjalan — menunggu dependensi/review | [Draft PR #12](https://github.com/dekadii01/kresna-kelompok/pull/12) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
 
 ## Catatan integrasi
 
-- Belum ada PR fitur yang digabung setelah bootstrap.
+- 16 Desember 2026: PR #1–#4 sudah di-approve Bima dan merged berurutan ke main.
+- Catatan bertanggal sebelum 16 Desember di bawah adalah riwayat; tabel dan catatan integrasi terbaru menjadi status sekarang.
 - Semua anggota memakai identitas sendiri dan branch paket sesuai AGENTS.
 - Simpan keputusan perubahan kontrak di KONTRAK_MODUL; catatan pengerjaan nyata dapat ditambahkan di bawah dengan tanggal, anggota, ID, hasil dan dependensi.
 
@@ -132,3 +133,40 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 - A4 memasang detailBuilder dan meneruskan periode ke form Bima; A5 memasang port
   favorit. Sampai itu tersedia, tidak ada klaim alur cari → reservasi selesai.
   Review Bima memakai diff A3 terhadap A7; main belum digabung otomatis.
+
+## Integrasi fondasi — 16 Desember 2026
+
+Integrator Saya/dekadii01, mengikuti persetujuan pengguna. Semua PR diperiksa
+melalui GitHub API: reviewer Bmntr77 memberi APPROVED pada SHA head yang sama,
+semua CI validate sukses, tidak ada thread review belum terselesaikan. PR ditandai
+Ready for review lalu di-merge menggunakan merge commit; base PR berikutnya
+secara berurutan dipindahkan ke main. Tidak squash/rebase/force push/hapus branch.
+
+| Paket | PR | Commit fitur | Merge commit |
+| --- | --- | --- | --- |
+| A2 | #1 | ba1c815 | a5fb99e |
+| A1 | #2 | 17899a4 | 11ee9d0 |
+| A7 | #3 | 71a682a | c9ed258 |
+| A3 | #4 | a415dac | a2701e1 |
+
+Main terverifikasi pada `a2701e1e7a965fe5e947b600d459834aa6d8ec51`;
+tree sama dengan A3 yang direview. Validasi ulang main: analyze --fatal-infos
+bersih, **53 tes lulus**, build APK debug berhasil. Angka 71/86 tes milik branch
+A4/A5 dan tidak diklaim sebagai tes main. Review HP belum dilakukan.
+Default runtime masih menunggu koneksi DB R1/R7; komponen A2 dan shell A7 kini
+bisa dipakai Bima dari main, tetapi DAO produksi B1–B8 tetap menunggu Rezya.
+
+Draft PR A4 #13 (base main) dan A5 #14 (base A4) dibuka untuk review Bima.
+Handoff A4/A5 tersedia pada branch masing-masing; belum disalin ke main.
+PR Bima #5–#12 masih draft/open pada pemeriksaan ini. Belum ada branch Rezya
+terlihat di origin; ini bukan pernyataan tentang pekerjaan lokal Rezya.
+
+Catatan review Bima non-blocking tetap terbuka untuk revisi terpisah:
+- A1/A7: pemulihan/logout ketika preferences gagal dihapus, serta penanganan
+  tombol tamu ketika penghapusan sesi masih berjalan.
+- A2/A7/A3: Fmt.month, parsing tanggal ketat, helper konversi tanggal bersama,
+  dan semantics DateField yang membacakan nilai terpilih.
+- A3/B1/R7: kontrak kalender tunggal masih usulan; belum ada bukti persetujuan
+  Rezya. Tidak mengubah KalenderSewa atau mengklaim kesepakatan sudah tercapai.
+- Saat integrasi PR Bima, pertahankan baris kontribusi/handoff B1–B8 pada konflik
+  dokumen dan identitas author aslinya.

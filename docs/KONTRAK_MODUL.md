@@ -115,3 +115,13 @@ meneruskan start/end, dan hanya memakai kamar yang tersedia dari R5. Filter
 harga/fasilitas cocok pada kamar yang sama; periode dan durasi diteruskan ke A4.
 Tanpa adapter, tampil error/retry, bukan data demo permanen atau hasil kosong palsu.
 A3 masih menunggu R1/R2/R3/R5/R7 dan sambungan A4/A5.
+
+## Koordinasi kalender — 16 Desember 2026 (usulan, belum disepakati)
+
+Review Bima pada PR #4 memastikan SearchCalendar A3 dan KalenderSewa B1 memiliki
+signature yang sama: today(), addDays(date,days), addMonths(date,months),
+isDate(value). Arah usulan dekadii01 adalah satu kontrak bersama dan implementasi
+produksi menggunakan Clock WITA R7. Lokasi file dan penyesuaian import masih
+perlu persetujuan Rezya serta koordinasi Bima. Belum mengubah kedua kontrak atau
+branch B1. Tidak membuat algoritme tanggal/akhir bulan ketiga. Catatan ini adalah
+usulan terbuka, bukan persetujuan atas nama anggota lain.
