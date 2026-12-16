@@ -116,12 +116,41 @@ harga/fasilitas cocok pada kamar yang sama; periode dan durasi diteruskan ke A4.
 Tanpa adapter, tampil error/retry, bukan data demo permanen atau hasil kosong palsu.
 A3 masih menunggu R1/R2/R3/R5/R7 dan sambungan A4/A5.
 
-## Koordinasi kalender — 16 Desember 2026 (usulan, belum disepakati)
+## Koordinasi kalender — 16 Desember 2026 (disepakati)
 
-Review Bima pada PR #4 memastikan SearchCalendar A3 dan KalenderSewa B1 memiliki
-signature yang sama: today(), addDays(date,days), addMonths(date,months),
-isDate(value). Arah usulan dekadii01 adalah satu kontrak bersama dan implementasi
-produksi menggunakan Clock WITA R7. Lokasi file dan penyesuaian import masih
-perlu persetujuan Rezya serta koordinasi Bima. Belum mengubah kedua kontrak atau
-branch B1. Tidak membuat algoritme tanggal/akhir bulan ketiga. Catatan ini adalah
-usulan terbuka, bukan persetujuan atas nama anggota lain.
+Pengguna menyampaikan di chat bahwa Rezya menyetujui usulan satu kontrak kalender
+bersama. Persetujuan ini dicatat berdasarkan laporan pengguna; bukan hasil akses
+ke chat pribadi Rezya. Kesepakatan desain sudah tercapai, implementasi masih
+perlu disambungkan pada branch masing-masing.
+
+Kontrak bersama menggunakan `KalenderSewa` di
+`flutter_app/lib/models/kalender_sewa.dart`, yang sudah ditulis Bima pada B1.
+Pertahankan kontribusi/commit Bima saat integrasi; jangan membuat deklarasi
+interface kedua di lokasi lain. Signature tetap:
+
+```dart
+String today();
+String addDays(String date, int days);
+String addMonths(String date, int months);
+bool isDate(String? value);
+```
+
+Semua nilai tanggal berupa YYYY-MM-DD dalam WITA. addMonths mempertahankan aturan
+akhir bulan referensi, dan hasil akhir kontrak dipakai eksklusif. Validator ketat
+menolak tanggal yang tidak benar-benar ada. Tidak membuat algoritme kalender baru.
+
+Pembagian penyesuaian:
+- Bima mempertahankan satu deklarasi KalenderSewa dari B1 dan menyesuaikan
+  dokumentasi/import pemakainya sesuai keputusan bersama. Tidak menambahkan
+  implementasi produksi sendiri atau mengambil alih Clock R7.
+- Saya menyesuaikan SearchCalendar A3 menjadi alias ke KalenderSewa saat kontrak
+  B1 tersedia pada baseline integrasi, agar pemakai A3/A4 tidak memakai interface
+  duplikat. Penyesuaian alias ini belum diimplementasikan oleh commit dokumentasi.
+- Rezya menyediakan satu adapter produksi ke Clock WITA R7 yang memenuhi
+  KalenderSewa. Pencarian, detail dan reservasi menerima adapter yang sama.
+- Setelah branch terkait tersedia, jalankan analyze, tes periode/tanggal akhir
+  bulan dan integrasi pencarian ke pengajuan. Fixture tes boleh terpisah, tetapi
+  seluruhnya mengimplementasikan kontrak yang sama.
+
+Persetujuan bukan bukti implementasi selesai. Commit dokumentasi ini tidak
+mengubah source B1/A3/R7; registry DB dan Clock produksi masih dependensi terbuka.

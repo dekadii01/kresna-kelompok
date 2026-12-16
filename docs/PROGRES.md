@@ -166,7 +166,18 @@ Catatan review Bima non-blocking tetap terbuka untuk revisi terpisah:
   tombol tamu ketika penghapusan sesi masih berjalan.
 - A2/A7/A3: Fmt.month, parsing tanggal ketat, helper konversi tanggal bersama,
   dan semantics DateField yang membacakan nilai terpilih.
-- A3/B1/R7: kontrak kalender tunggal masih usulan; belum ada bukti persetujuan
-  Rezya. Tidak mengubah KalenderSewa atau mengklaim kesepakatan sudah tercapai.
+- A3/B1/R7: pengguna mengonfirmasi persetujuan Rezya lewat chat pada 16 Desember.
+  Desain satu kontrak disepakati; penyesuaian source/adapter belum dikerjakan.
+  Rincian signature dan tanggung jawab ada di KONTRAK_MODUL.md.
 - Saat integrasi PR Bima, pertahankan baris kontribusi/handoff B1–B8 pada konflik
   dokumen dan identitas author aslinya.
+
+### Pembaruan kesepakatan kalender — 16 Desember 2026
+
+Pengguna menyampaikan persetujuan Rezya lewat chat. Penghambat kesepakatan desain
+A3/B1/R7 sudah terangkat. Gunakan satu KalenderSewa milik B1 sebagai kontrak
+bersama; SearchCalendar A3 diarahkan menjadi alias pada penyesuaian berikutnya,
+dan implementasi produksi tetap adapter Clock WITA R7 milik Rezya.
+Perubahan ini hanya dokumentasi: tidak mengubah branch Bima atau mengklaim
+adapter/DB produksi sudah terhubung. Bima dapat melanjutkan penyesuaian kontrak
+pada branch miliknya sesuai pembagian di KONTRAK_MODUL.md.
