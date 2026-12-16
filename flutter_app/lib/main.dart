@@ -6,6 +6,8 @@ import 'app/auth_services.dart';
 import 'app/feature_pages.dart';
 import 'app/search_services.dart';
 import 'app/detail_services.dart';
+import 'app/social_services.dart';
+import 'pages/pencari/review_editor.dart';
 import 'app/root_gate.dart';
 import 'app/theme.dart';
 import 'models/auth.dart';
@@ -27,6 +29,7 @@ class KoswataBootstrapApp extends StatefulWidget {
     this.searchServices = const SearchServices(),
     this.detailServices = const DetailServices(),
     this.externalLauncher,
+    this.socialServices,
   });
   final Future<AuthRepository> Function()? openAuth;
   final Map<String, WidgetBuilder> destinations;
@@ -35,6 +38,7 @@ class KoswataBootstrapApp extends StatefulWidget {
   final SearchServices searchServices;
   final DetailServices detailServices;
   final ExternalLauncher? externalLauncher;
+  final SocialServices? socialServices;
   @override
   State<KoswataBootstrapApp> createState() => _KoswataBootstrapAppState();
 }
@@ -92,27 +96,51 @@ class _KoswataBootstrapAppState extends State<KoswataBootstrapApp>
     services: _services,
     child: AppScope(
       state: _state,
-      child: ExternalLinks(
-        launcher: widget.externalLauncher,
-        child: DetailScope(
-          services: widget.detailServices,
-          child: SearchScope(
-            services: widget.searchServices,
-            child: FeaturePages(
-              builders: widget.featureBuilders,
-              pencariSummary: widget.pencariSummary,
-              child: AuthDestinations(
-                builders: widget.destinations,
-                child: MaterialApp(
-                  title: 'Koswata',
-                  debugShowCheckedModeBanner: false,
-                  navigatorKey: rootNavigatorKey,
-                  scaffoldMessengerKey: rootMessengerKey,
-                  theme: buildTheme(),
-                  locale: const Locale('id', 'ID'),
-                  supportedLocales: const [Locale('id', 'ID')],
-                  localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                  home: const SplashPage(),
+      child: SocialScope(
+        services: widget.socialServices,
+        child: ExternalLinks(
+          launcher: widget.externalLauncher,
+          child: DetailScope(
+            services: DetailServices(
+              repository: widget.detailServices.repository,
+              reviews:
+                  widget.detailServices.reviews ??
+                  widget.socialServices?.reviews,
+              reviewEditorBuilder:
+                  widget.detailServices.reviewEditorBuilder ??
+                  (widget.socialServices == null
+                      ? null
+                      : (ctx, kos, own, id) =>
+                            ReviewEditor(kos: kos, own: own, userId: id)),
+              rentalFormBuilder: widget.detailServices.rentalFormBuilder,
+              mapBuilder: widget.detailServices.mapBuilder,
+            ),
+            child: SearchScope(
+              services: SearchServices(
+                repository: widget.searchServices.repository,
+                calendar: widget.searchServices.calendar,
+                favorites:
+                    widget.searchServices.favorites ??
+                    widget.socialServices?.favorites,
+                detailBuilder: widget.searchServices.detailBuilder,
+              ),
+              child: FeaturePages(
+                builders: widget.featureBuilders,
+                pencariSummary: widget.pencariSummary,
+                child: AuthDestinations(
+                  builders: widget.destinations,
+                  child: MaterialApp(
+                    title: 'Koswata',
+                    debugShowCheckedModeBanner: false,
+                    navigatorKey: rootNavigatorKey,
+                    scaffoldMessengerKey: rootMessengerKey,
+                    theme: buildTheme(),
+                    locale: const Locale('id', 'ID'),
+                    supportedLocales: const [Locale('id', 'ID')],
+                    localizationsDelegates:
+                        GlobalMaterialLocalizations.delegates,
+                    home: const SplashPage(),
+                  ),
                 ),
               ),
             ),

@@ -129,3 +129,13 @@ tersedia sesuai start/end. A4 memakai kalender A3, tanpa interface waktu baru.
 Form Bima mengubah RentalSelection ke PengajuanInput dengan SnapshotSewa biayaDilihat,
 lalu memeriksa ulang penawaran/konflik di DAO sebelum create. A5 tetap memiliki
 mutasi ulasan/favorit. Runtime produksi masih menunggu dependency yang disebutkan.
+
+## A5 — Favorit, ulasan dan moderasi (15 Desember 2026)
+
+[HANDOFF_A5.md](HANDOFF_A5.md) memuat DDL SocialSchema untuk R1 pada koneksi
+bersama, FavoritDao implements SearchFavorites, UlasanDao implements DetailReviews,
+serta SocialServices.listings untuk adapter R2. Root memasang callback A3/A4 dan
+body Favorit A7 secara default bila socialServices diberikan. R6 memasang
+showReviewModeration(context,kosId,kosNama) pada Kelola Kos. Rating berasal dari
+AVG/COUNT ulasan, bukan state kedua. Semua baca privat/mutasi memeriksa aktor.
+Paket masih menunggu registry/bootstrap R1, listing/agregat R2, Clock R7 dan R6.
