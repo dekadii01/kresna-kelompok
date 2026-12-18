@@ -6,6 +6,8 @@ import 'app/auth_services.dart';
 import 'app/feature_pages.dart';
 import 'app/search_services.dart';
 import 'app/barang_services.dart';
+import 'app/admin_user_services.dart';
+import 'models/admin_user.dart';
 import 'database/barang_dao.dart';
 import 'app/root_gate.dart';
 import 'app/theme.dart';
@@ -26,6 +28,7 @@ class KoswataBootstrapApp extends StatefulWidget {
     this.pencariSummary,
     this.searchServices = const SearchServices(),
     this.barangDao,
+    this.adminUsers,
   });
   final Future<AuthRepository> Function()? openAuth;
   final Map<String, WidgetBuilder> destinations;
@@ -33,6 +36,7 @@ class KoswataBootstrapApp extends StatefulWidget {
   final WidgetBuilder? pencariSummary;
   final SearchServices searchServices;
   final BarangDao? barangDao;
+  final AdminUserRepository? adminUsers;
   @override
   State<KoswataBootstrapApp> createState() => _KoswataBootstrapAppState();
 }
@@ -90,25 +94,28 @@ class _KoswataBootstrapAppState extends State<KoswataBootstrapApp>
     services: _services,
     child: AppScope(
       state: _state,
-      child: BarangScope(
-        dao: widget.barangDao,
-        child: SearchScope(
-          services: widget.searchServices,
-          child: FeaturePages(
-            builders: widget.featureBuilders,
-            pencariSummary: widget.pencariSummary,
-            child: AuthDestinations(
-              builders: widget.destinations,
-              child: MaterialApp(
-                title: 'Koswata',
-                debugShowCheckedModeBanner: false,
-                navigatorKey: rootNavigatorKey,
-                scaffoldMessengerKey: rootMessengerKey,
-                theme: buildTheme(),
-                locale: const Locale('id', 'ID'),
-                supportedLocales: const [Locale('id', 'ID')],
-                localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                home: const SplashPage(),
+      child: AdminUserScope(
+        repository: widget.adminUsers,
+        child: BarangScope(
+          dao: widget.barangDao,
+          child: SearchScope(
+            services: widget.searchServices,
+            child: FeaturePages(
+              builders: widget.featureBuilders,
+              pencariSummary: widget.pencariSummary,
+              child: AuthDestinations(
+                builders: widget.destinations,
+                child: MaterialApp(
+                  title: 'Koswata',
+                  debugShowCheckedModeBanner: false,
+                  navigatorKey: rootNavigatorKey,
+                  scaffoldMessengerKey: rootMessengerKey,
+                  theme: buildTheme(),
+                  locale: const Locale('id', 'ID'),
+                  supportedLocales: const [Locale('id', 'ID')],
+                  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+                  home: const SplashPage(),
+                ),
               ),
             ),
           ),

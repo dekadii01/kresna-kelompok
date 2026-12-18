@@ -61,3 +61,10 @@ Branch `codex/saya/a6-barang-penghuni` menyediakan model/DDL/DAO SQLite barang
 dan daftar/form/detail sesuai referensi. Baca [handoff A6](../docs/HANDOFF_A6.md)
 untuk wiring BarangDao/BarangScope dan tombol Barang Saya pada Kos Saya B8.
 Produksi menunggu R1/R4/R7 dan pemasangan B8; tidak ada database/hunian kedua.
+
+## A8 — Admin kelola user
+
+Branch `codex/saya/a8-admin-user` berantai A6 menyediakan operasi admin pada
+UserDao A1 serta UI daftar/filter/detail/aktif/nonaktif/hapus pada tab User A7.
+Baca [handoff A8](../docs/HANDOFF_A8.md) untuk wiring adminUsers ke DB bersama dan aturan
+preservasi riwayat. Produksi menunggu R1/R4/schema bersama; tidak ada DB kedua.

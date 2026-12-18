@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/user.dart';
+import '../pages/admin/kelola_user_page.dart';
 import '../pages/pencari/beranda_page.dart';
 import '../pages/pencari/cari_kos_page.dart';
 import '../widgets/common.dart';
@@ -87,6 +88,7 @@ class FeaturePage extends StatelessWidget {
     if (builder != null) return Builder(builder: builder);
     if (page == AppPage.beranda) return const BerandaPage();
     if (page == AppPage.cari) return const CariKosPage();
+    if (page == AppPage.user) return const KelolaUserPage();
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: 12),
       children: [

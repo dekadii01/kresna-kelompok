@@ -261,7 +261,7 @@ Isi satu baris per paket saat pekerjaan berjalan. Tautkan bukti GitHub yang nyat
 | Saya | A4 | — | [Draft PR #13](https://github.com/dekadii01/kresna-kelompok/pull/13) | 1c6fadc | Validasi branch: 71 tes/analyze/APK | Berjalan — menunggu dependensi/review |
 | Saya | A5 | — | [Draft PR #14](https://github.com/dekadii01/kresna-kelompok/pull/14) | fa6b67b | Validasi branch: 86 tes/analyze/APK | Berjalan — menunggu dependensi/review |
 | Saya | A6 | — | `codex/saya/a6-barang-penghuni` (basis PR #15) | Commit A6 pada branch tersebut | Analyze bersih, 74 tes target, APK debug; HANDOFF_A6.md | Berjalan — menunggu R1/R4/R7 dan pemasangan B8 |
-| Saya | A8 | — | — | — | — | Belum dimulai |
+| Saya | A8 | — | `codex/saya/a8-admin-user` (berantai A6) | Commit A8 pada branch tersebut | Analyze bersih, 97 tes target, APK debug; HANDOFF_A8.md | Berjalan — menunggu R1/R4/schema bersama |
 | Rezya | R1–R7; isi satu baris per paket | — | — | — | — | Belum dimulai |
 | Bima | B1–B8 | — | Draft PR #5–#12; rincian docs/PROGRES.md | Commit asli Bima pada tiap PR | PR diverifikasi, bukan klaim produksi selesai | Berjalan — menunggu dependensi/review |
 

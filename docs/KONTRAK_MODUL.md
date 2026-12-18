@@ -164,3 +164,14 @@ form menyertakan expectedPenghuniId agar hunian berubah tidak memindahkan
 barang diam-diam. Checkout menutup akses dan mempertahankan riwayat. Kalender
 memakai adapter A3/R7 yang sama tanpa interface waktu baru. Produksi masih
 menunggu R1/R4/R7 dan pemasangan titik masuk B8.
+
+## A8 — Admin kelola user (18 Desember 2026)
+
+[HANDOFF_A8.md](HANDOFF_A8.md) mendokumentasikan AdminUserRepository pada UserDao
+A1: listForAdmin, summaryForAdmin, setActive(expectedActive opsional), deleteUser.
+Root menerima adminUsers yang sama dengan openAuth; tab User A7 memakai halaman
+A8 secara default. Read/mutasi privat memeriksa role/status aktor pada transaksi.
+Super Admin dan pemilik berkos dilindungi; penghapusan pencari melepas tautan
+penghuni dan mempertahankan riwayat uang/barang/deposit, tanpa checkout.
+Pengajuan/favorit/ulasan dihapus mengikuti referensi; schema R1 lengkap dengan FK
+kelanjutan SET NULL dibutuhkan. Metode R4/R6 tidak diambil alih oleh A8.

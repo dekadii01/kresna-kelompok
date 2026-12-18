@@ -13,7 +13,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | A5 | Saya | Favorit, ulasan, moderasi | Berjalan — menunggu R1/R2/R7/R6 dan review | [Draft PR #14](https://github.com/dekadii01/kresna-kelompok/pull/14), base A4 | Commit fa6b67b; validasi branch A5: 86 tes/analyze/APK. Belum masuk main. |
 | A6 | Saya | Barang penghuni | Berjalan — menunggu R1/R4/R7 dan pemasangan B8 | `codex/saya/a6-barang-penghuni` (basis PR #15, belum PR) | 18 Desember: DAO SQLite dan UI daftar/form/detail; analyze bersih, 74 tes target lulus, APK debug; HANDOFF_A6.md. |
 | A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | [PR #3](https://github.com/dekadii01/kresna-kelompok/pull/3), merged ke main | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
-| A8 | Saya | Admin kelola user | Belum dimulai | — | — |
+| A8 | Saya | Admin kelola user | Berjalan — menunggu R1/R4 dan schema bersama | `codex/saya/a8-admin-user` (berantai A6, belum PR) | 18 Desember: DAO/UI admin; analyze bersih, 97 tes target lulus, APK debug; HANDOFF_A8.md. |
 | R1 | Rezya | Database/schema/seed | Belum dimulai | — | — |
 | R2 | Rezya | Kelola kos | Belum dimulai | — | — |
 | R3 | Rezya | Kamar dan biaya | Belum dimulai | — | — |
@@ -215,3 +215,37 @@ Status **Berjalan — menunggu R1/R4/R7 dan pemasangan B8**. Root menerima baran
 B8 memasang BarangEntryButton/openBarang pada kartu hunian aktif. Runtime default
 masih membutuhkan bootstrap DB/Clock R1/R7. Tidak ada menu utama/shortcut profil
 baru, transaksi/halaman penghuni kedua, atau merge main otomatis.
+
+## Progres A8 — 18 Desember 2026
+
+Saya/dekadii01 mengerjakan admin kelola user pada branch
+`codex/saya/a8-admin-user`, berantai dari A6 `68a6541`. Adaptasi source referensi
+terbatas Kelola User dan operasi A8 pada UserDao; auth A1, BarangScope A6 dan
+kontrak A7 dipertahankan. A4/A5 tetap terpisah pada branch/PR masing-masing.
+
+Tab User A7 kini membuka daftar/filter/detail, aktif/nonaktif dan konfirmasi
+hapus. Detail dibaca ulang dari database, status stale ditolak, aksi ganda
+terkunci. Pemeriksaan admin aktif berlaku pada query/mutasi DAO, termasuk akses
+ID langsung. Seluruh Super Admin dilindungi; pemilik berkos tidak bisa dihapus.
+Penghapusan pencari melepas tautan akun dan menghapus favorit/ulasan/pengajuan
+sesuai referensi; tidak checkout atau menghapus riwayat uang/barang/deposit.
+Operasi atomik, termasuk rollback bila tahap akhir gagal. Tidak ada DB/seed kedua.
+
+Validasi akhir: `flutter analyze --no-pub --fatal-infos` bersih; seluruh
+`flutter test --no-pub` **97 tes lulus** (74 baseline A6 + 13 domain/SQLite +
+10 UI/integrasi A8). Tes membuktikan perlindungan admin, guard kos, perubahan
+status/verifikasi, rollback, persistensi, preservasi hunian/uang/deposit/barang/
+kelanjutan, sesi A1, penutupan akses barang A6, filter/konfirmasi/retry, detail
+terbaru, default tab root A7, kirim ganda dan layout teks besar/keyboard.
+`flutter build apk --debug --no-pub` berhasil (assembleDebug 38,3 detik).
+Format sembilan file Dart berubah bersih (0 perubahan); 106 hash referensi cocok.
+Tidak ada Android/emulator terhubung (hanya Windows/Chrome/Edge), belum review HP.
+
+Status **Berjalan — menunggu R1/R4 dan schema bersama**. Root menerima adminUsers
+berupa UserDao yang sama dengan openAuth; schema harus mencakup seluruh tabel
+relasi beserta FK final, bukan tabel auth saja. R6 statistik/verifikasi serta
+metode penautan R4 tidak diambil alih. Entry default tetap menunggu bootstrap
+R1/R7 di splash. Kontrak lengkap pada [HANDOFF_A8.md](HANDOFF_A8.md).
+Seluruh paket A1–A8 kini mempunyai implementasi mandiri; status produksi dan
+review tiap paket tetap mengikuti dependensi/bukti masing-masing, bukan otomatis
+Selesai hanya karena source telah dipush.
