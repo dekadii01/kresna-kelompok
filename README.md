@@ -130,3 +130,10 @@ Branch `codex/saya/a3-beranda-pencarian` menyediakan UI Beranda/pencarian dan
 kontrak data untuk KosDao/Clock serta detail/favorit. [Handoff A3](docs/HANDOFF_A3.md)
 menjelaskan adapter dan periode yang diteruskan ke A4/Bima. Runtime penuh masih
 menunggu dependency kelompok; tidak ada fitur bisnis palsu atau merge main otomatis.
+
+## Progres A6
+
+Branch `codex/saya/a6-barang-penghuni` menyediakan model/DDL/DAO SQLite barang
+dan daftar/form/detail sesuai referensi. Baca [handoff A6](docs/HANDOFF_A6.md)
+untuk wiring BarangDao/BarangScope dan tombol Barang Saya pada Kos Saya B8.
+Produksi menunggu R1/R4/R7 dan pemasangan B8; tidak ada database/hunian kedua.

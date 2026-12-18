@@ -154,3 +154,13 @@ Pembagian penyesuaian:
 
 Persetujuan bukan bukti implementasi selesai. Commit dokumentasi ini tidak
 mengubah source B1/A3/R7; registry DB dan Clock produksi masih dependensi terbuka.
+
+## A6 — Barang penghuni (18 Desember 2026)
+
+[HANDOFF_A6.md](HANDOFF_A6.md) memuat DDL BarangSchema untuk R1, query join hunian
+R4 dan signature BarangDao. Root menerima barangDao pada koneksi bersama;
+B8 memasang BarangEntryButton/openBarang pada hunian aktif Kos Saya. Snapshot
+form menyertakan expectedPenghuniId agar hunian berubah tidak memindahkan
+barang diam-diam. Checkout menutup akses dan mempertahankan riwayat. Kalender
+memakai adapter A3/R7 yang sama tanpa interface waktu baru. Produksi masih
+menunggu R1/R4/R7 dan pemasangan titik masuk B8.

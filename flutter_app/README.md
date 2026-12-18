@@ -54,3 +54,10 @@ Beranda/Cari mengikuti UI referensi dan terpasang pada shell A7 di branch
 urutan dan periode tersedia dengan kontrak data. Baca [handoff A3](../docs/HANDOFF_A3.md).
 Produksi tetap menunggu adapter KosDao/Clock Rezya serta detail/favorit A4/A5.
 Tidak ada database pencarian atau seed kedua; fixture uji tidak ikut runtime.
+
+## A6 — Barang penghuni
+
+Branch `codex/saya/a6-barang-penghuni` menyediakan model/DDL/DAO SQLite barang
+dan daftar/form/detail sesuai referensi. Baca [handoff A6](../docs/HANDOFF_A6.md)
+untuk wiring BarangDao/BarangScope dan tombol Barang Saya pada Kos Saya B8.
+Produksi menunggu R1/R4/R7 dan pemasangan B8; tidak ada database/hunian kedua.

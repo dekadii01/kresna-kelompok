@@ -11,7 +11,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | A3 | Saya | Beranda dan pencarian | Berjalan — menunggu R1/R2/R3/R5/R7, A4/A5 | [PR #4](https://github.com/dekadii01/kresna-kelompok/pull/4), merged ke main | UI/filter/kontrak baca teruji; analyze bersih, 53 tes target lulus, APK debug; HANDOFF_A3.md. |
 | A4 | Saya | Detail kos dan kontak | Berjalan — menunggu data/R7/A5/B1 dan review | [Draft PR #13](https://github.com/dekadii01/kresna-kelompok/pull/13), base main | Commit 1c6fadc; validasi branch A4: 71 tes/analyze/APK. Belum masuk main. |
 | A5 | Saya | Favorit, ulasan, moderasi | Berjalan — menunggu R1/R2/R7/R6 dan review | [Draft PR #14](https://github.com/dekadii01/kresna-kelompok/pull/14), base A4 | Commit fa6b67b; validasi branch A5: 86 tes/analyze/APK. Belum masuk main. |
-| A6 | Saya | Barang penghuni | Belum dimulai | — | — |
+| A6 | Saya | Barang penghuni | Berjalan — menunggu R1/R4/R7 dan pemasangan B8 | `codex/saya/a6-barang-penghuni` (basis PR #15, belum PR) | 18 Desember: DAO SQLite dan UI daftar/form/detail; analyze bersih, 74 tes target lulus, APK debug; HANDOFF_A6.md. |
 | A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | [PR #3](https://github.com/dekadii01/kresna-kelompok/pull/3), merged ke main | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
 | A8 | Saya | Admin kelola user | Belum dimulai | — | — |
 | R1 | Rezya | Database/schema/seed | Belum dimulai | — | — |
@@ -181,3 +181,37 @@ dan implementasi produksi tetap adapter Clock WITA R7 milik Rezya.
 Perubahan ini hanya dokumentasi: tidak mengubah branch Bima atau mengklaim
 adapter/DB produksi sudah terhubung. Bima dapat melanjutkan penyesuaian kontrak
 pada branch miliknya sesuai pembagian di KONTRAK_MODUL.md.
+
+## Progres A6 — 18 Desember 2026
+
+Anggota Saya/dekadii01 pada branch `codex/saya/a6-barang-penghuni`, berbasis
+`97c73b8` (dokumentasi integrasi PR #15 di atas fondasi main). Paket ini tidak
+memuat source A4/A5 yang masih pada PR terpisah. Model/DDL/DAO dan tiga halaman
+barang diadaptasi dari snapshot Koswata, dengan reuse widget/theme pusat.
+Tidak mengambil alih R1/R4/R7 atau Kos Saya B8. Detail di [HANDOFF_A6.md](HANDOFF_A6.md).
+
+Daftar menampilkan jumlah barang/unit, nama kos/kamar, pencarian nama, kategori,
+kondisi dan reset. Form/detail melakukan create/update/delete SQLite, validasi,
+konfirmasi hapus, busy/cegah kirim ganda serta invalidasi AppState setelah mutasi.
+DAO memeriksa aktor pencari aktif, relasi hunian dan kepemilikan ID langsung pada
+transaksi yang sama. Snapshot expectedPenghuniId menolak form hunian lama setelah
+checkout/check-in baru. Barang historis tetap tersimpan setelah checkout atau
+pelepasan akun. DDL domain disediakan untuk registry DB R1, bukan DB/seed kedua.
+
+Tes akhir: `flutter analyze --no-pub --fatal-infos` bersih; seluruh
+`flutter test --no-pub` **74 tes lulus** pada branch A6 (53 baseline + 11 domain/
+SQLite + 10 UI/integrasi A6). Termasuk isolasi akun/role, checkout, relasi berubah,
+FK/constraint, persistensi buka ulang, CRUD dari UI, filter, pergantian sesi,
+pengiriman ganda, entry root/B8, error/retry serta teks besar/keyboard/nama panjang.
+Angka ini tidak mengklaim suite A4/A5 sudah terintegrasi ke branch A6.
+
+`flutter build apk --debug --no-pub` berhasil (assembleDebug 129,5 detik).
+Format 13 file Dart berubah bersih (0 perubahan), 106 hash snapshot referensi cocok.
+Perbaikan InfoRow bersama sama persis dengan A4, mencegah overflow label pada
+teks besar. Kartu barang menata metadata secara responsif tanpa palet/font baru.
+Tidak ada Android/emulator terhubung (hanya Windows/Chrome/Edge), belum review HP.
+
+Status **Berjalan — menunggu R1/R4/R7 dan pemasangan B8**. Root menerima barangDao,
+B8 memasang BarangEntryButton/openBarang pada kartu hunian aktif. Runtime default
+masih membutuhkan bootstrap DB/Clock R1/R7. Tidak ada menu utama/shortcut profil
+baru, transaksi/halaman penghuni kedua, atau merge main otomatis.
