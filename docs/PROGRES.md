@@ -20,7 +20,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | R4 | Rezya | Penghuni dan checkout aktual | Belum dimulai | — | — |
 | R5 | Rezya | Ketersediaan periode | Belum dimulai | — | — |
 | R6 | Rezya | Admin dashboard/verifikasi/kos | Belum dimulai | — | — |
-| R7 | Rezya | Waktu/validator/exception bersama | Belum dimulai | — | — |
+| R7 | Rezya | Waktu/validator/exception bersama | Siap review | `codex/rezya/r7-validasi-waktu` (base main, belum PR) | 23 Desember 2026: Clock WITA, WitaCalendar, validator, exception; analyze bersih, 75 tes lulus (22 tes R7); lihat HANDOFF_R7.md. |
 | B1 | Bima | Pengajuan sewa dan reservasi | Belum dimulai | — | — |
 | B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
 | B3 | Bima | Pembayaran | Belum dimulai | — | — |
@@ -132,3 +132,28 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 - A4 memasang detailBuilder dan meneruskan periode ke form Bima; A5 memasang port
   favorit. Sampai itu tersedia, tidak ada klaim alur cari → reservasi selesai.
   Review Bima memakai diff A3 terhadap A7; main belum digabung otomatis.
+
+### 23 Desember 2026 — Rezya / R7 (waktu, validator, exception bersama)
+
+- Branch `codex/rezya/r7-validasi-waktu` dari main `a2701e1`. Identitas commit
+  akun GitHub Rezya (`Zyaasat`), bukan dekadii01.
+- `utils/clock.dart`: Clock WITA (UTC+8 dari jam UTC, bukan zona perangkat),
+  ulang bulan/akhir bulan, offset hari/bulan, parsing ketat tanggal/bulan, serta
+  `WitaCalendar` — satu adapter produksi kontrak kalender bersama
+  (`today/addDays/addMonths/isDate`). Dipasang di `main()` untuk pencarian A3.
+- `utils/validators.dart`: `Ref` (wilayah Bali, tipe kos, fasilitas, utilitas,
+  batas Rupiah/durasi/koordinat) dan `V` (tanggal, tanggal mulai ≤ 90 hari,
+  durasi 1–12, bulan, Rupiah >0 dan ≥0, telepon, titik Bali, teks, rating).
+  Nama/email/password mendelegasikan `AuthRules` A1, tanpa aturan kedua.
+- `database/app_exception.dart`: DataException, AccessDenied, SessionInvalid,
+  NotFound, `friendlyDbError` (UNIQUE/FK/CHECK/NOT NULL) dan `errorMessage` untuk UI.
+- Validasi: `flutter analyze --no-pub --fatal-infos` **No issues found**;
+  `flutter test --no-pub` **75 tes lulus** (53 baseline + 22 R7: batas hari WITA,
+  akhir bulan/kabisat, parsing ketat, adapter A3, nominal/telepon/koordinat,
+  pesan constraint SQLite nyata via sqflite_common_ffi). File Dart R7 diformat.
+- Catatan tooling: `flutter analyze` crash (FormatException LSP) bila path clone
+  berisi karakter non-ASCII; dijalankan dari drive `subst` ASCII. Bukan isu kode.
+- Tidak ada perubahan UI/Android/dependensi; build APK dan review HP tidak relevan
+  untuk paket utilitas ini. Setelah B1 masuk main, `WitaCalendar` ditambah
+  `implements KalenderSewa` (satu baris) — belum dilakukan karena B1 belum di main.
+- Reviewer: Saya (rotasi Rezya → Saya). R1 dilanjutkan di branch berantai R7.

@@ -115,3 +115,14 @@ meneruskan start/end, dan hanya memakai kamar yang tersedia dari R5. Filter
 harga/fasilitas cocok pada kamar yang sama; periode dan durasi diteruskan ke A4.
 Tanpa adapter, tampil error/retry, bukan data demo permanen atau hasil kosong palsu.
 A3 masih menunggu R1/R2/R3/R5/R7 dan sambungan A4/A5.
+
+## R7 — Waktu, validator dan exception bersama (23 Desember 2026)
+
+Branch `codex/rezya/r7-validasi-waktu` (base main). Rincian di [HANDOFF_R7.md](HANDOFF_R7.md).
+
+| API | Lokasi | Catatan pemakai |
+| --- | --- | --- |
+| `Clock.today/currentMonth/addMonths/dayOffset/monthOffset/monthOf/daysBetween/parseDate/parseMonth/isDate/isMonth`, `nowProvider`, `useSystemTime` | `lib/utils/clock.dart` | Semua tanggal WITA. `addMonths` = akhir eksklusif dengan pembulatan akhir bulan dari tanggal asal. Tes mengganti `nowProvider` lalu memanggil `useSystemTime()`. |
+| `WitaCalendar` (`today/addDays/addMonths/isDate`) | `lib/utils/clock.dart` | Adapter produksi tunggal kontrak kalender. Kini `implements SearchCalendar`; ditambah `KalenderSewa` saat B1 masuk main. |
+| `Ref.*`, `V.*` | `lib/utils/validators.dart` | Mengembalikan pesan Indonesia atau null; DAO memanggil ulang validator yang sama. `V.startDate` dan `V.months` memakai pesan yang sama dengan filter A3. |
+| `DataException`, `AccessDenied`, `SessionInvalid`, `NotFound`, `friendlyDbError`, `errorMessage` | `lib/database/app_exception.dart` | DAO melempar DataException; UI menampilkan `errorMessage(e)`. Error SQL mentah tidak ditampilkan. |

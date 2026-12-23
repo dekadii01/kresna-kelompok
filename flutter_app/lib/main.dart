@@ -9,9 +9,15 @@ import 'app/root_gate.dart';
 import 'app/theme.dart';
 import 'models/auth.dart';
 import 'pages/auth/splash_page.dart';
+import 'utils/clock.dart';
 import 'widgets/sheet.dart';
 
-void main() => runApp(const KoswataBootstrapApp());
+/// Kalender produksi R7 (Clock WITA) dipasang satu kali untuk pencarian.
+void main() => runApp(
+  const KoswataBootstrapApp(
+    searchServices: SearchServices(calendar: WitaCalendar()),
+  ),
+);
 
 /// R1 memasok openAuth: buka AppDatabase bersama dan kembalikan UserDao.
 /// Tanpa R1, Splash menampilkan error/retry; tidak membuat database kedua.

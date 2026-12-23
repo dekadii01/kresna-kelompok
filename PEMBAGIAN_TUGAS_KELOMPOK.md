@@ -259,7 +259,8 @@ Isi satu baris per paket saat pekerjaan berjalan. Tautkan bukti GitHub yang nyat
 | Saya | A7 | — | `codex/saya/a7-profil-navigasi` (berantai A1/A2) | Commit A7 pada branch tersebut | Analyze bersih, 41 tes target, APK debug; HANDOFF_A7.md | Berjalan — menunggu R1 dan integrasi halaman/data |
 | Saya | A3 | — | `codex/saya/a3-beranda-pencarian` (berantai A7) | Commit A3 pada branch tersebut | Analyze bersih, 53 tes target, APK debug; HANDOFF_A3.md | Berjalan — menunggu dependency data/A4/A5 |
 | Saya | A4–A6, A8 | — | — | — | — | Belum dimulai |
-| Rezya | R1–R7; isi satu baris per paket | — | — | — | — | Belum dimulai |
+| Rezya | R7 | — | `codex/rezya/r7-validasi-waktu` | Commit R7 pada branch tersebut | Analyze bersih, 75 tes lulus; HANDOFF_R7.md | Siap review Saya |
+| Rezya | R1–R6 | — | — | — | — | Belum dimulai |
 | Bima | B1–B8; isi satu baris per paket | — | — | — | — | Belum dimulai |
 
 Saat menyiapkan presentasi, setiap anggota mendemokan dan menjelaskan fitur miliknya, menunjukkan commit/PR, serta menjelaskan aturan database dan pengujiannya. Dokumentasi akhir memuat kontribusi ketiganya beserta pekerjaan integrasi yang benar-benar dilakukan.
