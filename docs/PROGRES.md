@@ -18,7 +18,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | R2 | Rezya | Kelola kos | Belum dimulai | — | — |
 | R3 | Rezya | Kamar dan biaya | Belum dimulai | — | — |
 | R4 | Rezya | Penghuni dan checkout aktual | Belum dimulai | — | — |
-| R5 | Rezya | Ketersediaan periode | Belum dimulai | — | — |
+| R5 | Rezya | Ketersediaan periode | Berjalan — menunggu B1/B6 masuk main, R2/R3 memasang | `codex/rezya/r5-ketersediaan` (berantai R1 ← R7, belum PR) | 23 Desember 2026: Availability, trigger, status/hitungan, penjelasan jadwal; analyze bersih, 111 tes lulus (18 R5); lihat HANDOFF_R5.md. |
 | R6 | Rezya | Admin dashboard/verifikasi/kos | Belum dimulai | — | — |
 | R7 | Rezya | Waktu/validator/exception bersama | Siap review | `codex/rezya/r7-validasi-waktu` (base main, belum PR) | 23 Desember 2026: Clock WITA, WitaCalendar, validator, exception; analyze bersih, 75 tes lulus (22 tes R7); lihat HANDOFF_R7.md. |
 | B1 | Bima | Pengajuan sewa dan reservasi | Belum dimulai | — | — |
@@ -214,3 +214,40 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 - Dependensi terbuka: schema B1 pengajuan, B4 tagihan, B3 pembayaran, B6/B7 sewa
   lanjutan, A5 favorit/ulasan, A6 barang didaftarkan ke `AppSchema.current` saat PR
   masing-masing masuk main (versi naik + `since`). Trigger irisan reservasi = R5.
+
+### 23 Desember 2026 — Rezya / R5 (ketersediaan kamar per periode)
+
+- Branch `codex/rezya/r5-ketersediaan` **berantai R1 ← R7** (`7995428`), belum di main.
+  Urutan integrasi: R7 → R1 → R5.
+- `database/availability.dart` — satu aturan irisan untuk semua anggota:
+  `Availability.predicate/args/validate/isFree/ensureIn/freeRoomIds` (periode
+  `[mulai, selesai)`, reservasi = `diterima` tanpa penghuni, hunian aktif menahan
+  sampai rencana keluar **disetujui** ≤ mulai dan mulai > hari ini WITA,
+  `exceptRequest`/`exceptResident` untuk keputusan reservasi dan perpanjangan);
+  status aktual `sqlVacantNow/sqlReserved/sqlRoomIsEmpty/statusColumns`,
+  `ensureVacantNow` (check-in menunggu check-out aktual), `ensureRoomUnreserved`,
+  `countRooms` (terisi > direservasi > kosong, tanpa duplikasi, per pemilik/kos)
+  dan `holds` (jadwal yang menahan kamar).
+- `database/availability_schema.dart`: trigger `guard_reservasi_insert/update`
+  pada `pengajuan` (lapis kedua, akhir eksklusif), setara referensi v5.
+- `pages/shared/ketersediaan_kamar.dart`: `KetersediaanKamar`, `roomStatusLabel`,
+  `describeHolds` — status + penjelasan jadwal berbahasa Indonesia memakai komponen A2.
+- Validasi: `flutter analyze --no-pub --fatal-infos` **No issues found**;
+  `flutter test --no-pub` **111 tes lulus** (93 sebelumnya + 18 R5: validasi periode,
+  kamar kosong, hunian tanpa/dengan rencana keluar menunggu/disetujui, mulai hari
+  ini menunggu check-out aktual, perpanjangan exceptResident + konflik reservasi,
+  akhir eksklusif/berurutan, irisan sebagian/di dalam/menutupi/sama, exceptRequest,
+  status non-reservasi tidak menahan, ensureIn/NotFound, trigger insert/update,
+  ensureRoomUnreserved, freeRoomIds tanpa duplikasi, countRooms per pemilik,
+  statusColumns → Kamar.fromMap, holds/penjelasan, widget).
+- Tes memakai fixture DDL ringkas `pengajuan`/`sewa_lanjutan` yang meniru kontrak
+  B1/B6 (hanya `test/availability/fixture.dart`) dan dipasang lewat `SchemaPlan`
+  v2 + `since` — jalur yang sama dengan integrasi nanti. Runtime tidak memakai salinan.
+- **Belum terhubung runtime**: tabel `pengajuan`/`sewa_lanjutan` milik Bima belum di main,
+  sehingga part `AvailabilitySchema` belum didaftarkan ke `AppSchema.current` dan
+  belum ada pemanggil produksi. Saat B1/B6 masuk: daftarkan PengajuanSchema →
+  SewaLanjutanSchema → AvailabilitySchema (versi naik), B1/B2/B6 memanggil `ensureIn`,
+  R2 memakai `freeRoomIds` untuk `KosDao.searchable/publicDetail`, R3 memakai
+  `statusColumns` + `KetersediaanKamar`, B8 memakai `countRooms`.
+- Tidak ada perubahan Android/dependensi/jalur runtime; APK dan review emulator tidak
+  diulang untuk paket ini.

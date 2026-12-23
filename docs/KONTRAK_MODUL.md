@@ -139,3 +139,18 @@ Branch `codex/rezya/r1-database-seed` (berantai R7). Rincian di [HANDOFF_R1.md](
 | `CoreSchema` (`kos`, `kamar`, `penghuni`) | `lib/database/core_schema.dart` | `penghuni` sudah memuat `akhir_sewa`, `kontrak_mulai`, `tagihan_mulai`, `harga_sewa` dan kolom `DepositSchema.columns` (permintaan B2/B5). |
 | `SeedData.run(executor) → SeedRefs`, `SeedData.demoPassword` | `lib/database/seed_data.dart` | Seed hanya di onCreate. Seed domain lain memakai `SeedRefs` (email/nama kos/nomor kamar/nama penghuni). |
 | `Kos`, `Kamar`, `BiayaSewa`, `Penghuni` | `lib/models/` | Model dasar; proyeksi gabungan R2–R6 dibangun di atasnya. |
+
+## R5 — Ketersediaan kamar per periode (23 Desember 2026)
+
+Branch `codex/rezya/r5-ketersediaan` (berantai R1). Rincian di [HANDOFF_R5.md](HANDOFF_R5.md).
+
+| API | Pemakai | Catatan |
+| --- | --- | --- |
+| `Availability.ensureIn(txn, kamarId, start, end, {exceptRequest, exceptResident})` | B1 create/accept, B2 checkIn, B6 requestRenewal/decide | Dalam transaksi pemanggil; melempar `DataException`/`NotFound`. `exceptRequest` = ID reservasi yang diputus; `exceptResident` = hunian yang diperpanjang. |
+| `Availability.isFree`, `freeRoomIds(db, start, end, {kosIds})`, `predicate` + `args` | R2 `KosDao.searchable/publicDetail` (A3/A4) | Satu baris per kamar (EXISTS). Tanpa periode, pakai `sqlRoomIsEmpty`. |
+| `ensureVacantNow(txn, kamarId, {exceptResident})` | B2 checkIn, R4 penghuni baru/pindah | Rencana keluar disetujui belum cukup; tunggu check-out aktual. |
+| `ensureRoomUnreserved(txn, kamarId, {exceptRequest})` | R4 penghuni manual/pindah | Kamar yang ditahan reservasi ditolak. |
+| `statusColumns`, `sqlVacantNow`, `sqlReserved`, `sqlRoomIsEmpty` | R3 daftar kamar, R2/R6 ringkasan | Kolom untuk `Kamar.fromMap`; status tidak disimpan. |
+| `countRooms(db, {ownerId, kosIds}) → RoomCounts` | B8 dashboard, R6 statistik | Terisi > direservasi > kosong; pemanggil memeriksa aktor. |
+| `holds(db, kamarId) → List<RoomHold>`, `KetersediaanKamar`, `describeHolds` | R3 detail kamar, A4 bila perlu | Penjelasan jadwal; selesai eksklusif tampil sebagai tanggal check-out. |
+| `AvailabilitySchema.statements` | R1 | Trigger pada `pengajuan`; didaftarkan setelah `PengajuanSchema` B1. |
