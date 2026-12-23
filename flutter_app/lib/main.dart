@@ -11,12 +11,12 @@ import 'database/app_database.dart';
 import 'database/kos_search_repository.dart';
 import 'models/auth.dart';
 import 'pages/auth/splash_page.dart';
-import 'pages/pemilik/kos_list_page.dart';
+import 'pages/pemilik/kamar_list_page.dart';
 import 'utils/clock.dart';
 import 'widgets/sheet.dart';
 
 /// Produksi: database bersama R1 untuk auth/sesi, kalender WITA R7,
-/// pencarian A3 dari KosDao R2/R5, dan Daftar Kos R2.
+/// pencarian A3 dari KosDao R2/R5, dan tab Kamar R3 (Daftar Kos R2 di dalamnya).
 void main() => runApp(
   KoswataBootstrapApp(
     openAuth: () async => (await AppDatabase.open()).users,
@@ -24,10 +24,7 @@ void main() => runApp(
       calendar: const WitaCalendar(),
       repository: KosSearchRepository(() => AppDatabase.instance.kos),
     ),
-    featureBuilders: {
-      // Sementara sampai halaman Kamar R3: tab Kamar membuka Daftar Kos.
-      AppPage.kamar: (_) => const KosListPage(asTab: true),
-    },
+    featureBuilders: {AppPage.kamar: (_) => const KamarListPage(asTab: true)},
   ),
 );
 

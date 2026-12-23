@@ -13,15 +13,15 @@ import '../../widgets/common.dart';
 import '../../widgets/data_loader.dart';
 import '../../widgets/kos_image.dart';
 import '../../widgets/sheet.dart';
+import 'kamar_list_page.dart';
 import 'kos_form_page.dart';
 import 'pemilik_shell.dart';
 
 /// Daftar Kos milik pemilik (R2): ringkasan, pencarian, urutan, tambah/ubah,
-/// ringkasan kamar dan hapus kos tanpa kamar.
+/// ringkasan kamar, Lihat kamar (R3) dan hapus kos tanpa kamar.
 ///
 /// Diadaptasi dari `referensi/.../pages/pemilik/kos_list_page.dart` dan
-/// `owner_common.dart`. Tombol "Lihat kamar" referensi menunggu halaman
-/// Kamar R3; sementara ringkasan kamar dibuka lewat sheet kos.
+/// `owner_common.dart`.
 class KosListPage extends StatefulWidget {
   const KosListPage({super.key, this.asTab = false});
 
@@ -322,13 +322,17 @@ class _KosCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: PillButton(
-                        label: 'Ringkasan',
+                        label: 'Lihat kamar',
                         icon: 'bed',
                         height: 44,
                         fontSize: 12,
                         expand: true,
-                        semanticLabel: 'Ringkasan ${kos.nama}',
-                        onPressed: () => showKosSummary(context, owned),
+                        semanticLabel: 'Lihat kamar ${kos.nama}',
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => KamarListPage(kosId: kos.id),
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -364,7 +368,8 @@ Future<void> showKosSummary(BuildContext context, OwnedKos owned) {
     title: owned.kos.nama,
     builder: (ctx) => DataLoader<List<Kamar>>(
       deps: [owned.kos.id],
-      load: () => AppDatabase.instance.kos.roomsOwned(user.id, owned.kos.id),
+      load: () =>
+          AppDatabase.instance.kamar.listForOwner(user.id, kosId: owned.kos.id),
       loading: const LoadingView(height: 120),
       errorBuilder: (_, error, retry) =>
           ErrorView(message: errorMessage(error), onRetry: retry),
@@ -432,20 +437,40 @@ Future<void> showKosSummary(BuildContext context, OwnedKos owned) {
                 ),
               ),
           const SizedBox(height: 16),
-          PillButton(
-            label: 'Ubah',
-            icon: 'pencil',
-            variant: PillVariant.secondary,
-            expand: true,
-            fontSize: 12,
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => KosFormPage(kosId: owned.kos.id),
+          Row(
+            children: [
+              Expanded(
+                child: PillButton(
+                  label: 'Lihat kamar',
+                  icon: 'bed',
+                  expand: true,
+                  fontSize: 12,
+                  onPressed: () {
+                    Navigator.of(ctx).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => KamarListPage(kosId: owned.kos.id),
+                      ),
+                    );
+                  },
                 ),
-              );
-            },
+              ),
+              const SizedBox(width: 8),
+              PillButton(
+                label: 'Ubah',
+                icon: 'pencil',
+                variant: PillVariant.secondary,
+                fontSize: 12,
+                onPressed: () {
+                  Navigator.of(ctx).pop();
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => KosFormPage(kosId: owned.kos.id),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
           const SizedBox(height: 12),
           PillButton(

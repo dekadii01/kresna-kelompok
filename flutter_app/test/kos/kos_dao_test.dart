@@ -144,7 +144,7 @@ void main() {
         throwsA(isA<AccessDenied>()),
       );
       await expectLater(
-        app.kos.roomsOwned(u('arif'), teduh.kos.id),
+        app.kamar.listForOwner(u('arif'), kosId: teduh.kos.id),
         throwsA(isA<AccessDenied>()),
       );
       await expectLater(
@@ -155,7 +155,10 @@ void main() {
         app.kos.listOwned(u('yoga')),
         throwsA(isA<SessionInvalid>()),
       );
-      final rooms = await app.kos.roomsOwned(u('rani'), teduh.kos.id);
+      final rooms = await app.kamar.listForOwner(
+        u('rani'),
+        kosId: teduh.kos.id,
+      );
       expect(rooms.map((r) => '${r.nomor}:${r.statusLabel}'), [
         'A1:Kosong',
         'A2:Terisi',

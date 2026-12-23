@@ -221,18 +221,6 @@ ORDER BY k.nama COLLATE NOCASE, k.id''',
     return Kos.fromMap(rows.first);
   }
 
-  /// Kamar pada kos milik aktor beserta status terhitung (ringkasan kos).
-  Future<List<Kamar>> roomsOwned(int actorId, int kosId) async {
-    final actor = await requireActor(db, actorId, roles: {Role.pemilik});
-    await ownedIn(db, actor.id, kosId);
-    final rows = await db.rawQuery(
-      'SELECT km.*, ${Availability.statusColumns} FROM kamar km '
-      'WHERE km.kos_id = ? ORDER BY km.nomor COLLATE NOCASE, km.id',
-      [kosId],
-    );
-    return rows.map(Kamar.fromMap).toList();
-  }
-
   Future<int> create(int actorId, KosInput input) async {
     input.validate();
     return db.transaction((txn) async {

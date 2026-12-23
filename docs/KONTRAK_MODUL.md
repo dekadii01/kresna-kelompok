@@ -168,3 +168,17 @@ Branch `codex/rezya/r2-kelola-kos` (berantai R5). Rincian di [HANDOFF_R2.md](HAN
 | `KosDao.deleteGuarded(txn, kos)` | R6 hapus kos admin | Tolak bila berkamar; hapus favorit/ulasan bila tabelnya ada. |
 | `DbTables.has(table)` | Query bersama lintas domain | Tabel domain yang belum diintegrasikan diperlakukan kosong. |
 | `PhotoStorage.save/deleteIfOwned` | R2, A4 | File identik dengan branch A4. |
+
+## R3 — Kamar dan aturan biaya (23 Desember 2026)
+
+Branch `codex/rezya/r3-kamar-biaya` (berantai R2). Rincian di [HANDOFF_R3.md](HANDOFF_R3.md).
+
+| API | Pemakai | Catatan |
+| --- | --- | --- |
+| `KamarDao.listForOwner(actorId, {kosId})`, `getOwned`, `create/update/delete`, `KamarInput` | UI pemilik R2/R3, B8 | `requireActor(pemilik)` + scope pemilik. Nomor unik per kos (trim, tanpa beda kapital). Hapus ditolak bila pernah dihuni atau direservasi. |
+| `KamarDao.emptyRooms(actorId, kosId, {includeKamarId})` | R4 form penghuni | Kosong = tanpa hunian aktif dan tanpa reservasi (R5). |
+| `KamarDao.offerIn(txn, kamarId) → PenawaranKamar(harga, biaya)` | B1 create, B6 requestRenewal | Nilai terkini kamar; pemanggil membekukannya sebagai `SnapshotSewa`. Tidak memeriksa aktor. |
+| `KamarDao.ownedKosOfRoom(txn, ownerId, kamarId)` | R4 | Cek kepemilikan kamar di transaksi pemanggil. |
+| `KamarDao.holdsOwned(actorId, kamarId)` | R3 rincian kamar | Jadwal R5 untuk `KetersediaanKamar`. |
+| `KosPicker`, `kosFilterOptions`, `ownerBack`, `KosUnavailable` | Halaman pemilik R2–R4, B3 | `lib/pages/pemilik/owner_common.dart`. |
+| `KamarListPage({kosId, asTab, initialStatus})`, `KamarFormPage({kosId, kamarId})` | B8 tautan Dashboard | Tab Kamar = `KamarListPage(asTab: true)`. |

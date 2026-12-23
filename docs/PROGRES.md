@@ -15,8 +15,8 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | `codex/saya/a7-profil-navigasi` (berantai A1/A2, belum PR) | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
 | A8 | Saya | Admin kelola user | Belum dimulai | — | — |
 | R1 | Rezya | Database/schema/seed | Berjalan — menunggu merge R7 dan schema domain B1–B7/A5/A6 | `codex/rezya/r1-database-seed` (berantai R7, belum PR) | 23 Desember 2026: AppDatabase, schema inti, seed sekali, requireActor, model dasar; analyze bersih, 93 tes lulus, APK debug berhasil; lihat HANDOFF_R1.md. |
-| R2 | Rezya | Kelola kos | Berjalan — menunggu R3 (tab Kamar), A4 (detail/MapPin), R6 (admin) | `codex/rezya/r2-kelola-kos` (berantai R5 ← R1 ← R7, belum PR) | 23 Desember 2026: KosDao, adapter pencarian A3, Daftar/Form/Ringkasan/Hapus Kos; analyze bersih, 122 tes lulus; APK + review emulator; lihat HANDOFF_R2.md. |
-| R3 | Rezya | Kamar dan biaya | Belum dimulai | — | — |
+| R2 | Rezya | Kelola kos | Berjalan — menunggu A4 (detail/MapPin), R6 (admin); tab Kamar kini R3 | `codex/rezya/r2-kelola-kos` (berantai R5 ← R1 ← R7, belum PR) | 23 Desember 2026: KosDao, adapter pencarian A3, Daftar/Form/Ringkasan/Hapus Kos; analyze bersih, 122 tes lulus; APK + review emulator; lihat HANDOFF_R2.md. |
+| R3 | Rezya | Kamar dan biaya | Berjalan — menunggu B1/B2 memakai penawaran, B8 Dashboard, merge rantai | `codex/rezya/r3-kamar-biaya` (berantai R2 ← R5 ← R1 ← R7, belum PR) | 23 Desember 2026: KamarDao, Daftar/Form/Rincian Kamar, tab Kamar; analyze bersih, 132 tes lulus; APK + review emulator; lihat HANDOFF_R3.md. |
 | R4 | Rezya | Penghuni dan checkout aktual | Belum dimulai | — | — |
 | R5 | Rezya | Ketersediaan periode | Berjalan — menunggu B1/B6 masuk main, R2/R3 memasang | `codex/rezya/r5-ketersediaan` (berantai R1 ← R7, belum PR) | 23 Desember 2026: Availability, trigger, status/hitungan, penjelasan jadwal; analyze bersih, 111 tes lulus (18 R5); lihat HANDOFF_R5.md. |
 | R6 | Rezya | Admin dashboard/verifikasi/kos | Belum dimulai | — | — |
@@ -297,3 +297,41 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 - Temuan lintas modul: `AndroidManifest.xml` utama belum memiliki izin INTERNET
   (hanya debug), sehingga peta OSM tidak termuat di build release. Perlu keputusan
   pemilik konfigurasi Android/A4; tidak diubah oleh R2.
+
+### 23 Desember 2026 — Rezya / R3 (kamar dan aturan biaya)
+
+- Branch `codex/rezya/r3-kamar-biaya` **berantai R2 ← R5 ← R1 ← R7** (`e175310`), belum di main.
+- `database/kamar_dao.dart`: `KamarInput` (nomor/tipe, harga Rupiah > 0, deposit ≥ 0,
+  listrik/air `termasuk/terpisah/konfirmasi`, fasilitas dari `Ref.roomFacilities`,
+  validasi R7 diulang di DAO), `KamarDao.listForOwner({kosId})` (urut kos lalu nomor
+  alami, status terhitung R5), `getOwned`, `create/update` (nomor unik per kos tanpa beda
+  kapital/spasi, kos terkunci saat ubah), `delete` (ditolak bila pernah dihuni atau
+  direservasi), `emptyRooms({includeKamarId})` untuk R4, `holdsOwned` (jadwal R5),
+  `KamarDao.offerIn(txn, kamarId) → PenawaranKamar` (harga + `BiayaSewa` terkini untuk
+  dibekukan B1/B6), `ownedKosOfRoom` untuk R4. Registry `AppDatabase.instance.kamar`.
+  `KosDao.roomsOwned` R2 dihapus; ringkasan kos memakai `listForOwner(kosId:)`.
+- UI `pages/pemilik/`: `KamarListPage` (pemilih kos, statistik, cari nomor/tipe dengan
+  "AC" persis, filter Semua/Direservasi/Kosong/Terisi, reset, kartu kamar + deposit),
+  `showRoomInfo` (harga, deposit, listrik/air, `KetersediaanKamar` R5, fasilitas, hapus
+  dengan konfirmasi/guard), `KamarFormPage` (kos, nomor, tipe, harga + pratinjau Rupiah,
+  deposit, listrik, air, fasilitas, catatan status otomatis; error nomor duplikat tampil
+  di field), `owner_common.dart` (`KosPicker`, `kosFilterOptions`, `ownerBack`,
+  `KosUnavailable`).
+- Tab Kamar pemilik kini `KamarListPage(asTab: true)` sesuai referensi; Daftar Kos R2
+  dibuka dari tombol "Daftar Kos" (sementara sampai Dashboard B8) dan kartu kos kembali
+  memakai "Lihat kamar" seperti referensi.
+- Validasi: `flutter analyze --no-pub --fatal-infos` **No issues found**;
+  `flutter test --no-pub` **132 tes lulus** (122 + 10 R3: daftar/urut alami/status/scope,
+  nomor unik kapital-spasi + beda kos, validasi harga/deposit/utilitas/fasilitas, ubah
+  tanpa mengubah snapshot `harga_sewa` hunian, hapus pernah dihuni/milik orang lain/sukses,
+  emptyRooms + kamar saat ini, offerIn/NotFound/holds, urutan alami, kamar direservasi
+  pada schema lengkap; widget: tab Kamar → filter → Daftar Kos → Lihat kamar → nomor
+  duplikat ditolak di field → kamar A6 tersimpan).
+- `flutter build apk --debug --no-pub` berhasil. Review emulator Pixel_9_Pro Android 17,
+  screenshot [docs/bukti/r3](bukti/r3/): Daftar Kamar Rani (9 kamar, 4 kosong, 5 terisi,
+  chip filter); rincian D2 dengan biaya, penjelasan "Ditempati Luh Sekar sejak 01 Sep
+  2026…", hapus nonaktif; form kamar U1 di Kos Uji Emulator (Rp 950.000, deposit Rp
+  300.000, listrik ditagih terpisah, AC/Wi-Fi/Kasur) tersimpan → 10 kamar; akun pencari
+  Cari menampilkan "5 kos · 10 kamar tersedia" termasuk Kos Uji Emulator.
+- Dependensi: B1/B6 memakai `KamarDao.offerIn` untuk snapshot; B8 Dashboard menjadi pintu
+  Daftar Kos; label "Lihat Pengajuan Sewa" referensi pada kamar direservasi menunggu B1.

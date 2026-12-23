@@ -8,6 +8,7 @@ import '../utils/clock.dart';
 import 'app_exception.dart';
 import 'schema.dart';
 import 'seed_data.dart';
+import 'kamar_dao.dart';
 import 'kos_dao.dart';
 import 'user_dao.dart';
 
@@ -26,7 +27,8 @@ import 'user_dao.dart';
 class AppDatabase {
   AppDatabase._(this.db)
     : users = UserDao(db, today: Clock.today),
-      kos = KosDao(db);
+      kos = KosDao(db),
+      kamar = KamarDao(db);
 
   static const fileName = 'koswata.db';
 
@@ -46,6 +48,9 @@ class AppDatabase {
 
   /// Kos publik dan milik pemilik (R2).
   final KosDao kos;
+
+  /// Kamar dan aturan biaya (R3).
+  final KamarDao kamar;
 
   /// Membuka (dan bila baru: membuat schema + seed) database.
   ///
