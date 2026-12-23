@@ -67,5 +67,10 @@ Lalu tambahkan DAO ke registry AppDatabase dan tes buka-ulang/upgrade.
 
 ## Validasi
 
-Lihat PROGRES 23 Desember 2026: analyze bersih, 93 tes lulus. APK debug belum dapat
-dibangun di mesin ini (JDK loopback + file `build/` terkunci OneDrive); belum ada review HP.
+Lihat PROGRES 23 Desember 2026: analyze bersih, 93 tes lulus, APK debug berhasil
+dari clone path ASCII; belum ada review HP.
+
+Jika build Windows gagal dengan `Unable to establish loopback connection`, set
+`JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:\jtmp` (folder pendek tanpa spasi).
+Jika Gradle gagal menghapus folder `build/...assets`, hapus atribut `ReadOnly` folder
+proyek (umum pada salinan dari OneDrive), lalu `flutter clean`.

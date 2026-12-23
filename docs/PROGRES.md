@@ -14,7 +14,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | A6 | Saya | Barang penghuni | Belum dimulai | — | — |
 | A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | `codex/saya/a7-profil-navigasi` (berantai A1/A2, belum PR) | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
 | A8 | Saya | Admin kelola user | Belum dimulai | — | — |
-| R1 | Rezya | Database/schema/seed | Berjalan — menunggu merge R7 dan schema domain B1–B7/A5/A6 | `codex/rezya/r1-database-seed` (berantai R7, belum PR) | 23 Desember 2026: AppDatabase, schema inti, seed sekali, requireActor, model dasar; analyze bersih, 93 tes lulus; lihat HANDOFF_R1.md. |
+| R1 | Rezya | Database/schema/seed | Berjalan — menunggu merge R7 dan schema domain B1–B7/A5/A6 | `codex/rezya/r1-database-seed` (berantai R7, belum PR) | 23 Desember 2026: AppDatabase, schema inti, seed sekali, requireActor, model dasar; analyze bersih, 93 tes lulus, APK debug berhasil; lihat HANDOFF_R1.md. |
 | R2 | Rezya | Kelola kos | Belum dimulai | — | — |
 | R3 | Rezya | Kamar dan biaya | Belum dimulai | — | — |
 | R4 | Rezya | Penghuni dan checkout aktual | Belum dimulai | — | — |
@@ -188,10 +188,16 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   setelah restart dan penghapusan, konsistensi seed, login demo/nonaktif, register
   tanggal WITA persisten, requireActor role/nonaktif/transaksi, nomor kamar unik,
   hunian ganda, guard hapus kos/kamar/pemilik, FK, CHECK, deposit, users).
-- `flutter build apk --debug` **belum berhasil di mesin ini**: JDK gagal membuat pipe
-  loopback (diatasi sementara dengan `jdk.net.unixdomain.tmpdir`), lalu Gradle tidak
-  dapat menghapus `build/` yang terkunci (repo berada di folder OneDrive). R1 tidak
-  mengubah Android/dependensi. Tidak ada perangkat/emulator Android; review HP belum.
+- Ulang validasi dari clone path ASCII `C:\Pak kresna Klompok\kresna-kelompok`
+  (salinan 317 file identik, HEAD `737a758`): analyze **No issues found** tanpa `subst`,
+  **93 tes lulus**, dan `flutter build apk --debug --no-pub` **berhasil**
+  (`build/app/outputs/flutter-apk/app-debug.apk`, ±158 MB, tidak masuk Git).
+  Kendala lingkungan sebelumnya, bukan isu kode: (1) JDK 21 gagal membuat pipe
+  loopback karena TEMP memakai nama pendek 8.3 — diatasi dengan
+  `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:\jtmp`; (2) folder salinan dari
+  OneDrive membawa atribut `ReadOnly` yang ikut disalin Gradle ke `build/` sehingga
+  tidak dapat dihapus — atribut folder lokal dibersihkan (tidak dilacak Git).
+  R1 tidak mengubah Android/dependensi. Tidak ada perangkat/emulator Android; review HP belum.
 - Dependensi terbuka: schema B1 pengajuan, B4 tagihan, B3 pembayaran, B6/B7 sewa
   lanjutan, A5 favorit/ulasan, A6 barang didaftarkan ke `AppSchema.current` saat PR
   masing-masing masuk main (versi naik + `since`). Trigger irisan reservasi = R5.
