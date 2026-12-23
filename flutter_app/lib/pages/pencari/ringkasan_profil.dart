@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../app/app_state.dart';
-import '../../app/barang_services.dart';
 import '../../app/search_services.dart';
 import '../../app/social_services.dart';
 import '../../app/theme.dart';
@@ -77,14 +76,14 @@ class RingkasanProfilPencari extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 20),
-          _residence(data.tenancy),
+          _residence(context, data.tenancy),
           const SizedBox(height: 20),
         ],
       ),
     );
   }
 
-  Widget _residence(TenancyDetail? t) => Column(
+  Widget _residence(BuildContext context, TenancyDetail? t) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Row(
@@ -167,8 +166,13 @@ class RingkasanProfilPencari extends StatelessWidget {
                     value: Fmt.date(t.penghuni.tanggalMasuk),
                   ),
                   const SizedBox(height: 16),
-                  // Pintu Barang Saya sampai Kos Saya B8 memasang tombolnya.
-                  const BarangEntryButton(),
+                  PillButton(
+                    label: 'Lihat Kos Saya',
+                    icon: 'house',
+                    variant: PillVariant.secondary,
+                    expand: true,
+                    onPressed: () => AppScope.read(context).goTab(2),
+                  ),
                 ],
               ),
       ),

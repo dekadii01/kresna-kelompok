@@ -434,6 +434,9 @@ class DateField extends StatelessWidget {
                     var initial = value ?? lastDate;
                     if (initial.isBefore(firstDate)) initial = firstDate;
                     if (initial.isAfter(lastDate)) initial = lastDate;
+                    // Tanpa ini keyboard field sebelumnya muncul lagi setelah
+                    // kalender ditutup dan menutupi form.
+                    FocusManager.instance.primaryFocus?.unfocus();
                     final picked = await showDatePicker(
                       context: context,
                       initialDate: initial,

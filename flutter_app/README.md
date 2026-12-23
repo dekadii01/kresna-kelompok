@@ -1,6 +1,30 @@
-# Target Flutter Koswata — Bootstrap Kelompok
+# Koswata — Aplikasi Flutter Kelompok
 
-Folder ini adalah implementasi **baru** milik kelompok. Saat setup hanya tersedia layar bootstrap dan satu smoke test; fitur bisnis belum dikerjakan.
+Aplikasi pencarian dan pengelolaan kos berbasis SQLite lokal untuk tiga role: pencari, pemilik,
+dan admin. Seluruh alur A1–A8, R1–R7 dan B1–B8 tersambung di branch
+`codex/saya/b1-b8-integrasi`; rinciannya di
+[handoff integrasi alur sewa](../docs/HANDOFF_INTEGRASI_B1_B8.md).
+
+## Menjalankan dan akun demo
+
+Jalankan `flutter pub get` lalu `flutter run`. Password semua akun demo: `temukos123`.
+
+| Role | Email | Keadaan |
+| --- | --- | --- |
+| Pencari | `dimas@temukos.id` | Belum punya kos; cocok untuk mencoba Ajukan sewa |
+| Pencari | `nadia@temukos.id` | Punya pengajuan yang menunggu |
+| Penghuni | `alya@temukos.id` | Tinggal di Kos Teduh kamar A5 |
+| Pemilik | `rani@temukos.id` | Terverifikasi, mengelola beberapa kos |
+| Pemilik | `kadek@temukos.id` | Menunggu verifikasi admin |
+| Admin | `admin@temukos.id` | Verifikasi, user, dan kos |
+
+Urutan demo: Dimas mengajukan sewa → Rani menerima dan check-in → Rani mencatat pembayaran →
+Dimas melihat Kos Saya lalu mengajukan keluar → Rani mengonfirmasi check-out.
+
+Keterbatasan: data hanya di satu perangkat, pembayaran dan deposit dicatat manual, peta
+membutuhkan internet, dan build rilis masih memakai kunci debug.
+
+Bagian per paket di bawah adalah riwayat; catatan "menunggu" di dalamnya sudah terpenuhi.
 
 - Aturan: [AGENTS.md](../AGENTS.md).
 - Pembagian: [PEMBAGIAN_TUGAS_KELOMPOK.md](../PEMBAGIAN_TUGAS_KELOMPOK.md).
@@ -16,8 +40,6 @@ flutter analyze
 flutter test
 flutter run
 ```
-
-Dependensi, lockfile, dan foto bersama sudah disediakan sebagai fondasi. Database, sesi, komponen tema final, halaman dan aturan bisnis diimplementasikan oleh pemilik paketnya. Akun demo referensi baru dapat digunakan setelah seed/auth selesai; jangan mengklaim tersedia pada bootstrap ini.
 
 ## A2 — Fondasi bersama tersedia
 

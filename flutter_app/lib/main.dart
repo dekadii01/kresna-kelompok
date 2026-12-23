@@ -25,7 +25,11 @@ import 'pages/admin/review_moderation.dart' show showReviewModeration;
 import 'pages/pencari/ringkasan_profil.dart';
 import 'pages/admin/verifikasi_page.dart';
 import 'pages/auth/splash_page.dart';
+import 'pages/pemilik/dashboard_pemilik_page.dart';
 import 'pages/pemilik/kamar_list_page.dart';
+import 'pages/pemilik/pembayaran_list_page.dart';
+import 'pages/pencari/pengajuan_sheet.dart';
+import 'pages/penghuni/kos_saya_page.dart';
 import 'pages/pemilik/penghuni_list_page.dart';
 import 'utils/clock.dart';
 import 'widgets/sheet.dart';
@@ -34,7 +38,8 @@ import 'widgets/external_actions.dart';
 /// Produksi: database bersama R1 untuk auth/sesi, kalender WITA R7,
 /// pencarian A3 dan detail A4 dari KosDao R2/R5, favorit/ulasan A5, barang A6
 /// dan tab User A8 lewat [ConnectedServices], tab Kamar R3 (Daftar Kos R2 di
-/// dalamnya), tab Penghuni R4, tab admin R6.
+/// dalamnya), tab Penghuni R4, tab admin R6, dan alur sewa B1–B8 (form
+/// pengajuan, Kos Saya, Dashboard serta Pembayaran pemilik).
 void main() => runApp(koswataApp());
 
 /// Rangkaian produksi, dipisah dari [main] agar dapat diuji utuh.
@@ -48,10 +53,14 @@ Widget koswataApp({DetailMapBuilder? mapBuilder}) => KoswataBootstrapApp(
   detailServices: DetailServices(
     repository: KosDetailRepository(() => AppDatabase.instance.kos),
     mapBuilder: mapBuilder,
+    rentalFormBuilder: (_, selection) => PengajuanSheet(selection: selection),
   ),
   connect: () => ConnectedServices.fromDatabase(AppDatabase.instance),
   pencariSummary: (_) => const RingkasanProfilPencari(),
   featureBuilders: {
+    AppPage.kosSaya: (_) => const KosSayaPage(),
+    AppPage.dashboardPemilik: (_) => const DashboardPemilikPage(),
+    AppPage.pembayaran: (_) => const PembayaranListPage(asTab: true),
     AppPage.kamar: (_) => const KamarListPage(asTab: true),
     AppPage.penghuni: (_) => const PenghuniListPage(asTab: true),
     AppPage.dashboardAdmin: (_) => const AdminDashboardPage(),

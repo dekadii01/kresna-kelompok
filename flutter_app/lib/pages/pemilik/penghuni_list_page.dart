@@ -16,6 +16,8 @@ import '../../widgets/sheet.dart';
 import 'kos_list_page.dart';
 import 'owner_common.dart';
 import 'pemilik_shell.dart';
+import '../shared/sewa_lanjutan_page.dart';
+import 'pengajuan_page.dart';
 import 'penghuni_form_page.dart';
 
 class _PenghuniData {
@@ -28,8 +30,7 @@ class _PenghuniData {
 /// filter Aktif/Sudah Keluar, ubah, Penghuni Keluar dan hapus terjaga.
 ///
 /// Diadaptasi dari `referensi/.../pages/pemilik/penghuni_list_page.dart`.
-/// Tombol "Lihat pengajuan sewa" dan "Perpanjangan & pengajuan keluar"
-/// referensi menunggu halaman B1/B6–B7.
+/// Pintu masuk Pengajuan Sewa (B1/B2) dan Kelanjutan Sewa (B6/B7).
 class PenghuniListPage extends StatefulWidget {
   const PenghuniListPage({super.key, this.kosId, this.asTab = false});
   final int? kosId;
@@ -134,6 +135,32 @@ class _PenghuniListPageState extends State<PenghuniListPage> {
                       onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           builder: (_) => PenghuniFormPage(kosId: _kosId),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    PillButton(
+                      label: 'Lihat pengajuan sewa',
+                      icon: 'bell',
+                      variant: PillVariant.tertiary,
+                      height: 44,
+                      fontSize: 12,
+                      expand: true,
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const PengajuanPage(),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    PillButton(
+                      label: 'Perpanjangan & pengajuan keluar',
+                      variant: PillVariant.secondary,
+                      expand: true,
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              SewaLanjutanPage(owner: true, kosId: _kosId),
                         ),
                       ),
                     ),

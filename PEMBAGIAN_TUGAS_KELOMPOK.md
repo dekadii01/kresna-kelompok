@@ -272,6 +272,7 @@ Isi satu baris per paket saat pekerjaan berjalan. Tautkan bukti GitHub yang nyat
 | Saya | R3/R4/R7 (perbaikan review) | — | `codex/saya/r3-r4-perbaikan-review` (berantai R6) | Commit perbaikan pada branch tersebut | Analyze bersih, 157 tes, APK debug; HANDOFF_R4.md | Siap review Rezya |
 | Saya | A4–A8 (integrasi database) | — | `codex/saya/integrasi-data-a4-a8` (basis perbaikan review + A5/A8) | Commit integrasi pada branch tersebut | Analyze bersih, 244 tes, APK debug; HANDOFF_INTEGRASI_A4_A8.md | Berjalan — menunggu review HP, B1–B8 |
 | Bima | B1–B8 | — | Draft PR #5–#12; rincian docs/PROGRES.md | Commit asli Bima pada tiap PR | PR diverifikasi, bukan klaim produksi selesai | Berjalan — menunggu dependensi/review |
+| Saya | B1–B8 (DAO, halaman, integrasi) | — | `codex/saya/b1-b8-integrasi` (basis integrasi A4–A8 + B1–B8 Bima) | Commit integrasi pada branch tersebut | Analyze bersih, 408 tes, APK debug, review emulator; HANDOFF_INTEGRASI_B1_B8.md | Siap review |
 
 Saat menyiapkan presentasi, setiap anggota mendemokan dan menjelaskan fitur miliknya, menunjukkan commit/PR, serta menjelaskan aturan database dan pengujiannya. Dokumentasi akhir memuat kontribusi ketiganya beserta pekerjaan integrasi yang benar-benar dilakukan.
 

@@ -31,8 +31,7 @@ void main() {
   Future<void> settle(WidgetTester tester) => settleDb(tester);
 
   Future<void> tap(WidgetTester tester, Finder finder) async {
-    await tester.ensureVisible(finder);
-    await tester.pump();
+    await reachable(tester, finder);
     await tester.tap(finder);
     await settle(tester);
   }

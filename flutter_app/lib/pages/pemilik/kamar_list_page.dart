@@ -272,7 +272,7 @@ class _RoomCard extends StatelessWidget {
     final note = room.occupied
         ? (room.activePenghuniNama ?? 'Penghuni aktif')
         : room.reserved
-        ? 'Ditahan untuk reservasi'
+        ? 'Ditahan untuk reservasi · Lihat Pengajuan Sewa'
         : 'Siap untuk penghuni baru';
     return Container(
       padding: const EdgeInsets.all(16),

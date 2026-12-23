@@ -1424,7 +1424,8 @@ class _Footer extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 155),
+            // 155 px pada acuan memotong label di layar lebar.
+            constraints: BoxConstraints(maxWidth: wide ? 176 : 155),
             child: PillButton(
               label: 'Hubungi WhatsApp',
               semanticLabel: 'Hubungi pemilik via WhatsApp',

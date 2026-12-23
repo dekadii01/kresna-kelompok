@@ -16,6 +16,7 @@ import 'package:temu_kos/widgets/kos_cards.dart';
 
 import '../admin_user/admin_widgets_test.dart' show settleAdmin;
 import '../database/fixture.dart';
+import '../support/settle.dart';
 
 /// A4–A8 di atas AppDatabase R1 dengan schema, seed dan wiring produksi.
 void main() {
@@ -144,8 +145,7 @@ void main() {
     }
 
     Future<void> tap(WidgetTester tester, Finder finder) async {
-      await tester.ensureVisible(finder);
-      await tester.pump();
+      await reachable(tester, finder);
       await tester.tap(finder);
       await settleAdmin(tester);
     }
@@ -158,6 +158,7 @@ void main() {
       expect(find.text('Ulasanmu'), findsOneWidget);
       expect(find.text('Penghuni aktif'), findsOneWidget);
       expect(find.text('Kamar A5'), findsOneWidget);
+      await tap(tester, find.text('Lihat Kos Saya'));
       await tap(tester, find.text('Barang Saya'));
       expect(find.byType(BarangListPage), findsOneWidget);
       expect(find.text('Laptop'), findsOneWidget);

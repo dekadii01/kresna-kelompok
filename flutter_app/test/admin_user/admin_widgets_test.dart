@@ -17,6 +17,7 @@ import 'package:temu_kos/utils/session.dart';
 
 import '../navigation/navigation_test.dart' show TestSessions;
 import 'fixture.dart';
+import '../support/settle.dart';
 
 class ControlledUsers implements AdminUserRepository {
   ControlledUsers(this.source);
@@ -56,20 +57,7 @@ class ControlledUsers implements AdminUserRepository {
       source.deleteUser(actor, target);
 }
 
-Future<void> settleAdmin(WidgetTester tester) async {
-  for (var i = 0; i < 100; i++) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 25)),
-    );
-    await tester.pump(const Duration(milliseconds: 100));
-    if (i >= 10 &&
-        !tester.binding.hasScheduledFrame &&
-        find.byType(CircularProgressIndicator).evaluate().isEmpty) {
-      break;
-    }
-  }
-  await tester.pumpAndSettle();
-}
+Future<void> settleAdmin(WidgetTester tester) => settleDb(tester);
 
 Future<void> tapAdmin(WidgetTester tester, Finder f) async {
   final scroll = find.byWidgetPredicate(

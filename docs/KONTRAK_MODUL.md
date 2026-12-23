@@ -401,3 +401,16 @@ kelanjutan SET NULL dibutuhkan. Metode R4/R6 tidak diambil alih oleh A8.
 | `RingkasanProfilPencari` | A7 | Isi `pencariSummary`; pintu Barang Saya sementara sampai B8. |
 
 Rincian di [HANDOFF_INTEGRASI_A4_A8.md](HANDOFF_INTEGRASI_A4_A8.md).
+
+## Integrasi B1–B8 pada AppDatabase (23 Desember 2026)
+
+Menggantikan catatan "v2" dan pintu Barang Saya sementara di bagian sebelumnya.
+
+| Nama | Pemakai | Kontrak |
+| --- | --- | --- |
+| `AppSchema.current` v3 | Semua | v2 + `pengajuan`, `tagihan`, `pembayaran`, `sewa_lanjutan` (`since: 3`). Berikutnya: 4. |
+| `AppDatabase.pengajuan/tagihan/pembayaran/deposit/sewaLanjutan/dashboard` | Halaman B, Kos Saya | DAO pada koneksi bersama; semua metode memeriksa aktor dan kepemilikan. |
+| `TagihanDao.registerHooks()` | `AppDatabase` | Memasang hook check-out dan pindah kamar `PenghuniDao` (R4). |
+| `WitaCalendar` | A3, B1–B7 | Kini `implements SearchCalendar, KalenderSewa`. |
+| `runAction`, `TanggalField`, `pickMonth` | Halaman B | Aksi dengan pesan error ramah; field tanggal `YYYY-MM-DD`. |
+| `settleDb`, `reachable` (`test/support/settle.dart`) | Tes widget | Menunggu SQLite selesai dan tombol bisa disentuh. |

@@ -1,5 +1,6 @@
 import '../app/detail_services.dart';
 import '../models/detail.dart';
+import '../models/kamar.dart';
 import '../models/kos.dart';
 import 'app_exception.dart';
 import 'kos_dao.dart';
@@ -29,37 +30,38 @@ class KosDetailRepository implements DetailRepository {
     }
   }
 
-  static DetailListing toDetail(KosListing l) => DetailListing(
-    kos: DetailKos(
-      id: l.kos.id,
-      nama: l.kos.nama,
-      alamat: l.kos.alamat,
-      kota: l.kos.kota,
-      jenis: l.kos.jenis,
-      fotoPath: l.kos.fotoPath,
-      luasKamar: l.kos.luasKamar,
-      ownerId: l.kos.ownerId,
-      noWa: l.kos.noWa,
-      latitude: l.kos.latitude,
-      longitude: l.kos.longitude,
-      deskripsi: l.kos.deskripsi,
+  static DetailKos kosOf(Kos k) => DetailKos(
+    id: k.id,
+    nama: k.nama,
+    alamat: k.alamat,
+    kota: k.kota,
+    jenis: k.jenis,
+    fotoPath: k.fotoPath,
+    luasKamar: k.luasKamar,
+    ownerId: k.ownerId,
+    noWa: k.noWa,
+    latitude: k.latitude,
+    longitude: k.longitude,
+    deskripsi: k.deskripsi,
+  );
+
+  static DetailRoom roomOf(Kamar r) => DetailRoom(
+    id: r.id,
+    kosId: r.kosId,
+    nomor: r.nomor,
+    tipe: r.tipe,
+    harga: r.harga,
+    fasilitas: r.fasilitas,
+    biaya: DetailCosts(
+      deposit: r.biaya.deposit,
+      listrik: r.biaya.listrik,
+      air: r.biaya.air,
     ),
-    emptyRooms: [
-      for (final r in l.emptyRooms)
-        DetailRoom(
-          id: r.id,
-          kosId: r.kosId,
-          nomor: r.nomor,
-          tipe: r.tipe,
-          harga: r.harga,
-          fasilitas: r.fasilitas,
-          biaya: DetailCosts(
-            deposit: r.biaya.deposit,
-            listrik: r.biaya.listrik,
-            air: r.biaya.air,
-          ),
-        ),
-    ],
+  );
+
+  static DetailListing toDetail(KosListing l) => DetailListing(
+    kos: kosOf(l.kos),
+    emptyRooms: l.emptyRooms.map(roomOf).toList(),
     isPublic: l.isPublic,
     ownerNama: l.ownerNama,
     totalRooms: l.totalRooms,

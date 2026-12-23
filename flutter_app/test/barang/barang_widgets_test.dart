@@ -20,6 +20,7 @@ import 'package:temu_kos/utils/session.dart';
 
 import '../navigation/navigation_test.dart' show TestSessions, user;
 import 'fixture.dart';
+import '../support/settle.dart';
 
 class DelayedDao extends BarangDao {
   DelayedDao(BarangDao source) : super(source.db, calendar: source.calendar);
@@ -37,21 +38,7 @@ class DelayedDao extends BarangDao {
   }
 }
 
-Future<void> settleBarang(WidgetTester tester) async {
-  // FFI IO pada isolate nyata; pompa jam virtual di antara penantian IO.
-  for (var i = 0; i < 100; i++) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 25)),
-    );
-    await tester.pump(const Duration(milliseconds: 100));
-    if (i >= 10 &&
-        !tester.binding.hasScheduledFrame &&
-        find.byType(CircularProgressIndicator).evaluate().isEmpty) {
-      break;
-    }
-  }
-  await tester.pumpAndSettle();
-}
+Future<void> settleBarang(WidgetTester tester) => settleDb(tester);
 
 Future<void> tapBarang(WidgetTester tester, Finder f) async {
   if (f.evaluate().isEmpty) {
