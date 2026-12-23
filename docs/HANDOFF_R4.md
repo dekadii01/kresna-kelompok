@@ -24,6 +24,19 @@ berantai **R3 ← R2 ← R5 ← R1 ← R7**. Reviewer: Saya; Bima wajib ikut rev
   kelanjutan, deposit); selain itu gunakan Penghuni Keluar.
 - Akun yang bisa ditautkan: pencari aktif, tanpa hunian aktif lain, tanpa reservasi.
 
+## Revisi review (23 Desember 2026, Saya, branch `codex/saya/r3-r4-perbaikan-review`)
+
+- Pindah kamar menyalin tarif kamar baru ke `harga_sewa`. `deposit_wajib` ikut kamar baru
+  hanya bila belum ada deposit yang dicatat diterima. Tagihan yang sudah terbit tetap.
+- `PenghuniDao.roomMoveHooks` berjalan sebelum tarif diganti. **B4 wajib mendaftarkan**
+  penerbitan tagihan sampai bulan berjalan dengan tarif dan kamar lama.
+- Penghuni baru dan koreksi tanggal masuk ditolak bila beririsan dengan penghuni lain di
+  kamar itu. Keluar dan masuk pada hari yang sama tetap boleh.
+- `linkableSeekers` diganti `findLinkable(actorId, email)`: pemilik mencari lewat email
+  lengkap lalu mengonfirmasi, tanpa menerima daftar akun.
+- Belum dikerjakan: koreksi tanggal masuk belum menyesuaikan tagihan yang sudah terbit
+  (perlu tabel dan sinkronisasi B4).
+
 ## Untuk Bima
 
 ```dart

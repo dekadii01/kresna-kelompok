@@ -41,3 +41,8 @@ flutter test --no-pub test/shared
 ```
 
 Jika path clone berisi karakter non-ASCII dan analyzer crash, jalankan dari drive `subst`.
+
+## Revisi review (23 Desember 2026, Saya)
+
+`V.phone` mewajibkan awalan 08 atau 62 (sebelumnya `8123456789` diterima, padahal tautan
+WhatsApp A4 menolaknya). Berlaku untuk nomor WhatsApp kos dan nomor HP penghuni.

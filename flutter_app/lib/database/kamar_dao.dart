@@ -8,6 +8,7 @@ import 'app_database.dart';
 import 'app_exception.dart';
 import 'availability.dart';
 import 'kos_dao.dart';
+import 'schema.dart';
 
 /// Data form kamar. Validasi R7 diulang di DAO.
 class KamarInput {
@@ -166,6 +167,23 @@ class KamarDao {
         );
       }
       await Availability.ensureRoomUnreserved(txn, kamarId);
+      // FK pengajuan memakai CASCADE: tanpa guard ini pengajuan pencari yang
+      // masih menunggu ikut terhapus diam-diam.
+      if (DbTables.has('pengajuan')) {
+        final waiting = await txn.query(
+          'pengajuan',
+          columns: ['id'],
+          where: "kamar_id = ? AND status = 'menunggu'",
+          whereArgs: [kamarId],
+          limit: 1,
+        );
+        if (waiting.isNotEmpty) {
+          throw const DataException(
+            'Masih ada pengajuan sewa yang menunggu untuk kamar ini. '
+            'Putuskan dahulu di Pengajuan Sewa.',
+          );
+        }
+      }
       try {
         await txn.delete('kamar', where: 'id = ?', whereArgs: [kamarId]);
       } catch (e) {

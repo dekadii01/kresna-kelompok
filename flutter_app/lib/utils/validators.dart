@@ -105,13 +105,18 @@ class V {
   static String? email(String? value) => AuthRules.email(value);
   static String? password(String? value) => AuthRules.password(value);
 
-  /// Nomor HP/WhatsApp: hanya angka dan pemisah umum, 10–14 digit.
+  /// Nomor HP/WhatsApp Indonesia: angka dan pemisah umum, 10–14 digit,
+  /// diawali 08 atau 62 agar tautan `wa.me` selalu menuju nomor yang benar.
   static String? phone(String? value, {String label = 'Nomor HP'}) {
     final raw = (value ?? '').trim();
     if (raw.isEmpty) return '$label wajib diisi.';
     final message = 'Isi $label yang valid, 10–14 digit.';
     if (!RegExp(r'^\+?[\d\s().-]+$').hasMatch(raw)) return message;
-    if (!RegExp(r'^\d{10,14}$').hasMatch(normalizePhone(raw))) return message;
+    final digits = normalizePhone(raw);
+    if (!RegExp(r'^\d{10,14}$').hasMatch(digits)) return message;
+    if (!RegExp(r'^(0|62)8').hasMatch(digits)) {
+      return 'Awali $label dengan 08 atau 62.';
+    }
     return null;
   }
 

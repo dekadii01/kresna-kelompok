@@ -70,6 +70,8 @@ void main() {
     expect(V.phone('+62 812 3456 789'), isNull);
     expect(V.normalizePhone('+62 (812) 3456-789'), '628123456789');
     expect(V.phone('081234'), contains('10–14'));
+    expect(V.phone('8123456789'), contains('08 atau 62'));
+    expect(V.phone('0361234567'), contains('08 atau 62'));
     expect(V.phone('0812345678901234'), contains('10–14'));
     expect(V.phone('0812abc45678'), contains('10–14'));
     expect(V.phone('', label: 'Nomor WhatsApp'), 'Nomor WhatsApp wajib diisi.');

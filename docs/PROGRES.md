@@ -412,3 +412,15 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   tersedia" termasuk Kos Pesisir (Rp 800.000).
 - Dependensi: A5 memasang moderasi ulasan via `moderateReviews`; A8 mengisi tab User;
   statistik/verifikasi tidak menyentuh `user_dao.dart`.
+
+### 23 Desember 2026 — Saya / perbaikan review R3, R4, R7
+
+- Branch `codex/saya/r3-r4-perbaikan-review`, berantai `codex/rezya/r6-admin` (`8c50dab`),
+  dikerjakan atas permintaan pengguna. Branch Rezya tidak diubah.
+- R4: tarif/deposit mengikuti kamar baru saat pindah, irisan tanggal masuk dengan penghuni
+  lain ditolak, penautan akun lewat email lengkap. R3: hapus kamar ditolak selama ada
+  pengajuan menunggu. R7: nomor HP wajib berawalan 08 atau 62.
+- Validasi: analyze bersih, 157 tes lulus (153 + 4), APK debug berhasil. Belum direview di
+  HP/emulator karena tidak ada perangkat terhubung.
+- Dependensi: B4 mendaftarkan `PenghuniDao.roomMoveHooks`; penyesuaian tagihan saat tanggal
+  masuk dikoreksi menunggu B4.

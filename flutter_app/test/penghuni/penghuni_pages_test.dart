@@ -95,6 +95,24 @@ void main() {
     await tester.runAsync(() async {
       expect(await count(AppDatabase.instance.db, 'penghuni'), 12);
     });
+
+    // Penautan akun: cari lewat email lengkap lalu konfirmasi, tanpa daftar.
+    final email = find.widgetWithText(
+      TextFormField,
+      'Minta email yang dipakai penghuni',
+    );
+    await tester.ensureVisible(email);
+    await tester.enterText(email, 'tidakada@temukos.id');
+    await tap(tester, find.text('Cari akun'));
+    expect(find.textContaining('Tidak ada akun pencari aktif'), findsOneWidget);
+    await tester.enterText(email, 'nadia@temukos.id');
+    await tap(tester, find.text('Cari akun'));
+    expect(find.text('Hubungkan akun ini?'), findsOneWidget);
+    await tap(tester, find.text('Ya, hubungkan'));
+    expect(find.text('nadia@temukos.id'), findsOneWidget);
+    await tap(tester, find.text('Lepas'));
+    expect(find.text('nadia@temukos.id'), findsNothing);
+    expect(find.text('Cari akun'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

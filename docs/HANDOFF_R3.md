@@ -40,3 +40,8 @@ Mengubah harga/biaya kamar tidak mengubah `pengajuan`/`penghuni.harga_sewa` yang
 
 Analyze bersih; 132 tes lulus (10 R3 di `test/kamar/`). APK debug + review emulator
 (screenshot `docs/bukti/r3/`). HP fisik belum diuji.
+
+## Revisi review (23 Desember 2026, Saya)
+
+`KamarDao.delete` juga ditolak selama ada pengajuan `menunggu` untuk kamar itu. Tanpa guard
+ini, FK `ON DELETE CASCADE` pada tabel B1 menghapus pengajuan pencari tanpa peringatan.

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:temu_kos/database/app_database.dart';
 import 'package:temu_kos/database/app_exception.dart';
 import 'package:temu_kos/database/penghuni_dao.dart';
@@ -54,9 +55,11 @@ void main() {
         userId: userId ?? p.userId,
       );
 
+  setUpAll(() => initializeDateFormatting('id_ID'));
   setUp(() async => fx = await DbFixture.create());
   tearDown(() async {
     PenghuniDao.checkoutHooks.clear();
+    PenghuniDao.roomMoveHooks.clear();
     await fx.dispose();
   });
 
@@ -168,18 +171,132 @@ void main() {
         app.penghuni.create(u('arif'), input('A1')),
         throwsA(isA<AccessDenied>()),
       );
-      final linkable = (await app.penghuni.linkableSeekers(u('rani')))
-          .map((x) => x.email);
-      expect(linkable, contains('nadia@temukos.id'));
-      expect(linkable, isNot(contains('alya@temukos.id')));
-      expect(linkable, isNot(contains('gede@temukos.id')));
-      expect(linkable, isNot(contains('yoga@temukos.id')));
-      expect(linkable, isNot(contains('rani@temukos.id')));
-      final withAlya = (await app.penghuni.linkableSeekers(
+    });
+
+    test('penautan akun lewat email, tanpa daftar akun', () async {
+      final nadia = await app.penghuni.findLinkable(
         u('rani'),
+        ' Nadia@temukos.id ',
+      );
+      expect(nadia.id, u('nadia'));
+      for (final who in ['alya', 'gede', 'yoga', 'rani', 'tidakada']) {
+        await expectLater(
+          app.penghuni.findLinkable(u('rani'), '$who@temukos.id'),
+          throwsA(isA<DataException>()),
+          reason: who,
+        );
+      }
+      await expectLater(
+        app.penghuni.findLinkable(u('rani'), 'nadia'),
+        throwsA(isA<DataException>()),
+      );
+      // Akun yang sedang tertaut ke hunian yang diedit boleh dicari lagi,
+      // tetapi hanya oleh pemilik hunian itu.
+      final alya = await app.penghuni.findLinkable(
+        u('rani'),
+        'alya@temukos.id',
         exceptPenghuniId: people['Alya Putri'],
-      )).map((x) => x.email);
-      expect(withAlya, contains('alya@temukos.id'));
+      );
+      expect(alya.id, u('alya'));
+      await expectLater(
+        app.penghuni.findLinkable(
+          u('arif'),
+          'alya@temukos.id',
+          exceptPenghuniId: people['Alya Putri'],
+        ),
+        throwsA(isA<AccessDenied>()),
+      );
+      await expectLater(
+        app.penghuni.findLinkable(u('alya'), 'nadia@temukos.id'),
+        throwsA(isA<AccessDenied>()),
+      );
+    });
+
+    test('pindah kamar: tarif dan deposit mengikuti kamar baru', () async {
+      final id = people['Komang Adi']!;
+      Future<Map<String, Object?>> row() async => (await app.db.query(
+        'penghuni',
+        where: 'id = ?',
+        whereArgs: [id],
+      )).single;
+      for (final (kamar, harga, deposit) in [
+        ('A1', 2222000, 777000),
+        ('A2', 1500000, 300000),
+      ]) {
+        await app.db.update(
+          'kamar',
+          {'harga': harga, 'deposit': deposit},
+          where: 'id = ?',
+          whereArgs: [rooms[kamar]],
+        );
+      }
+      // Tanpa pindah kamar, snapshot tarif lama tidak berubah.
+      var p = await app.penghuni.getOwned(u('rani'), id);
+      await app.penghuni.update(u('rani'), id, from(p));
+      expect((await row())['harga_sewa'], 1400000);
+
+      // Hook B4 berjalan sebelum tarif diganti.
+      final seen = <Object?>[];
+      PenghuniDao.roomMoveHooks.add((txn, old) async {
+        final now = (await txn.query(
+          'penghuni',
+          where: 'id = ?',
+          whereArgs: [old.id],
+        )).single;
+        seen.addAll([old.kamarNomor, now['harga_sewa']]);
+      });
+      await app.penghuni.update(u('rani'), id, from(p, kamar: 'A1'));
+      expect(seen, ['A2', 1400000]);
+      expect((await row())['harga_sewa'], 2222000);
+      expect((await row())['deposit_wajib'], 777000);
+      p = await app.penghuni.getOwned(u('rani'), id);
+      expect(p.harga, 2222000);
+
+      // Deposit yang sudah diterima tidak diganti.
+      await app.db.update(
+        'penghuni',
+        {'deposit_diterima': 500000},
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      p = await app.penghuni.getOwned(u('rani'), id);
+      await app.penghuni.update(u('rani'), id, from(p, kamar: 'A2'));
+      expect((await row())['harga_sewa'], 1500000);
+      expect((await row())['deposit_wajib'], 777000);
+    });
+
+    test('tanggal masuk tidak menimpa penghuni sebelumnya', () async {
+      final first = await app.penghuni.create(
+        u('rani'),
+        input('A1', nama: 'Satu', masuk: '2026-10-01'),
+      );
+      await app.penghuni.checkout(u('rani'), first, '2026-12-10');
+      final overlap = throwsA(
+        isA<DataException>().having(
+          (e) => e.message,
+          'message',
+          contains('masih ditempati Satu'),
+        ),
+      );
+      await expectLater(
+        app.penghuni.create(u('rani'), input('A1', masuk: '2026-12-09')),
+        overlap,
+      );
+      // Masuk pada hari penghuni lama keluar tetap boleh.
+      final second = await app.penghuni.create(
+        u('rani'),
+        input('A1', nama: 'Dua', masuk: '2026-12-10'),
+      );
+      final p = await app.penghuni.getOwned(u('rani'), second);
+      await expectLater(
+        app.penghuni.update(u('rani'), second, from(p, masuk: '2026-11-01')),
+        overlap,
+      );
+      await app.penghuni.update(
+        u('rani'),
+        second,
+        from(p, masuk: '2026-12-15'),
+      );
     });
 
     test('pindah kamar hanya ke kamar kosong di kos yang sama', () async {
@@ -323,7 +440,10 @@ void main() {
         );
         // Akun bisa ditautkan lagi ke hunian baru setelah keluar.
         expect(
-          await app.penghuni.create(u('rani'), input('A5', userId: u('alya'))),
+          await app.penghuni.create(
+            u('rani'),
+            input('A5', masuk: '2026-12-23', userId: u('alya')),
+          ),
           isPositive,
         );
       },
@@ -518,9 +638,9 @@ void main() {
           ),
         ),
       );
-      expect(
-        (await app.penghuni.linkableSeekers(u('rani'))).map((x) => x.email),
-        isNot(contains('nadia@temukos.id')),
+      await expectLater(
+        app.penghuni.findLinkable(u('rani'), 'nadia@temukos.id'),
+        throwsA(isA<DataException>()),
       );
     });
   });

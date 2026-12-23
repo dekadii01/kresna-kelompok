@@ -290,5 +290,38 @@ void main() {
         ),
       );
     });
+
+    test('hapus kamar ditolak selama ada pengajuan menunggu', () async {
+      final id = await app.db.insert('pengajuan', {
+        'user_id': u('nadia'),
+        'kamar_id': rooms['A1'],
+        'nama': 'Nadia',
+        'no_hp': '081300000001',
+        'asal': 'Denpasar',
+        'rencana_masuk': '2027-01-10',
+        'akhir_sewa': '2027-02-10',
+        'harga_sewa': 1200000,
+        'status': 'menunggu',
+        'dibuat_pada': '2026-12-22',
+      });
+      await expectLater(
+        app.kamar.delete(u('rani'), rooms['A1']!),
+        throwsA(
+          isA<DataException>().having(
+            (e) => e.message,
+            'message',
+            contains('pengajuan sewa yang menunggu'),
+          ),
+        ),
+      );
+      expect(await count(app.db, 'pengajuan'), 1);
+      await app.db.update(
+        'pengajuan',
+        {'status': 'ditolak'},
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      await app.kamar.delete(u('rani'), rooms['A1']!);
+    });
   });
 }

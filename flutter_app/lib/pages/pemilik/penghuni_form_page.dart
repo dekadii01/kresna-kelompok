@@ -8,7 +8,6 @@ import '../../database/penghuni_dao.dart';
 import '../../models/kamar.dart';
 import '../../models/kos.dart';
 import '../../models/penghuni.dart';
-import '../../models/user.dart';
 import '../../utils/clock.dart';
 import '../../utils/formatters.dart';
 import '../../utils/validators.dart';
@@ -19,10 +18,9 @@ import '../../widgets/sheet.dart';
 import 'kos_form_page.dart';
 
 class _FormData {
-  const _FormData(this.kos, this.rooms, this.users, this.person);
+  const _FormData(this.kos, this.rooms, this.person);
   final List<OwnedKos> kos;
   final List<Kamar> rooms;
-  final List<AppUser> users;
   final Penghuni? person;
 }
 
@@ -51,10 +49,6 @@ class PenghuniFormPage extends StatelessWidget {
         return _FormData(
           await db.kos.listOwned(user.id),
           await db.kamar.listForOwner(user.id),
-          await db.penghuni.linkableSeekers(
-            user.id,
-            exceptPenghuniId: penghuniId,
-          ),
           person,
         );
       },
@@ -170,7 +164,19 @@ class _PenghuniFormState extends State<_PenghuniForm> {
       widget.initialKos ??
       (widget.data.kos.length == 1 ? widget.data.kos.first.kos.id : null);
   late int? _kamarId = _person?.kamarId;
-  late int? _linkUser = _person?.userId;
+
+  /// Akun yang (akan) terhubung; akun baru hanya diisi setelah pemilik
+  /// memastikan nama dan emailnya.
+  late ({int id, String nama, String email})? _linked = _person?.userId == null
+      ? null
+      : (
+          id: _person!.userId!,
+          nama: _person!.userNama ?? 'Akun terhubung',
+          email: _person!.userEmail ?? '',
+        );
+  final _linkEmail = TextEditingController();
+  String? _linkError;
+  bool _linking = false;
   bool _saving = false;
   bool _submitted = false;
 
@@ -179,6 +185,7 @@ class _PenghuniFormState extends State<_PenghuniForm> {
     _nama.dispose();
     _hp.dispose();
     _asal.dispose();
+    _linkEmail.dispose();
     super.dispose();
   }
 
@@ -207,7 +214,7 @@ class _PenghuniFormState extends State<_PenghuniForm> {
       noHp: _hp.text,
       asal: _asal.text,
       tanggalMasuk: Clock.dateKey(_masuk!),
-      userId: _past ? _person!.userId : _linkUser,
+      userId: _past ? _person!.userId : _linked?.id,
     );
     try {
       final db = AppDatabase.instance;
@@ -230,11 +237,144 @@ class _PenghuniFormState extends State<_PenghuniForm> {
     }
   }
 
+  Future<void> _findAccount() async {
+    if (_linking) return;
+    final error = V.email(_linkEmail.text);
+    if (error != null) {
+      setState(() => _linkError = error);
+      return;
+    }
+    setState(() {
+      _linking = true;
+      _linkError = null;
+    });
+    try {
+      final found = await AppDatabase.instance.penghuni.findLinkable(
+        widget.userId,
+        _linkEmail.text,
+        exceptPenghuniId: _person?.id,
+      );
+      if (!mounted) return;
+      final ok = await showConfirmSheet(
+        context,
+        title: 'Hubungkan akun ini?',
+        object: SheetObjectCard(title: found.nama, subtitle: found.email),
+        message:
+            'Pastikan ini akun penghunimu. Orang ini akan melihat kamar, '
+            'tagihan, dan kontrak kos di Kos Saya.',
+        confirmLabel: 'Ya, hubungkan',
+      );
+      if (!ok || !mounted) return;
+      setState(() {
+        _linked = (id: found.id, nama: found.nama, email: found.email);
+        _linkEmail.clear();
+      });
+    } catch (e) {
+      if (mounted) setState(() => _linkError = errorMessage(e));
+    } finally {
+      if (mounted) setState(() => _linking = false);
+    }
+  }
+
+  List<Widget> _accountSection() => [
+    if (_linked != null)
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.muted,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _linked!.nama,
+                    style: T.s(14, weight: T.w600, height: 24),
+                  ),
+                  Text(
+                    _linked!.email,
+                    style: T.s(11, color: AppColors.subtle, height: 20),
+                  ),
+                ],
+              ),
+            ),
+            if (!_past)
+              TextLink(
+                label: 'Lepas',
+                onTap: () => setState(() => _linked = null),
+                color: AppColors.inkMuted,
+              ),
+          ],
+        ),
+      )
+    else if (_past)
+      Text('Tanpa akun terhubung.', style: T.body())
+    else ...[
+      AppTextField(
+        controller: _linkEmail,
+        label: 'Email akun pencari',
+        required: false,
+        hint: 'Minta email yang dipakai penghuni',
+        keyboardType: TextInputType.emailAddress,
+        maxLength: 120,
+        onChanged: (_) {
+          if (_linkError != null) setState(() => _linkError = null);
+        },
+        validator: (v) => (v ?? '').trim().isEmpty
+            ? null
+            : 'Tekan Cari akun untuk menghubungkan, atau kosongkan kolom ini.',
+      ),
+      if (_linkError != null) ...[
+        const SizedBox(height: 8),
+        Semantics(
+          liveRegion: true,
+          child: Text(_linkError!, style: T.s(12, height: 20)),
+        ),
+      ],
+      const SizedBox(height: 12),
+      PillButton(
+        label: 'Cari akun',
+        icon: 'search',
+        variant: PillVariant.secondary,
+        loading: _linking,
+        onPressed: _linking ? null : _findAccount,
+      ),
+    ],
+    if (_editing &&
+        !_past &&
+        _person!.itemCount > 0 &&
+        _linked?.id != _person!.userId) ...[
+      const SizedBox(height: 12),
+      Text(
+        'Ada ${_person!.itemCount} barang tercatat pada hunian ini. Akun lain '
+        'yang dihubungkan dapat melihat, mengubah, dan menghapusnya.',
+        style: T.s(12, color: AppColors.inkMuted, height: 22),
+      ),
+    ],
+    const SizedBox(height: 8),
+    Text(
+      _past
+          ? 'Hubungan akun disimpan sebagai riwayat.'
+          : 'Satu akun hanya dapat terhubung ke satu penghuni aktif. '
+                'Role akun tetap pencari kos.',
+      style: T.s(11, color: AppColors.subtle, height: 20),
+    ),
+  ];
+
   String _roomHint(List<Kamar> rooms) {
     if (_past) return 'Kamar saat penghuni tinggal di kos.';
     if (_contract) return 'Hunian berkontrak tidak dapat dipindah kamar.';
     if (_kosId == null) return 'Pilih kos terlebih dahulu.';
     if (rooms.isEmpty) return 'Belum ada kamar kosong di kos ini.';
+    if (_editing && _kamarId != null && _kamarId != _person!.kamarId) {
+      final room = rooms.firstWhere((r) => r.id == _kamarId);
+      return 'Sewa ${Fmt.rupiah(room.harga)} / bulan berlaku untuk tagihan '
+          'berikutnya. Tagihan yang sudah ada tidak berubah. Deposit mengikuti '
+          'kamar baru bila belum ada yang dicatat diterima.';
+    }
     return _editing
         ? 'Kamar kosong dan kamar yang sedang ditempati penghuni ini tersedia untuk dipilih.'
         : 'Hanya kamar kosong yang dapat dipilih.';
@@ -408,30 +548,7 @@ class _PenghuniFormState extends State<_PenghuniForm> {
                       style: T.s(12, color: AppColors.inkMuted, height: 24),
                     ),
                     const SizedBox(height: 12),
-                    SelectField<int?>(
-                      label: 'Akun pencari',
-                      required: false,
-                      value: _past ? _person!.userId : _linkUser,
-                      hint: 'Tanpa akun terhubung',
-                      enabled: !_past,
-                      helper: _past
-                          ? 'Hubungan akun disimpan sebagai riwayat.'
-                          : 'Satu akun hanya dapat terhubung ke satu penghuni aktif. '
-                                'Role akun tetap pencari kos.',
-                      options: [
-                        const SelectOption<int?>(null, 'Tanpa akun terhubung'),
-                        if (_past && _person!.userId != null)
-                          SelectOption<int?>(
-                            _person!.userId,
-                            _person!.userNama ?? 'Akun terhubung',
-                            subtitle: _person!.userEmail,
-                          ),
-                        if (!_past)
-                          for (final u in widget.data.users)
-                            SelectOption<int?>(u.id, u.nama, subtitle: u.email),
-                      ],
-                      onChanged: (v) => setState(() => _linkUser = v),
-                    ),
+                    ..._accountSection(),
                   ],
                 ),
               ),
