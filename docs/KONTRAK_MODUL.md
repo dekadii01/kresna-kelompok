@@ -116,6 +116,30 @@ harga/fasilitas cocok pada kamar yang sama; periode dan durasi diteruskan ke A4.
 Tanpa adapter, tampil error/retry, bukan data demo permanen atau hasil kosong palsu.
 A3 masih menunggu R1/R2/R3/R5/R7 dan sambungan A4/A5.
 
+## A4 — Detail publik, peta, kontak dan sambungan B1
+
+Branch `codex/saya/a4-detail-peta-kontak` berantai A3. OpenSearchDetail kini membuka
+DetailKosPage secara default; periode dipertahankan hingga pilihan kamar dan
+callback form B1. [HANDOFF_A4.md](HANDOFF_A4.md) menjelaskan DetailRepository,
+DTO biaya/kamar publik, DetailReviews A5, RentalSelection, URL native, helper foto
+R2 dan wiring DetailServices pada root. Tidak ada DB/availability/mutasi B1 kedua.
+
+Adapter R2 memakai KosDao.publicDetail pada DB yang sama; R5 menyediakan kamar
+tersedia sesuai start/end. A4 memakai kalender A3, tanpa interface waktu baru.
+Form Bima mengubah RentalSelection ke PengajuanInput dengan SnapshotSewa biayaDilihat,
+lalu memeriksa ulang penawaran/konflik di DAO sebelum create. A5 tetap memiliki
+mutasi ulasan/favorit. Runtime produksi masih menunggu dependency yang disebutkan.
+
+## A5 — Favorit, ulasan dan moderasi (15 Desember 2026)
+
+[HANDOFF_A5.md](HANDOFF_A5.md) memuat DDL SocialSchema untuk R1 pada koneksi
+bersama, FavoritDao implements SearchFavorites, UlasanDao implements DetailReviews,
+serta SocialServices.listings untuk adapter R2. Root memasang callback A3/A4 dan
+body Favorit A7 secara default bila socialServices diberikan. R6 memasang
+showReviewModeration(context,kosId,kosNama) pada Kelola Kos. Rating berasal dari
+AVG/COUNT ulasan, bukan state kedua. Semua baca privat/mutasi memeriksa aktor.
+Paket masih menunggu registry/bootstrap R1, listing/agregat R2, Clock R7 dan R6.
+
 ## Koordinasi kalender — 16 Desember 2026 (disepakati)
 
 Pengguna menyampaikan di chat bahwa Rezya menyetujui usulan satu kontrak kalender

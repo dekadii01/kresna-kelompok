@@ -5,6 +5,9 @@ import 'app/app_state.dart';
 import 'app/auth_services.dart';
 import 'app/feature_pages.dart';
 import 'app/search_services.dart';
+import 'app/detail_services.dart';
+import 'app/social_services.dart';
+import 'pages/pencari/review_editor.dart';
 import 'app/barang_services.dart';
 import 'app/admin_user_services.dart';
 import 'models/admin_user.dart';
@@ -14,6 +17,7 @@ import 'app/theme.dart';
 import 'models/auth.dart';
 import 'pages/auth/splash_page.dart';
 import 'widgets/sheet.dart';
+import 'widgets/external_actions.dart';
 
 void main() => runApp(const KoswataBootstrapApp());
 
@@ -27,6 +31,9 @@ class KoswataBootstrapApp extends StatefulWidget {
     this.featureBuilders = const {},
     this.pencariSummary,
     this.searchServices = const SearchServices(),
+    this.detailServices = const DetailServices(),
+    this.externalLauncher,
+    this.socialServices,
     this.barangDao,
     this.adminUsers,
   });
@@ -35,6 +42,9 @@ class KoswataBootstrapApp extends StatefulWidget {
   final Map<AppPage, WidgetBuilder> featureBuilders;
   final WidgetBuilder? pencariSummary;
   final SearchServices searchServices;
+  final DetailServices detailServices;
+  final ExternalLauncher? externalLauncher;
+  final SocialServices? socialServices;
   final BarangDao? barangDao;
   final AdminUserRepository? adminUsers;
   @override
@@ -98,23 +108,53 @@ class _KoswataBootstrapAppState extends State<KoswataBootstrapApp>
         repository: widget.adminUsers,
         child: BarangScope(
           dao: widget.barangDao,
-          child: SearchScope(
-            services: widget.searchServices,
-            child: FeaturePages(
-              builders: widget.featureBuilders,
-              pencariSummary: widget.pencariSummary,
-              child: AuthDestinations(
-                builders: widget.destinations,
-                child: MaterialApp(
-                  title: 'Koswata',
-                  debugShowCheckedModeBanner: false,
-                  navigatorKey: rootNavigatorKey,
-                  scaffoldMessengerKey: rootMessengerKey,
-                  theme: buildTheme(),
-                  locale: const Locale('id', 'ID'),
-                  supportedLocales: const [Locale('id', 'ID')],
-                  localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                  home: const SplashPage(),
+          child: SocialScope(
+            services: widget.socialServices,
+            child: ExternalLinks(
+              launcher: widget.externalLauncher,
+              child: DetailScope(
+                services: DetailServices(
+                  repository: widget.detailServices.repository,
+                  reviews:
+                      widget.detailServices.reviews ??
+                      widget.socialServices?.reviews,
+                  reviewEditorBuilder:
+                      widget.detailServices.reviewEditorBuilder ??
+                      (widget.socialServices == null
+                          ? null
+                          : (ctx, kos, own, id) =>
+                                ReviewEditor(kos: kos, own: own, userId: id)),
+                  rentalFormBuilder: widget.detailServices.rentalFormBuilder,
+                  mapBuilder: widget.detailServices.mapBuilder,
+                ),
+                child: SearchScope(
+                  services: SearchServices(
+                    repository: widget.searchServices.repository,
+                    calendar: widget.searchServices.calendar,
+                    favorites:
+                        widget.searchServices.favorites ??
+                        widget.socialServices?.favorites,
+                    detailBuilder: widget.searchServices.detailBuilder,
+                  ),
+                  child: FeaturePages(
+                    builders: widget.featureBuilders,
+                    pencariSummary: widget.pencariSummary,
+                    child: AuthDestinations(
+                      builders: widget.destinations,
+                      child: MaterialApp(
+                        title: 'Koswata',
+                        debugShowCheckedModeBanner: false,
+                        navigatorKey: rootNavigatorKey,
+                        scaffoldMessengerKey: rootMessengerKey,
+                        theme: buildTheme(),
+                        locale: const Locale('id', 'ID'),
+                        supportedLocales: const [Locale('id', 'ID')],
+                        localizationsDelegates:
+                            GlobalMaterialLocalizations.delegates,
+                        home: const SplashPage(),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),

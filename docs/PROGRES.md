@@ -134,6 +134,63 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   favorit. Sampai itu tersedia, tidak ada klaim alur cari → reservasi selesai.
   Review Bima memakai diff A3 terhadap A7; main belum digabung otomatis.
 
+### 15 Desember 2026 — Saya / A4 (Detail Kos, peta, kontak)
+
+- Branch `codex/saya/a4-detail-peta-kontak` berantai A3 (`a415dac`). Detail menjadi
+  tujuan default pencarian, mempertahankan kos/kamar/periode dan snapshot biaya
+  hingga callback form B1. Hero, fasilitas, kamar, galeri, lokasi, pengelola,
+  ulasan publik, FAQ, kos lain dan footer kontak mengikuti source referensi.
+- Adapter publik, DTO, hook A5/B1, shared kalender A3, URL native dan PhotoStorage
+  R2 didokumentasikan di [HANDOFF_A4.md](HANDOFF_A4.md). Tidak ada DB/schema/seed,
+  availability engine, mutasi review atau pengajuan kedua dalam A4.
+- Hasil akhir: `flutter analyze --no-pub --fatal-infos` tanpa isu;
+  `flutter test --no-pub` **71 tes lulus** (53 sebelumnya + 5 aturan A4,
+  10 widget/integrasi A4, 2 peta native, 1 file foto). Tes mencakup detail
+  nonpublik/ID/kamar asing, biaya, URL encode/failure, A3 → A4 dengan periode sama,
+  pemilihan kamar/biaya ke form Bima, guard guest/role, stale response/retry,
+  galeri, pin/attribution, foto persisten/cleanup terbatas dan teks besar/keyboard.
+- Build `flutter build apk --debug --no-pub` berhasil. APK lokal di
+  `flutter_app/build/app/outputs/flutter-apk/app-debug.apk`, tidak masuk Git.
+  Peringatan Java native-access/XML SDK tidak menghalangi build.
+- Fixture peta memakai asset tile dan launcher pengganti, tidak meminta tile
+  jaringan atau membuka/mengirim WhatsApp nyata. Peta runtime tetap native.
+  Tes foto memverifikasi path provider temp sebelum menulis dan cleanup terbatas.
+- InfoRow pusat A2 dibatasi lebar label untuk mengatasi overflow kontak; seluruh
+  pemakainya lulus suite target. Statistik/grid detail juga menyesuaikan teks.
+- Snapshot **106 file sesuai hash**; file Dart berubah diformat. Pemeriksaan
+  perangkat hanya menemukan Windows/Chrome/Edge; tidak ada HP/emulator Android,
+  sehingga belum review langsung/screenshot UI Android. Build bukan bukti layout sempurna.
+- **Berjalan — menunggu R1/R2/R3/R5/R7, A5 dan B1.** Default runtime tetap menunggu
+  bootstrap R1. R2/R5 wajib menyediakan detail publik dan kamar tersedia dari
+  SQLite yang sama; B1 memeriksa ulang biaya/availability saat form dikirim.
+  A4 tidak menambah kontrak kalender baru; penyatuan A3/B1 masih koordinasi R7.
+- PR A2/A1/A7/A3 yang telah dibuka dicantumkan pada baris rekap di atas; tidak ada
+  klaim approve/review selesai. Review A4 oleh Bima memakai diff terhadap A3;
+  urutan integrasi A2 → A1 → A7 → A3 → A4, tanpa merge main otomatis.
+
+## Progres A5 — 15 Desember 2026
+
+Saya/dekadii01 mengadaptasi FavoritPage, editor ulasan dan komponen moderasi dari
+snapshot Koswata pada branch berantai A4. FavoritDao/UlasanDao memakai koneksi
+SQLite caller yang sama; SocialSchema menyediakan DDL domain kepada R1.
+Pemeriksaan role/akun aktif pada baca privat dan mutasi, satu ulasan per akun/kos,
+validasi 1–5 bintang/komentar 5–600, hapus sendiri dan moderasi admin tersedia.
+A7 tab Favorit serta callback A3/A4 terhubung melalui SocialServices root.
+
+Validasi: `flutter analyze --no-pub --fatal-infos` bersih; seluruh `flutter test
+--no-pub` **86 tes lulus** (15 tes A5 baru: 8 domain/SQLite + 7 UI/integrasi).
+Mencakup persistensi buka ulang, FK/unique/CHECK, isolasi aktor, AVG setelah hapus,
+root A7→Favorit→A4→simpan/hapus sendiri, moderasi batal/konfirmasi, keyboard/teks
+besar dan error simpan. Format file Dart berubah diperiksa; snapshot 106 hash utuh.
+`flutter build apk --debug --no-pub` berhasil. Perangkat tersedia hanya
+Windows/Chrome/Edge, tidak ada Android; belum review HP.
+
+Status **Berjalan — menunggu R1/R2/R7 dan pemasangan R6**. Runtime default masih
+berhenti pada error/retry splash tanpa registry/bootstrap DB. R2 perlu menyediakan
+listing favorit termasuk kos penuh/tersembunyi dan agregat rating langsung dari
+tabel ulasan; R6 memasang pembuka moderasi. Tidak ada DB/seed palsu kedua dan
+belum merge main/PR A5. Kontrak lengkap: [HANDOFF_A5.md](HANDOFF_A5.md).
+
 ## Integrasi fondasi — 16 Desember 2026
 
 Integrator Saya/dekadii01, mengikuti persetujuan pengguna. Semua PR diperiksa
@@ -249,3 +306,18 @@ R1/R7 di splash. Kontrak lengkap pada [HANDOFF_A8.md](HANDOFF_A8.md).
 Seluruh paket A1–A8 kini mempunyai implementasi mandiri; status produksi dan
 review tiap paket tetap mengikuti dependensi/bukti masing-masing, bukan otomatis
 Selesai hanya karena source telah dipush.
+
+### 23 Desember 2026 — Saya / penyatuan A5 dan A8
+
+- Branch `codex/saya/a5-a8-penyatuan`: basis `codex/saya/a8-admin-user` (`bfd194f`, sudah
+  memuat A6 dan PR #15) digabung merge commit dengan `codex/saya/a5-favorit-ulasan`
+  (`fa6b67b`, sudah memuat A4). Commit asli tetap utuh.
+- Bentrok kode hanya di `main.dart` dan `app/feature_pages.dart`. Root kini menerima
+  `detailServices`, `externalLauncher`, `socialServices`, `barangDao` dan `adminUsers`
+  bersamaan; tab Favorit (A5) dan User (A8) sama-sama menjadi tujuan default.
+- Fixture tes A8 memakai DDL `SocialSchema` A5 yang asli, bukan tabel tiruan.
+- Validasi: analyze bersih, 132 tes lulus (termasuk 2 tes root gabungan di
+  `test/integrasi/`), APK debug berhasil. Belum direview di HP/emulator.
+- Masih menunggu: `SocialSchema` dan `BarangSchema` didaftarkan ke `AppSchema` R1 serta
+  layanannya dipasang di `main()`. Sebelum itu hapus user A8 gagal pada DB R1 karena tabel
+  `favorit`, `ulasan` dan `pengajuan` belum ada.

@@ -1,5 +1,6 @@
 import 'package:temu_kos/database/user_dao.dart';
 import 'package:temu_kos/database/barang_schema.dart';
+import 'package:temu_kos/database/social_schema.dart';
 import 'package:temu_kos/utils/password.dart';
 
 import '../auth/fixture.dart';
@@ -90,21 +91,28 @@ class AdminFixture {
       'kondisi': 'Baik',
       'tanggal_beli': '2026-12-01',
     });
+    await db.execute(SocialSchema.favorit);
+    await db.execute(SocialSchema.ulasan);
     for (final table in ['favorit', 'ulasan']) {
-      await db.execute(
-        'CREATE TABLE $table(id INTEGER PRIMARY KEY,user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,kos_id INTEGER REFERENCES kos(id) ON DELETE CASCADE${table == 'ulasan' ? ',rating INTEGER' : ''})',
-      );
       await db.insert(table, {
         'id': 200,
         'user_id': 2,
         'kos_id': 30,
-        if (table == 'ulasan') 'rating': 2,
+        if (table == 'ulasan') ...{
+          'rating': 2,
+          'komentar': 'Ulasan uji',
+          'dibuat_pada': '2026-12-01',
+        },
       });
       await db.insert(table, {
         'id': 201,
         'user_id': 3,
         'kos_id': 30,
-        if (table == 'ulasan') 'rating': 4,
+        if (table == 'ulasan') ...{
+          'rating': 4,
+          'komentar': 'Ulasan uji',
+          'dibuat_pada': '2026-12-01',
+        },
       });
     }
     await db.execute(
