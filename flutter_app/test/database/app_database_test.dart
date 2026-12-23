@@ -21,7 +21,7 @@ void main() {
   tearDown(() => fx.dispose());
 
   group('pembukaan dan schema', () {
-    test('membuat schema v1 dengan FK aktif dan registry users', () async {
+    test('membuat schema terkini dengan FK aktif dan registry users', () async {
       final app = await fx.open(seed: false);
       expect(AppDatabase.isOpen, isTrue);
       expect(identical(AppDatabase.instance, app), isTrue);
@@ -32,7 +32,15 @@ void main() {
         "SELECT name FROM sqlite_master WHERE type = 'table' "
         "AND name NOT LIKE 'sqlite_%' AND name <> 'android_metadata'",
       )).map((r) => r['name']).toSet();
-      expect(tables, {'users', 'kos', 'kamar', 'penghuni'});
+      expect(tables, {
+        'users',
+        'kos',
+        'kamar',
+        'penghuni',
+        'favorit',
+        'ulasan',
+        'barang',
+      });
       final indexes = (await app.db.rawQuery(
         "SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'ux_%'",
       )).map((r) => r['name']).toSet();
@@ -71,18 +79,19 @@ void main() {
     test('onUpgrade hanya menambah part baru tanpa seed ulang', () async {
       var app = await fx.open();
       await app.db.delete('kos', where: "nama = 'Kos Bukit Asri'");
-      final v2 = SchemaPlan(
-        version: 2,
+      final next = AppSchema.current.version + 1;
+      final plan = SchemaPlan(
+        version: next,
         parts: [
           ...AppSchema.current.parts,
-          const SchemaPart('catatan uji', [
+          SchemaPart('catatan uji', const [
             'CREATE TABLE catatan_uji (id INTEGER PRIMARY KEY, '
                 'kos_id INTEGER NOT NULL REFERENCES kos(id))',
-          ], since: 2),
+          ], since: next),
         ],
       );
-      app = await fx.reopen(schema: v2);
-      expect(await app.db.getVersion(), 2);
+      app = await fx.reopen(schema: plan);
+      expect(await app.db.getVersion(), next);
       expect(await count(app.db, 'catatan_uji'), 0);
       expect(await count(app.db, 'kos'), 5);
       expect(await count(app.db, 'users'), 13);

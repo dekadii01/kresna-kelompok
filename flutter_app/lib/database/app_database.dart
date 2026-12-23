@@ -6,6 +6,8 @@ import 'package:sqflite/sqflite.dart';
 import '../models/user.dart';
 import '../utils/clock.dart';
 import 'admin_dao.dart';
+import 'favorit_dao.dart';
+import 'ulasan_dao.dart';
 import 'app_exception.dart';
 import 'schema.dart';
 import 'seed_data.dart';
@@ -32,7 +34,9 @@ class AppDatabase {
       kos = KosDao(db),
       kamar = KamarDao(db),
       penghuni = PenghuniDao(db),
-      admin = AdminDao(db);
+      admin = AdminDao(db),
+      favorit = FavoritDao(db),
+      ulasan = UlasanDao(db, today: Clock.today);
 
   static const fileName = 'koswata.db';
 
@@ -61,6 +65,10 @@ class AppDatabase {
 
   /// Statistik, verifikasi pemilik dan kelola kos Super Admin (R6).
   final AdminDao admin;
+
+  /// Favorit dan ulasan (A5). `BarangDao` A6 dibuat di `ConnectedServices`.
+  final FavoritDao favorit;
+  final UlasanDao ulasan;
 
   /// Membuka (dan bila baru: membuat schema + seed) database.
   ///

@@ -6,14 +6,14 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 
 | ID | Anggota | Fitur | Status | Branch / PR | Bukti validasi / commit |
 | --- | --- | --- | --- | --- | --- |
-| A1 | Saya | Auth dan sesi | Berjalan — menunggu R1, R7 | `codex/saya/a1-auth` (berantai dari A2, belum PR) | 14 Desember: DAO SQLite dan UI auth/sesi diuji; analyze bersih, 33 tes target lulus; lihat HANDOFF_A1.md. |
-| A2 | Saya | Fondasi UI/state bersama | Siap review | `codex/saya/a2-fondasi-ui` (belum PR) | 14 Desember 2026: tema/widget/state/DataLoader terpasang; analyze bersih, 18 tes lulus; lihat HANDOFF_A2.md. |
-| A3 | Saya | Beranda dan pencarian | Berjalan — menunggu R1/R2/R3/R5/R7, A4/A5 | `codex/saya/a3-beranda-pencarian` (berantai A7, belum PR) | UI/filter/kontrak baca teruji; analyze bersih, 53 tes target lulus, APK debug; HANDOFF_A3.md. |
-| A4 | Saya | Detail kos dan kontak | Belum dimulai | — | — |
-| A5 | Saya | Favorit, ulasan, moderasi | Belum dimulai | — | — |
-| A6 | Saya | Barang penghuni | Belum dimulai | — | — |
-| A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | `codex/saya/a7-profil-navigasi` (berantai A1/A2, belum PR) | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
-| A8 | Saya | Admin kelola user | Belum dimulai | — | — |
+| A1 | Saya | Auth dan sesi | Berjalan — menunggu R1, R7 | [PR #2](https://github.com/dekadii01/kresna-kelompok/pull/2), merged ke main | 14 Desember: DAO SQLite dan UI auth/sesi diuji; analyze bersih, 33 tes target lulus; lihat HANDOFF_A1.md. |
+| A2 | Saya | Fondasi UI/state bersama | Berjalan — menunggu review HP | [PR #1](https://github.com/dekadii01/kresna-kelompok/pull/1), merged ke main | 14 Desember 2026: tema/widget/state/DataLoader terpasang; analyze bersih, 18 tes lulus; lihat HANDOFF_A2.md. |
+| A3 | Saya | Beranda dan pencarian | Berjalan — menunggu R1/R2/R3/R5/R7, A4/A5 | [PR #4](https://github.com/dekadii01/kresna-kelompok/pull/4), merged ke main | UI/filter/kontrak baca teruji; analyze bersih, 53 tes target lulus, APK debug; HANDOFF_A3.md. |
+| A4 | Saya | Detail kos dan kontak | Berjalan — menunggu form B1, review HP dan merge | [Draft PR #13](https://github.com/dekadii01/kresna-kelompok/pull/13), base main | Commit 1c6fadc; validasi branch A4: 71 tes/analyze/APK. Belum masuk main. Terhubung ke AppDatabase R1 di `codex/saya/integrasi-data-a4-a8`. |
+| A5 | Saya | Favorit, ulasan, moderasi | Berjalan — menunggu review HP dan merge | [Draft PR #14](https://github.com/dekadii01/kresna-kelompok/pull/14), base A4 | Commit fa6b67b; validasi branch A5: 86 tes/analyze/APK. Belum masuk main. Terhubung ke AppDatabase R1 di `codex/saya/integrasi-data-a4-a8`. |
+| A6 | Saya | Barang penghuni | Berjalan — menunggu tombol di Kos Saya B8, review HP dan merge | `codex/saya/a6-barang-penghuni` (basis PR #15, belum PR) | 18 Desember: DAO SQLite dan UI daftar/form/detail; analyze bersih, 74 tes target lulus, APK debug; HANDOFF_A6.md. Terhubung ke AppDatabase R1 di `codex/saya/integrasi-data-a4-a8`. |
+| A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | [PR #3](https://github.com/dekadii01/kresna-kelompok/pull/3), merged ke main | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
+| A8 | Saya | Admin kelola user | Berjalan — menunggu review HP dan merge | `codex/saya/a8-admin-user` (berantai A6, belum PR) | 18 Desember: DAO/UI admin; analyze bersih, 97 tes target lulus, APK debug; HANDOFF_A8.md. Terhubung ke AppDatabase R1 di `codex/saya/integrasi-data-a4-a8`. |
 | R1 | Rezya | Database/schema/seed | Berjalan — menunggu merge R7 dan schema domain B1–B7/A5/A6 | `codex/rezya/r1-database-seed` (berantai R7, belum PR) | 23 Desember 2026: AppDatabase, schema inti, seed sekali, requireActor, model dasar; analyze bersih, 93 tes lulus, APK debug berhasil; lihat HANDOFF_R1.md. |
 | R2 | Rezya | Kelola kos | Berjalan — menunggu A4 (detail/MapPin), R6 (admin); tab Kamar kini R3 | `codex/rezya/r2-kelola-kos` (berantai R5 ← R1 ← R7, belum PR) | 23 Desember 2026: KosDao, adapter pencarian A3, Daftar/Form/Ringkasan/Hapus Kos; analyze bersih, 122 tes lulus; APK + review emulator; lihat HANDOFF_R2.md. |
 | R3 | Rezya | Kamar dan biaya | Berjalan — menunggu B1/B2 memakai penawaran, B8 Dashboard, merge rantai | `codex/rezya/r3-kamar-biaya` (berantai R2 ← R5 ← R1 ← R7, belum PR) | 23 Desember 2026: KamarDao, Daftar/Form/Rincian Kamar, tab Kamar; analyze bersih, 132 tes lulus; APK + review emulator; lihat HANDOFF_R3.md. |
@@ -21,18 +21,19 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | R5 | Rezya | Ketersediaan periode | Berjalan — menunggu B1/B6 masuk main, R2/R3 memasang | `codex/rezya/r5-ketersediaan` (berantai R1 ← R7, belum PR) | 23 Desember 2026: Availability, trigger, status/hitungan, penjelasan jadwal; analyze bersih, 111 tes lulus (18 R5); lihat HANDOFF_R5.md. |
 | R6 | Rezya | Admin dashboard/verifikasi/kos | Berjalan — menunggu A5 (moderasi ulasan), A8 (tab User), merge rantai | `codex/rezya/r6-admin` (berantai R4 ← R3 ← R2 ← R5 ← R1 ← R7, belum PR) | 23 Desember 2026: AdminDao, Dashboard/Verifikasi/Kelola Kos admin; analyze bersih, 153 tes lulus; APK + review emulator; lihat HANDOFF_R6.md. |
 | R7 | Rezya | Waktu/validator/exception bersama | Siap review | `codex/rezya/r7-validasi-waktu` (base main, belum PR) | 23 Desember 2026: Clock WITA, WitaCalendar, validator, exception; analyze bersih, 75 tes lulus (22 tes R7); lihat HANDOFF_R7.md. |
-| B1 | Bima | Pengajuan sewa dan reservasi | Belum dimulai | — | — |
-| B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
-| B3 | Bima | Pembayaran | Belum dimulai | — | — |
-| B4 | Bima | Tagihan dan Belum Bayar | Belum dimulai | — | — |
-| B5 | Bima | Deposit manual | Belum dimulai | — | — |
-| B6 | Bima | Perpanjangan | Belum dimulai | — | — |
-| B7 | Bima | Pengajuan keluar | Belum dimulai | — | — |
-| B8 | Bima | Kos Saya/dashboard pemilik | Belum dimulai | — | — |
+| B1 | Bima | Pengajuan sewa dan reservasi | Berjalan — menunggu dependensi/review | [Draft PR #5](https://github.com/dekadii01/kresna-kelompok/pull/5) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B2 | Bima | Check-in/pembatalan/no-show | Berjalan — menunggu dependensi/review | [Draft PR #11](https://github.com/dekadii01/kresna-kelompok/pull/11) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B3 | Bima | Pembayaran | Berjalan — menunggu dependensi/review | [Draft PR #7](https://github.com/dekadii01/kresna-kelompok/pull/7) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B4 | Bima | Tagihan dan Belum Bayar | Berjalan — menunggu dependensi/review | [Draft PR #6](https://github.com/dekadii01/kresna-kelompok/pull/6) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B5 | Bima | Deposit manual | Berjalan — menunggu dependensi/review | [Draft PR #8](https://github.com/dekadii01/kresna-kelompok/pull/8) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B6 | Bima | Perpanjangan | Berjalan — menunggu dependensi/review | [Draft PR #9](https://github.com/dekadii01/kresna-kelompok/pull/9) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B7 | Bima | Pengajuan keluar | Berjalan — menunggu dependensi/review | [Draft PR #10](https://github.com/dekadii01/kresna-kelompok/pull/10) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
+| B8 | Bima | Kos Saya/dashboard pemilik | Berjalan — menunggu dependensi/review | [Draft PR #12](https://github.com/dekadii01/kresna-kelompok/pull/12) | Keberadaan PR diverifikasi 16 Desember; belum merge, bukan bukti alur SQLite selesai. |
 
 ## Catatan integrasi
 
-- Belum ada PR fitur yang digabung setelah bootstrap.
+- 16 Desember 2026: PR #1–#4 sudah di-approve Bima dan merged berurutan ke main.
+- Catatan bertanggal sebelum 16 Desember di bawah adalah riwayat; tabel dan catatan integrasi terbaru menjadi status sekarang.
 - Semua anggota memakai identitas sendiri dan branch paket sesuai AGENTS.
 - Simpan keputusan perubahan kontrak di KONTRAK_MODUL; catatan pengerjaan nyata dapat ditambahkan di bawah dengan tanggal, anggota, ID, hasil dan dependensi.
 
@@ -132,6 +133,194 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 - A4 memasang detailBuilder dan meneruskan periode ke form Bima; A5 memasang port
   favorit. Sampai itu tersedia, tidak ada klaim alur cari → reservasi selesai.
   Review Bima memakai diff A3 terhadap A7; main belum digabung otomatis.
+
+### 15 Desember 2026 — Saya / A4 (Detail Kos, peta, kontak)
+
+- Branch `codex/saya/a4-detail-peta-kontak` berantai A3 (`a415dac`). Detail menjadi
+  tujuan default pencarian, mempertahankan kos/kamar/periode dan snapshot biaya
+  hingga callback form B1. Hero, fasilitas, kamar, galeri, lokasi, pengelola,
+  ulasan publik, FAQ, kos lain dan footer kontak mengikuti source referensi.
+- Adapter publik, DTO, hook A5/B1, shared kalender A3, URL native dan PhotoStorage
+  R2 didokumentasikan di [HANDOFF_A4.md](HANDOFF_A4.md). Tidak ada DB/schema/seed,
+  availability engine, mutasi review atau pengajuan kedua dalam A4.
+- Hasil akhir: `flutter analyze --no-pub --fatal-infos` tanpa isu;
+  `flutter test --no-pub` **71 tes lulus** (53 sebelumnya + 5 aturan A4,
+  10 widget/integrasi A4, 2 peta native, 1 file foto). Tes mencakup detail
+  nonpublik/ID/kamar asing, biaya, URL encode/failure, A3 → A4 dengan periode sama,
+  pemilihan kamar/biaya ke form Bima, guard guest/role, stale response/retry,
+  galeri, pin/attribution, foto persisten/cleanup terbatas dan teks besar/keyboard.
+- Build `flutter build apk --debug --no-pub` berhasil. APK lokal di
+  `flutter_app/build/app/outputs/flutter-apk/app-debug.apk`, tidak masuk Git.
+  Peringatan Java native-access/XML SDK tidak menghalangi build.
+- Fixture peta memakai asset tile dan launcher pengganti, tidak meminta tile
+  jaringan atau membuka/mengirim WhatsApp nyata. Peta runtime tetap native.
+  Tes foto memverifikasi path provider temp sebelum menulis dan cleanup terbatas.
+- InfoRow pusat A2 dibatasi lebar label untuk mengatasi overflow kontak; seluruh
+  pemakainya lulus suite target. Statistik/grid detail juga menyesuaikan teks.
+- Snapshot **106 file sesuai hash**; file Dart berubah diformat. Pemeriksaan
+  perangkat hanya menemukan Windows/Chrome/Edge; tidak ada HP/emulator Android,
+  sehingga belum review langsung/screenshot UI Android. Build bukan bukti layout sempurna.
+- **Berjalan — menunggu R1/R2/R3/R5/R7, A5 dan B1.** Default runtime tetap menunggu
+  bootstrap R1. R2/R5 wajib menyediakan detail publik dan kamar tersedia dari
+  SQLite yang sama; B1 memeriksa ulang biaya/availability saat form dikirim.
+  A4 tidak menambah kontrak kalender baru; penyatuan A3/B1 masih koordinasi R7.
+- PR A2/A1/A7/A3 yang telah dibuka dicantumkan pada baris rekap di atas; tidak ada
+  klaim approve/review selesai. Review A4 oleh Bima memakai diff terhadap A3;
+  urutan integrasi A2 → A1 → A7 → A3 → A4, tanpa merge main otomatis.
+
+## Progres A5 — 15 Desember 2026
+
+Saya/dekadii01 mengadaptasi FavoritPage, editor ulasan dan komponen moderasi dari
+snapshot Koswata pada branch berantai A4. FavoritDao/UlasanDao memakai koneksi
+SQLite caller yang sama; SocialSchema menyediakan DDL domain kepada R1.
+Pemeriksaan role/akun aktif pada baca privat dan mutasi, satu ulasan per akun/kos,
+validasi 1–5 bintang/komentar 5–600, hapus sendiri dan moderasi admin tersedia.
+A7 tab Favorit serta callback A3/A4 terhubung melalui SocialServices root.
+
+Validasi: `flutter analyze --no-pub --fatal-infos` bersih; seluruh `flutter test
+--no-pub` **86 tes lulus** (15 tes A5 baru: 8 domain/SQLite + 7 UI/integrasi).
+Mencakup persistensi buka ulang, FK/unique/CHECK, isolasi aktor, AVG setelah hapus,
+root A7→Favorit→A4→simpan/hapus sendiri, moderasi batal/konfirmasi, keyboard/teks
+besar dan error simpan. Format file Dart berubah diperiksa; snapshot 106 hash utuh.
+`flutter build apk --debug --no-pub` berhasil. Perangkat tersedia hanya
+Windows/Chrome/Edge, tidak ada Android; belum review HP.
+
+Status **Berjalan — menunggu R1/R2/R7 dan pemasangan R6**. Runtime default masih
+berhenti pada error/retry splash tanpa registry/bootstrap DB. R2 perlu menyediakan
+listing favorit termasuk kos penuh/tersembunyi dan agregat rating langsung dari
+tabel ulasan; R6 memasang pembuka moderasi. Tidak ada DB/seed palsu kedua dan
+belum merge main/PR A5. Kontrak lengkap: [HANDOFF_A5.md](HANDOFF_A5.md).
+
+## Integrasi fondasi — 16 Desember 2026
+
+Integrator Saya/dekadii01, mengikuti persetujuan pengguna. Semua PR diperiksa
+melalui GitHub API: reviewer Bmntr77 memberi APPROVED pada SHA head yang sama,
+semua CI validate sukses, tidak ada thread review belum terselesaikan. PR ditandai
+Ready for review lalu di-merge menggunakan merge commit; base PR berikutnya
+secara berurutan dipindahkan ke main. Tidak squash/rebase/force push/hapus branch.
+
+| Paket | PR | Commit fitur | Merge commit |
+| --- | --- | --- | --- |
+| A2 | #1 | ba1c815 | a5fb99e |
+| A1 | #2 | 17899a4 | 11ee9d0 |
+| A7 | #3 | 71a682a | c9ed258 |
+| A3 | #4 | a415dac | a2701e1 |
+
+Main terverifikasi pada `a2701e1e7a965fe5e947b600d459834aa6d8ec51`;
+tree sama dengan A3 yang direview. Validasi ulang main: analyze --fatal-infos
+bersih, **53 tes lulus**, build APK debug berhasil. Angka 71/86 tes milik branch
+A4/A5 dan tidak diklaim sebagai tes main. Review HP belum dilakukan.
+Default runtime masih menunggu koneksi DB R1/R7; komponen A2 dan shell A7 kini
+bisa dipakai Bima dari main, tetapi DAO produksi B1–B8 tetap menunggu Rezya.
+
+Draft PR A4 #13 (base main) dan A5 #14 (base A4) dibuka untuk review Bima.
+Handoff A4/A5 tersedia pada branch masing-masing; belum disalin ke main.
+PR Bima #5–#12 masih draft/open pada pemeriksaan ini. Belum ada branch Rezya
+terlihat di origin; ini bukan pernyataan tentang pekerjaan lokal Rezya.
+
+Catatan review Bima non-blocking tetap terbuka untuk revisi terpisah:
+- A1/A7: pemulihan/logout ketika preferences gagal dihapus, serta penanganan
+  tombol tamu ketika penghapusan sesi masih berjalan.
+- A2/A7/A3: Fmt.month, parsing tanggal ketat, helper konversi tanggal bersama,
+  dan semantics DateField yang membacakan nilai terpilih.
+- A3/B1/R7: pengguna mengonfirmasi persetujuan Rezya lewat chat pada 16 Desember.
+  Desain satu kontrak disepakati; penyesuaian source/adapter belum dikerjakan.
+  Rincian signature dan tanggung jawab ada di KONTRAK_MODUL.md.
+- Saat integrasi PR Bima, pertahankan baris kontribusi/handoff B1–B8 pada konflik
+  dokumen dan identitas author aslinya.
+
+### Pembaruan kesepakatan kalender — 16 Desember 2026
+
+Pengguna menyampaikan persetujuan Rezya lewat chat. Penghambat kesepakatan desain
+A3/B1/R7 sudah terangkat. Gunakan satu KalenderSewa milik B1 sebagai kontrak
+bersama; SearchCalendar A3 diarahkan menjadi alias pada penyesuaian berikutnya,
+dan implementasi produksi tetap adapter Clock WITA R7 milik Rezya.
+Perubahan ini hanya dokumentasi: tidak mengubah branch Bima atau mengklaim
+adapter/DB produksi sudah terhubung. Bima dapat melanjutkan penyesuaian kontrak
+pada branch miliknya sesuai pembagian di KONTRAK_MODUL.md.
+
+## Progres A6 — 18 Desember 2026
+
+Anggota Saya/dekadii01 pada branch `codex/saya/a6-barang-penghuni`, berbasis
+`97c73b8` (dokumentasi integrasi PR #15 di atas fondasi main). Paket ini tidak
+memuat source A4/A5 yang masih pada PR terpisah. Model/DDL/DAO dan tiga halaman
+barang diadaptasi dari snapshot Koswata, dengan reuse widget/theme pusat.
+Tidak mengambil alih R1/R4/R7 atau Kos Saya B8. Detail di [HANDOFF_A6.md](HANDOFF_A6.md).
+
+Daftar menampilkan jumlah barang/unit, nama kos/kamar, pencarian nama, kategori,
+kondisi dan reset. Form/detail melakukan create/update/delete SQLite, validasi,
+konfirmasi hapus, busy/cegah kirim ganda serta invalidasi AppState setelah mutasi.
+DAO memeriksa aktor pencari aktif, relasi hunian dan kepemilikan ID langsung pada
+transaksi yang sama. Snapshot expectedPenghuniId menolak form hunian lama setelah
+checkout/check-in baru. Barang historis tetap tersimpan setelah checkout atau
+pelepasan akun. DDL domain disediakan untuk registry DB R1, bukan DB/seed kedua.
+
+Tes akhir: `flutter analyze --no-pub --fatal-infos` bersih; seluruh
+`flutter test --no-pub` **74 tes lulus** pada branch A6 (53 baseline + 11 domain/
+SQLite + 10 UI/integrasi A6). Termasuk isolasi akun/role, checkout, relasi berubah,
+FK/constraint, persistensi buka ulang, CRUD dari UI, filter, pergantian sesi,
+pengiriman ganda, entry root/B8, error/retry serta teks besar/keyboard/nama panjang.
+Angka ini tidak mengklaim suite A4/A5 sudah terintegrasi ke branch A6.
+
+`flutter build apk --debug --no-pub` berhasil (assembleDebug 129,5 detik).
+Format 13 file Dart berubah bersih (0 perubahan), 106 hash snapshot referensi cocok.
+Perbaikan InfoRow bersama sama persis dengan A4, mencegah overflow label pada
+teks besar. Kartu barang menata metadata secara responsif tanpa palet/font baru.
+Tidak ada Android/emulator terhubung (hanya Windows/Chrome/Edge), belum review HP.
+
+Status **Berjalan — menunggu R1/R4/R7 dan pemasangan B8**. Root menerima barangDao,
+B8 memasang BarangEntryButton/openBarang pada kartu hunian aktif. Runtime default
+masih membutuhkan bootstrap DB/Clock R1/R7. Tidak ada menu utama/shortcut profil
+baru, transaksi/halaman penghuni kedua, atau merge main otomatis.
+
+## Progres A8 — 18 Desember 2026
+
+Saya/dekadii01 mengerjakan admin kelola user pada branch
+`codex/saya/a8-admin-user`, berantai dari A6 `68a6541`. Adaptasi source referensi
+terbatas Kelola User dan operasi A8 pada UserDao; auth A1, BarangScope A6 dan
+kontrak A7 dipertahankan. A4/A5 tetap terpisah pada branch/PR masing-masing.
+
+Tab User A7 kini membuka daftar/filter/detail, aktif/nonaktif dan konfirmasi
+hapus. Detail dibaca ulang dari database, status stale ditolak, aksi ganda
+terkunci. Pemeriksaan admin aktif berlaku pada query/mutasi DAO, termasuk akses
+ID langsung. Seluruh Super Admin dilindungi; pemilik berkos tidak bisa dihapus.
+Penghapusan pencari melepas tautan akun dan menghapus favorit/ulasan/pengajuan
+sesuai referensi; tidak checkout atau menghapus riwayat uang/barang/deposit.
+Operasi atomik, termasuk rollback bila tahap akhir gagal. Tidak ada DB/seed kedua.
+
+Validasi akhir: `flutter analyze --no-pub --fatal-infos` bersih; seluruh
+`flutter test --no-pub` **97 tes lulus** (74 baseline A6 + 13 domain/SQLite +
+10 UI/integrasi A8). Tes membuktikan perlindungan admin, guard kos, perubahan
+status/verifikasi, rollback, persistensi, preservasi hunian/uang/deposit/barang/
+kelanjutan, sesi A1, penutupan akses barang A6, filter/konfirmasi/retry, detail
+terbaru, default tab root A7, kirim ganda dan layout teks besar/keyboard.
+`flutter build apk --debug --no-pub` berhasil (assembleDebug 38,3 detik).
+Format sembilan file Dart berubah bersih (0 perubahan); 106 hash referensi cocok.
+Tidak ada Android/emulator terhubung (hanya Windows/Chrome/Edge), belum review HP.
+
+Status **Berjalan — menunggu R1/R4 dan schema bersama**. Root menerima adminUsers
+berupa UserDao yang sama dengan openAuth; schema harus mencakup seluruh tabel
+relasi beserta FK final, bukan tabel auth saja. R6 statistik/verifikasi serta
+metode penautan R4 tidak diambil alih. Entry default tetap menunggu bootstrap
+R1/R7 di splash. Kontrak lengkap pada [HANDOFF_A8.md](HANDOFF_A8.md).
+Seluruh paket A1–A8 kini mempunyai implementasi mandiri; status produksi dan
+review tiap paket tetap mengikuti dependensi/bukti masing-masing, bukan otomatis
+Selesai hanya karena source telah dipush.
+
+### 23 Desember 2026 — Saya / penyatuan A5 dan A8
+
+- Branch `codex/saya/a5-a8-penyatuan`: basis `codex/saya/a8-admin-user` (`bfd194f`, sudah
+  memuat A6 dan PR #15) digabung merge commit dengan `codex/saya/a5-favorit-ulasan`
+  (`fa6b67b`, sudah memuat A4). Commit asli tetap utuh.
+- Bentrok kode hanya di `main.dart` dan `app/feature_pages.dart`. Root kini menerima
+  `detailServices`, `externalLauncher`, `socialServices`, `barangDao` dan `adminUsers`
+  bersamaan; tab Favorit (A5) dan User (A8) sama-sama menjadi tujuan default.
+- Fixture tes A8 memakai DDL `SocialSchema` A5 yang asli, bukan tabel tiruan.
+- Validasi: analyze bersih, 132 tes lulus (termasuk 2 tes root gabungan di
+  `test/integrasi/`), APK debug berhasil. Belum direview di HP/emulator.
+- Masih menunggu: `SocialSchema` dan `BarangSchema` didaftarkan ke `AppSchema` R1 serta
+  layanannya dipasang di `main()`. Sebelum itu hapus user A8 gagal pada DB R1 karena tabel
+  `favorit`, `ulasan` dan `pengajuan` belum ada.
 
 ### 23 Desember 2026 — Rezya / R7 (waktu, validator, exception bersama)
 
@@ -424,3 +613,22 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   HP/emulator karena tidak ada perangkat terhubung.
 - Dependensi: B4 mendaftarkan `PenghuniDao.roomMoveHooks`; penyesuaian tagihan saat tanggal
   masuk dikoreksi menunggu B4.
+
+### 23 Desember 2026 — Saya / integrasi A4–A8 ke database bersama
+
+- Branch `codex/saya/integrasi-data-a4-a8`: basis `codex/saya/r3-r4-perbaikan-review` (rantai R1–R7
+  + perbaikan), digabung dengan `codex/saya/a5-a8-penyatuan`. Branch anggota lain tidak diubah.
+- Schema v2: tabel `favorit`, `ulasan` (A5) dan `barang` (A6) didaftarkan ke `AppSchema`.
+  Perangkat dengan database v1 menerima tabel kosong tanpa seed ulang; seed demo
+  ulasan/favorit/barang referensi hanya masuk pada database baru.
+- `main()` memasang detail A4 (`KosDetailRepository`), favorit/ulasan/moderasi A5, barang A6
+  dan tab User A8 lewat `ConnectedServices` setelah Splash membuka database.
+- Profil pencari memuat ringkasan favorit/ulasan/hunian dan pintu sementara Barang Saya
+  sampai Kos Saya B8 masuk. Picker lokasi R2 memakai `MapPin` A4.
+- `deleteUser` A8 melewati tabel domain yang belum terdaftar (`pengajuan` B1).
+- Helper tes auth A1 memberi waktu nyata tambahan selama spinner berjalan; sebelumnya
+  sesekali gagal `pumpAndSettle timed out` saat mesin sibuk.
+- Validasi: analyze bersih, 244 tes lulus, APK debug berhasil. Belum direview di
+  HP/emulator karena tidak ada perangkat terhubung.
+- Dependensi: form pengajuan B1, tagihan/pembayaran B3–B7 dan Kos Saya/dashboard B8 belum
+  terpasang. Schema Bima berikutnya memakai `version: 3` dan `since: 3`.

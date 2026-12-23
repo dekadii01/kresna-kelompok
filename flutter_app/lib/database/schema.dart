@@ -1,7 +1,9 @@
 import 'package:sqflite/sqflite.dart';
 
 import 'auth_schema.dart';
+import 'barang_schema.dart';
 import 'core_schema.dart';
+import 'social_schema.dart';
 
 /// Satu kelompok DDL domain beserta versi database saat ditambahkan.
 ///
@@ -80,18 +82,27 @@ class AppSchema {
   AppSchema._();
 
   /// v1: users (A1) + kos/kamar/penghuni (R1) sebagai schema final.
+  /// v2: favorit/ulasan (A5) dan barang (A6).
   ///
   /// Saat PR domain masuk main, tambahkan part sesuai urutan FK:
   /// `PengajuanSchema` (B1, setelah penghuni), `TagihanSchema` (B4),
-  /// `PembayaranSchema` (B3), `SewaLanjutanSchema` (B6/B7), lalu favorit/
-  /// ulasan/barang (A5/A6) dan trigger ketersediaan R5. Selama belum ada
+  /// `PembayaranSchema` (B3), `SewaLanjutanSchema` (B6/B7) dan trigger
+  /// ketersediaan R5. Selama belum ada
   /// rilis ke pengguna, part baru tetap boleh dengan versi naik + `since`
   /// sehingga perangkat penguji juga menerima tabelnya lewat onUpgrade.
   static final current = SchemaPlan(
-    version: 1,
+    version: 2,
     parts: [
       const SchemaPart('users (A1)', [AuthSchema.createUsers]),
       SchemaPart('kos/kamar/penghuni (R1)', CoreSchema.statements),
+      const SchemaPart('favorit/ulasan (A5)', [
+        SocialSchema.favorit,
+        SocialSchema.ulasan,
+      ], since: 2),
+      const SchemaPart('barang (A6)', [
+        BarangSchema.create,
+        BarangSchema.index,
+      ], since: 2),
     ],
   );
 }

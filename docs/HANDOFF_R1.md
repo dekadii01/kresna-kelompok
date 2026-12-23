@@ -54,11 +54,12 @@ Acuan: `referensi/koswata/flutter_app/lib/database/db_helper.dart`, `seed_data.d
 
 ```dart
 static final current = SchemaPlan(
-  version: 2,
+  version: 3,
   parts: [
     const SchemaPart('users (A1)', [AuthSchema.createUsers]),
     SchemaPart('kos/kamar/penghuni (R1)', CoreSchema.statements),
-    const SchemaPart('pengajuan (B1)', PengajuanSchema.statements, since: 2),
+    // v2 (favorit/ulasan/barang) sudah dipakai A5/A6
+    const SchemaPart('pengajuan (B1)', PengajuanSchema.statements, since: 3),
   ],
 );
 ```

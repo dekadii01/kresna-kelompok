@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart' show LatLng;
 import '../../app/theme.dart';
 import '../../utils/validators.dart';
 import '../../widgets/common.dart';
+import '../../widgets/map_widgets.dart' show MapPin;
 
 const _tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const _userAgent = 'com.kresna.koswata';
@@ -15,9 +16,7 @@ const _userAgent = 'com.kresna.koswata';
 /// Memerlukan internet; koordinat manual tetap tersedia di form.
 ///
 /// Diadaptasi dari `MapPicker` pada `referensi/.../widgets/map_widgets.dart`.
-/// Pin digambar lokal ([_PickerPin], bentuk sama dengan `MapPin` A4) karena
-/// `widgets/map_widgets.dart` A4 belum di main; ganti ke `MapPin` setelah A4
-/// digabung agar tidak ada dua gambar pin.
+/// Pin memakai [MapPin] A4.
 class KosMapPicker extends StatefulWidget {
   const KosMapPicker({
     super.key,
@@ -115,7 +114,7 @@ class KosMapPickerState extends State<KosMapPicker> {
                           width: 32,
                           height: 40,
                           alignment: Alignment.topCenter,
-                          child: const _PickerPin(),
+                          child: const MapPin(),
                         ),
                       ],
                     ),
@@ -170,42 +169,4 @@ class KosMapPickerState extends State<KosMapPicker> {
       ),
     );
   }
-}
-
-class _PickerPin extends StatelessWidget {
-  const _PickerPin();
-  @override
-  Widget build(BuildContext context) =>
-      const CustomPaint(size: Size(32, 40), painter: _PinPainter());
-}
-
-class _PinPainter extends CustomPainter {
-  const _PinPainter();
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final r = w * .44;
-    final cx = w / 2;
-    final cy = r + 2;
-    final path = Path()
-      ..moveTo(cx, h)
-      ..cubicTo(cx - r * .3, h - r * .45, cx - r, cy + r * .7, cx - r, cy)
-      ..arcToPoint(Offset(cx + r, cy), radius: Radius.circular(r))
-      ..cubicTo(cx + r, cy + r * .7, cx + r * .3, h - r * .45, cx, h)
-      ..close();
-    canvas.drawShadow(path, Colors.black, 3, false);
-    canvas.drawPath(path, Paint()..color = AppColors.inkStrong);
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = Colors.white
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
-    );
-    canvas.drawCircle(Offset(cx, cy), r * .3, Paint()..color = Colors.white);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

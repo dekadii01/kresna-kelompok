@@ -521,7 +521,7 @@ void main() {
       expect(detail!.kos.nama, 'Kos Teduh');
       expect(detail.ownerNama, 'Rani Ayu');
       expect(detail.kamar.nomor, 'A5');
-      expect(detail.itemCount, 0);
+      expect(detail.itemCount, 12);
       expect(await app.penghuni.tenancyDetail(u('nadia')), isNull);
       expect(await app.penghuni.activeTenancy(u('rani')), isNull);
       await expectLater(

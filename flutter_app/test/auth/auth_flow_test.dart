@@ -13,7 +13,13 @@ import 'fixture.dart';
 
 Future<void> settleAuth(WidgetTester tester) async {
   // FFI melakukan IO di isolate nyata, di luar jam virtual widget test.
-  for (var i = 0; i < 10; i++) {
+  // Pada mesin sibuk IO bisa lebih lama dari 10 putaran; selama spinner masih
+  // berjalan beri waktu nyata lagi, sebab pumpAndSettle hanya memajukan jam virtual.
+  for (
+    var i = 0;
+    i < 10 || (i < 200 && tester.binding.hasScheduledFrame);
+    i++
+  ) {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 25)),
     );

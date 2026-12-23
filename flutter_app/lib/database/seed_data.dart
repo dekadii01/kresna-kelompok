@@ -18,8 +18,8 @@ class SeedRefs {
 /// Tanggal relatif terhadap hari pertama aplikasi dibuka (WITA). Password
 /// demo disimpan sebagai hash + salt; kredensial dicatat di README target.
 /// Diadaptasi dari `referensi/koswata/flutter_app/lib/database/seed_data.dart`
-/// bagian akun, kos, kamar dan penghuni. Data pembayaran/barang/ulasan/
-/// favorit/pengajuan referensi menyusul bersama tabel domainnya.
+/// bagian akun, kos, kamar, penghuni, barang, ulasan dan favorit. Data
+/// pembayaran/pengajuan referensi menyusul bersama tabel domainnya.
 class SeedData {
   SeedData._();
 
@@ -97,11 +97,11 @@ class SeedData {
       'pencari',
       dibuat: 70,
     );
-    await user('Nadia Paramita', 'nadia@temukos.id', 'pencari');
-    await user('Dimas Saputra', 'dimas@temukos.id', 'pencari');
-    await user('Ayu Lestari', 'ayu@temukos.id', 'pencari');
-    await user('Rizky Pratama', 'rizky@temukos.id', 'pencari');
-    await user('Sinta Dewi', 'sinta@temukos.id', 'pencari');
+    final nadia = await user('Nadia Paramita', 'nadia@temukos.id', 'pencari');
+    final dimas = await user('Dimas Saputra', 'dimas@temukos.id', 'pencari');
+    final ayu = await user('Ayu Lestari', 'ayu@temukos.id', 'pencari');
+    final rizky = await user('Rizky Pratama', 'rizky@temukos.id', 'pencari');
+    final sinta = await user('Sinta Dewi', 'sinta@temukos.id', 'pencari');
     final gede = await user(
       'Gede Wirawan',
       'gede@temukos.id',
@@ -390,7 +390,7 @@ class SeedData {
       'Klungkung',
       monthStart(-3),
     );
-    await penghuni(
+    final gedeP = await penghuni(
       a4,
       'Gede Wirawan',
       '081200000004',
@@ -398,7 +398,7 @@ class SeedData {
       monthStart(-4),
       userId: gede,
     );
-    await penghuni(
+    final alyaP = await penghuni(
       a5,
       'Alya Putri',
       '081200000001',
@@ -431,6 +431,144 @@ class SeedData {
       monthStart(-1),
     );
     await penghuni(e3, 'Dewa Made', '081200000011', 'Buleleng', monthStart(-2));
+
+    // ------------------------------------------------------------ Barang
+    Future<void> barang(
+      int penghuniId,
+      String nama,
+      String kategori,
+      int jumlah,
+      String kondisi,
+      int ago,
+    ) => db.insert('barang', {
+      'penghuni_id': penghuniId,
+      'nama': nama,
+      'kategori': kategori,
+      'jumlah': jumlah,
+      'kondisi': kondisi,
+      'tanggal_beli': daysAgo(ago),
+    });
+
+    await barang(alyaP, 'Laptop', 'Elektronik', 1, 'Baik', 470);
+    await barang(alyaP, 'Charger', 'Elektronik', 2, 'Rusak', 450);
+    await barang(alyaP, 'Headphone', 'Elektronik', 1, 'Baik', 317);
+    await barang(alyaP, 'Kemeja', 'Pakaian', 5, 'Baik', 290);
+    await barang(alyaP, 'Jaket & hoodie', 'Pakaian', 2, 'Baik', 372);
+    await barang(alyaP, 'Celana', 'Pakaian', 3, 'Baik', 236);
+    await barang(alyaP, 'Piring', 'Alat Makan', 3, 'Baik', 43);
+    await barang(alyaP, 'Gelas', 'Alat Makan', 2, 'Baik', 43);
+    await barang(alyaP, 'Sendok', 'Alat Makan', 4, 'Baik', 43);
+    await barang(alyaP, 'Sepatu', 'Lainnya', 1, 'Baik', 199);
+    await barang(alyaP, 'Tas', 'Lainnya', 2, 'Baik', 141);
+    await barang(alyaP, 'Payung', 'Lainnya', 1, 'Rusak', 66);
+    // Barang penghuni lain: untuk menguji isolasi antar penghuni (BRG-6).
+    await barang(gedeP, 'Tablet', 'Elektronik', 1, 'Baik', 118);
+    await barang(gedeP, 'Rice cooker', 'Alat Makan', 1, 'Baik', 90);
+
+    // ------------------------------------------------------------ Ulasan
+    Future<void> ulasan(
+      int userId,
+      int kosId,
+      int rating,
+      String komentar,
+      int ago,
+    ) => db.insert('ulasan', {
+      'user_id': userId,
+      'kos_id': kosId,
+      'rating': rating,
+      'komentar': komentar,
+      'dibuat_pada': daysAgo(ago),
+    });
+
+    await ulasan(
+      nadia,
+      teduh,
+      5,
+      'Kamarnya terang dan meja belajarnya nyaman. Kebutuhan harian juga mudah dijangkau.',
+      6,
+    );
+    await ulasan(
+      dimas,
+      teduh,
+      4,
+      'Lingkungannya tenang. Sebaiknya cek pilihan kamar saat survei karena fasilitasnya berbeda.',
+      9,
+    );
+    await ulasan(
+      ayu,
+      teduh,
+      5,
+      'Suka suasana kamarnya yang rapi. Pengelola membantu menjelaskan rincian biaya.',
+      15,
+    );
+    await ulasan(
+      rizky,
+      teduh,
+      4,
+      'Pilihan yang nyaman untuk kuliah. Tempat makan dan laundry dekat.',
+      19,
+    );
+    await ulasan(
+      nadia,
+      ruang,
+      5,
+      'Kamar terasa nyaman dan pencahayaan alaminya bagus.',
+      5,
+    );
+    await ulasan(
+      sinta,
+      ruang,
+      5,
+      'Meja dan penyimpanannya membantu kamar tetap rapi.',
+      8,
+    );
+    await ulasan(
+      ayu,
+      ruang,
+      4,
+      'Fasilitas sesuai kebutuhan. Tanyakan biaya listrik sebelum memutuskan.',
+      12,
+    );
+    await ulasan(
+      dimas,
+      ruang,
+      5,
+      'Suasananya tenang untuk istirahat setelah kerja.',
+      16,
+    );
+    await ulasan(
+      rizky,
+      ruang,
+      5,
+      'Suka warna kamar yang netral dan akses kebutuhan harian di sekitar.',
+      22,
+    );
+    await ulasan(
+      nadia,
+      lumbung,
+      4,
+      'Kamar bersih dan tenang, dekat pusat kota Tabanan.',
+      11,
+    );
+    await ulasan(
+      dimas,
+      lumbung,
+      3,
+      'Cukup nyaman. Parkir agak sempit saat sore hari.',
+      25,
+    );
+    await ulasan(
+      ayu,
+      pesisir,
+      4,
+      'Dekat pantai dan suasananya santai. Cocok untuk yang suka tenang.',
+      4,
+    );
+
+    // ----------------------------------------------------------- Favorit
+    await db.insert('favorit', {'user_id': alya, 'kos_id': ruang});
+    await db.insert('favorit', {'user_id': alya, 'kos_id': sela});
+    await db.insert('favorit', {'user_id': nadia, 'kos_id': teduh});
 
     return refs;
   }

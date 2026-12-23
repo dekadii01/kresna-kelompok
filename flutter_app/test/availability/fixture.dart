@@ -42,15 +42,19 @@ CREATE TABLE sewa_lanjutan (
   dibuat_pada TEXT NOT NULL
 )''';
 
+final _next = AppSchema.current.version + 1;
+
 final availabilityPlan = SchemaPlan(
-  version: 2,
+  version: _next,
   parts: [
     ...AppSchema.current.parts,
-    const SchemaPart('pengajuan (fixture B1)', [_pengajuan], since: 2),
-    const SchemaPart('sewa_lanjutan (fixture B6/B7)', [
-      _sewaLanjutan,
-    ], since: 2),
-    SchemaPart('ketersediaan (R5)', AvailabilitySchema.statements, since: 2),
+    SchemaPart('pengajuan (fixture B1)', [_pengajuan], since: _next),
+    SchemaPart('sewa_lanjutan (fixture B6/B7)', [_sewaLanjutan], since: _next),
+    SchemaPart(
+      'ketersediaan (R5)',
+      AvailabilitySchema.statements,
+      since: _next,
+    ),
   ],
 );
 

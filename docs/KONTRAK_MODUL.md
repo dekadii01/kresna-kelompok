@@ -208,3 +208,100 @@ Branch `codex/rezya/r6-admin` (berantai R4). Rincian di [HANDOFF_R6.md](HANDOFF_
 | `AdminDao.listKos(actorId) → List<AdminKos>`, `deleteKos(actorId, kosId)` | Kelola Kos | Status tampil = pemilik aktif + disetujui + ada kamar kosong. Hapus memakai guard kamar R2. |
 | `KelolaKosPage({moderateReviews})`, `typedef ReviewModeration(BuildContext, AdminKos)` | A5 | A5 memasok sheet/operasi moderasi ulasan; R6 hanya memasang titik masuknya. |
 | `AdminStats`, `AdminKos` | Admin | `lib/models/admin.dart`. |
+
+## A4 — Detail publik, peta, kontak dan sambungan B1
+
+Branch `codex/saya/a4-detail-peta-kontak` berantai A3. OpenSearchDetail kini membuka
+DetailKosPage secara default; periode dipertahankan hingga pilihan kamar dan
+callback form B1. [HANDOFF_A4.md](HANDOFF_A4.md) menjelaskan DetailRepository,
+DTO biaya/kamar publik, DetailReviews A5, RentalSelection, URL native, helper foto
+R2 dan wiring DetailServices pada root. Tidak ada DB/availability/mutasi B1 kedua.
+
+Adapter R2 memakai KosDao.publicDetail pada DB yang sama; R5 menyediakan kamar
+tersedia sesuai start/end. A4 memakai kalender A3, tanpa interface waktu baru.
+Form Bima mengubah RentalSelection ke PengajuanInput dengan SnapshotSewa biayaDilihat,
+lalu memeriksa ulang penawaran/konflik di DAO sebelum create. A5 tetap memiliki
+mutasi ulasan/favorit. Runtime produksi masih menunggu dependency yang disebutkan.
+
+## A5 — Favorit, ulasan dan moderasi (15 Desember 2026)
+
+[HANDOFF_A5.md](HANDOFF_A5.md) memuat DDL SocialSchema untuk R1 pada koneksi
+bersama, FavoritDao implements SearchFavorites, UlasanDao implements DetailReviews,
+serta SocialServices.listings untuk adapter R2. Root memasang callback A3/A4 dan
+body Favorit A7 secara default bila socialServices diberikan. R6 memasang
+showReviewModeration(context,kosId,kosNama) pada Kelola Kos. Rating berasal dari
+AVG/COUNT ulasan, bukan state kedua. Semua baca privat/mutasi memeriksa aktor.
+Paket masih menunggu registry/bootstrap R1, listing/agregat R2, Clock R7 dan R6.
+
+## Koordinasi kalender — 16 Desember 2026 (disepakati)
+
+Pengguna menyampaikan di chat bahwa Rezya menyetujui usulan satu kontrak kalender
+bersama. Persetujuan ini dicatat berdasarkan laporan pengguna; bukan hasil akses
+ke chat pribadi Rezya. Kesepakatan desain sudah tercapai, implementasi masih
+perlu disambungkan pada branch masing-masing.
+
+Kontrak bersama menggunakan `KalenderSewa` di
+`flutter_app/lib/models/kalender_sewa.dart`, yang sudah ditulis Bima pada B1.
+Pertahankan kontribusi/commit Bima saat integrasi; jangan membuat deklarasi
+interface kedua di lokasi lain. Signature tetap:
+
+```dart
+String today();
+String addDays(String date, int days);
+String addMonths(String date, int months);
+bool isDate(String? value);
+```
+
+Semua nilai tanggal berupa YYYY-MM-DD dalam WITA. addMonths mempertahankan aturan
+akhir bulan referensi, dan hasil akhir kontrak dipakai eksklusif. Validator ketat
+menolak tanggal yang tidak benar-benar ada. Tidak membuat algoritme kalender baru.
+
+Pembagian penyesuaian:
+- Bima mempertahankan satu deklarasi KalenderSewa dari B1 dan menyesuaikan
+  dokumentasi/import pemakainya sesuai keputusan bersama. Tidak menambahkan
+  implementasi produksi sendiri atau mengambil alih Clock R7.
+- Saya menyesuaikan SearchCalendar A3 menjadi alias ke KalenderSewa saat kontrak
+  B1 tersedia pada baseline integrasi, agar pemakai A3/A4 tidak memakai interface
+  duplikat. Penyesuaian alias ini belum diimplementasikan oleh commit dokumentasi.
+- Rezya menyediakan satu adapter produksi ke Clock WITA R7 yang memenuhi
+  KalenderSewa. Pencarian, detail dan reservasi menerima adapter yang sama.
+- Setelah branch terkait tersedia, jalankan analyze, tes periode/tanggal akhir
+  bulan dan integrasi pencarian ke pengajuan. Fixture tes boleh terpisah, tetapi
+  seluruhnya mengimplementasikan kontrak yang sama.
+
+Persetujuan bukan bukti implementasi selesai. Commit dokumentasi ini tidak
+mengubah source B1/A3/R7; registry DB dan Clock produksi masih dependensi terbuka.
+
+## A6 — Barang penghuni (18 Desember 2026)
+
+[HANDOFF_A6.md](HANDOFF_A6.md) memuat DDL BarangSchema untuk R1, query join hunian
+R4 dan signature BarangDao. Root menerima barangDao pada koneksi bersama;
+B8 memasang BarangEntryButton/openBarang pada hunian aktif Kos Saya. Snapshot
+form menyertakan expectedPenghuniId agar hunian berubah tidak memindahkan
+barang diam-diam. Checkout menutup akses dan mempertahankan riwayat. Kalender
+memakai adapter A3/R7 yang sama tanpa interface waktu baru. Produksi masih
+menunggu R1/R4/R7 dan pemasangan titik masuk B8.
+
+## A8 — Admin kelola user (18 Desember 2026)
+
+[HANDOFF_A8.md](HANDOFF_A8.md) mendokumentasikan AdminUserRepository pada UserDao
+A1: listForAdmin, summaryForAdmin, setActive(expectedActive opsional), deleteUser.
+Root menerima adminUsers yang sama dengan openAuth; tab User A7 memakai halaman
+A8 secara default. Read/mutasi privat memeriksa role/status aktor pada transaksi.
+Super Admin dan pemilik berkos dilindungi; penghapusan pencari melepas tautan
+penghuni dan mempertahankan riwayat uang/barang/deposit, tanpa checkout.
+Pengajuan/favorit/ulasan dihapus mengikuti referensi; schema R1 lengkap dengan FK
+kelanjutan SET NULL dibutuhkan. Metode R4/R6 tidak diambil alih oleh A8.
+
+## Integrasi A4–A8 pada AppDatabase (23 Desember 2026)
+
+| Nama | Pemakai | Kontrak |
+| --- | --- | --- |
+| `AppSchema.current` v2 | Semua | v1 + `favorit`/`ulasan`/`barang` (`since: 2`). Domain berikutnya: naikkan ke 3, `since: 3`. |
+| `AppDatabase.favorit/ulasan` | A5, B8 | DAO pada koneksi bersama. |
+| `ConnectedServices.fromDatabase` | Root | Layanan A5/A6/A8 yang butuh DB terbuka; dibuat lewat `connect` setelah `openAuth`. |
+| `KosDetailRepository` | A4 | Adapter `KosDao.publicDetail`; tidak ada/nonpublik menjadi null. |
+| `koswataApp()` | main, tes | Rangkaian produksi utuh; Bima memasang `rentalFormBuilder` dan halaman B di sini. |
+| `RingkasanProfilPencari` | A7 | Isi `pencariSummary`; pintu Barang Saya sementara sampai B8. |
+
+Rincian di [HANDOFF_INTEGRASI_A4_A8.md](HANDOFF_INTEGRASI_A4_A8.md).

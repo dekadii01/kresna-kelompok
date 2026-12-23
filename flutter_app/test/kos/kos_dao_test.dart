@@ -50,14 +50,14 @@ void main() {
   setUp(() async => fx = await DbFixture.create()); // 2026-12-23 WITA
   tearDown(() => fx.dispose());
 
-  group('schema produksi v1 (tanpa tabel domain B1/A5)', () {
+  group('schema produksi (tanpa tabel domain B1)', () {
     setUp(() => openWith());
 
     test(
       'pencarian: hanya kos publik berkamar kosong, kamar urut harga',
       () async {
         expect(DbTables.has('pengajuan'), isFalse);
-        expect(DbTables.has('ulasan'), isFalse);
+        expect(DbTables.has('ulasan'), isTrue);
         final rows = await app.kos.searchable();
         expect(rows.map((l) => l.kos.nama), [
           'Kos Lumbung',
@@ -69,8 +69,8 @@ void main() {
         expect(teduh.emptyRooms.map((r) => r.nomor), ['A3', 'A1']);
         expect(teduh.minPrice, 1000000);
         expect(teduh.totalRooms, 5);
-        expect(teduh.ratingAvg, isNull);
-        expect(teduh.reviewCount, 0);
+        expect(teduh.ratingAvg, 4.5);
+        expect(teduh.reviewCount, 4);
         // Pemilik pending (Kos Pesisir) dan kos tanpa kamar tidak tampil.
         expect(rows.any((l) => l.kos.nama == 'Kos Pesisir'), isFalse);
         expect(rows.any((l) => l.kos.nama == 'Kos Bukit Asri'), isFalse);

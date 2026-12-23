@@ -24,8 +24,8 @@ typedef ReviewModeration = Future<void> Function(
 /// dengan guard kamar, dan titik pasang moderasi ulasan A5.
 ///
 /// Diadaptasi dari `referensi/.../pages/admin/kelola_kos_page.dart`.
-/// Tombol "Kelola ulasan" hanya tampil bila [moderateReviews] dipasok
-/// (komponen/operasi moderasi A5 belum di main).
+/// Tombol "Kelola ulasan" hanya tampil bila [moderateReviews] dipasok;
+/// `main()` memasang `showReviewModeration` A5.
 class KelolaKosPage extends StatefulWidget {
   const KelolaKosPage({super.key, this.moderateReviews});
   final ReviewModeration? moderateReviews;
