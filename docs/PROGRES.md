@@ -841,3 +841,21 @@ Selesai hanya karena source telah dipush.
 - CI main lulus: format, analyze dan seluruh tes.
 - Belum: uji di HP fisik, peta dengan internet, serta pembayaran, perpanjangan dan check-out
   secara manual (baru lewat tes otomatis). Status menjadi Selesai setelah itu lulus.
+
+### 23 Desember 2026 — Saya / uji manual alur sewa di emulator
+
+- Emulator Android 15 (AVD Koskoo_API35) dengan internet, APK debug dengan kode yang sama dengan
+  main. Pencari Dimas dan pemilik Rani, Kos Lumbung kamar D1.
+- Peta: petak OpenStreetMap dan pin tampil; Buka di Google Maps membuka Google Maps; Buka
+  WhatsApp membuka tautan wa.me di Chrome (WhatsApp tidak terpasang, tidak ada pesan terkirim).
+- Pembayaran: nominal di atas tagihan ditolak; Rp 400.000 dari Rp 950.000 menjadi Dibayar
+  sebagian, sisa Rp 550.000; setelah dilunasi hilang dari Belum lunas dan pencari melihat Lunas.
+- Perpanjangan 1 bulan: akhir kontrak 23 Jan menjadi 23 Feb 2027, tagihan tambahan dibuat, tagihan
+  lama tetap Lunas. Selama satu pengajuan masih terbuka, pengajuan lain terkunci.
+- Keluar: setelah rencana disetujui kamar tetap terisi (6 aktif). Setelah check-out aktual kamar
+  kosong 3 menjadi 4 dan terisi 6 menjadi 5, tagihan mendatang yang belum dibayar batal, riwayat
+  lama tetap terbaca oleh Dimas.
+- Tidak ada crash atau galat aplikasi di log. Bukti: `docs/bukti/integrasi-b1-b8/uji-*.png`.
+- Catatan: setelah check-out, kartu pengajuan lama di Kos Saya masih bertuliskan "Sudah check-in".
+  Teksnya sama dengan referensi, jadi tidak diubah.
+- Belum dicoba manual: deposit bernominal, pembatalan reservasi, tidak datang, dan HP fisik.
