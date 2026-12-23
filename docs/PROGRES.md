@@ -36,6 +36,18 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 - Catatan bertanggal sebelum 16 Desember di bawah adalah riwayat; tabel dan catatan integrasi terbaru menjadi status sekarang.
 - Semua anggota memakai identitas sendiri dan branch paket sesuai AGENTS.
 - Simpan keputusan perubahan kontrak di KONTRAK_MODUL; catatan pengerjaan nyata dapat ditambahkan di bawah dengan tanggal, anggota, ID, hasil dan dependensi.
+- 23 Desember 2026 (Rezya, atas permintaan pengguna, branch `codex/rezya/izin-internet`
+  dari main): `android/app/src/main/AndroidManifest.xml` kini memiliki
+  `android.permission.INTERNET` agar tile peta OpenStreetMap (form kos R2, detail A4)
+  dan foto fallback termuat di build release, bukan hanya debug/profile. Bukti:
+  `flutter build apk --release --no-pub` berhasil (52,7 MB) dan `aapt dump permissions`
+  menampilkan `uses-permission: android.permission.INTERNET`. Tidak ada perubahan Dart;
+  data bisnis tetap SQLite lokal. Peta baru terlihat setelah R2/A4 masuk main.
+  Ditambah `<queries>` intent `android.intent.action.VIEW` skema `https` untuk
+  `url_launcher` (package visibility Android 11+): tombol WhatsApp `https://wa.me/...`
+  dan Maps `https://www.google.com/maps/...` pada detail A4. Diverifikasi lewat
+  `aapt dump xmltree` APK release (queries memuat PROCESS_TEXT dan VIEW https).
+  Uji tombol di perangkat menunggu A4 masuk main.
 
 ### 10 Desember 2026 — Bima / B1 (bagian mandiri)
 
