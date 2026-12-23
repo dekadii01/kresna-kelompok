@@ -260,7 +260,7 @@ Isi satu baris per paket saat pekerjaan berjalan. Tautkan bukti GitHub yang nyat
 | Saya | A3 | — | `codex/saya/a3-beranda-pencarian` (berantai A7) | Commit A3 pada branch tersebut | Analyze bersih, 53 tes target, APK debug; HANDOFF_A3.md | Berjalan — menunggu dependency data/A4/A5 |
 | Saya | A4–A6, A8 | — | — | — | — | Belum dimulai |
 | Rezya | R7 | — | `codex/rezya/r7-validasi-waktu` | Commit R7 pada branch tersebut | Analyze bersih, 75 tes lulus; HANDOFF_R7.md | Siap review Saya |
-| Rezya | R1 | — | `codex/rezya/r1-database-seed` (berantai R7) | Commit R1 pada branch tersebut | Analyze bersih, 93 tes lulus, APK debug; HANDOFF_R1.md | Berjalan — menunggu merge R7 dan schema domain |
+| Rezya | R1 | — | `codex/rezya/r1-database-seed` (berantai R7) | Commit R1 pada branch tersebut | Analyze bersih, 93 tes lulus, APK debug, review emulator; HANDOFF_R1.md | Berjalan — menunggu merge R7 dan schema domain |
 | Rezya | R2–R6 | — | — | — | — | Belum dimulai |
 | Bima | B1–B8; isi satu baris per paket | — | — | — | — | Belum dimulai |
 

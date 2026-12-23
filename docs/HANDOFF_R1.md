@@ -68,7 +68,9 @@ Lalu tambahkan DAO ke registry AppDatabase dan tes buka-ulang/upgrade.
 ## Validasi
 
 Lihat PROGRES 23 Desember 2026: analyze bersih, 93 tes lulus, APK debug berhasil
-dari clone path ASCII; belum ada review HP.
+dari clone path ASCII; review emulator Android (Pixel_9_Pro, Android 17) untuk splash,
+login/akun nonaktif, sesi setelah restart, logout dan seed tidak berulang — screenshot di
+[docs/bukti/r1](bukti/r1/). HP fisik belum diuji.
 
 Jika build Windows gagal dengan `Unable to establish loopback connection`, set
 `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:\jtmp` (folder pendek tanpa spasi).

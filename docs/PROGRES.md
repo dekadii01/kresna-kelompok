@@ -197,7 +197,20 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:\jtmp`; (2) folder salinan dari
   OneDrive membawa atribut `ReadOnly` yang ikut disalin Gradle ke `build/` sehingga
   tidak dapat dihapus — atribut folder lokal dibersihkan (tidak dilacak Git).
-  R1 tidak mengubah Android/dependensi. Tidak ada perangkat/emulator Android; review HP belum.
+  R1 tidak mengubah Android/dependensi.
+- Review emulator Android (AVD Pixel_9_Pro, Android 17, 1280x2856) dengan APK debug di
+  atas; screenshot di [docs/bukti/r1](bukti/r1/):
+  1. Splash → Login: database `koswata.db` dibuat di perangkat, schema + seed sekali.
+  2. `yoga@temukos.id` ditolak "Akun ini sedang dinonaktifkan. Hubungi admin Koswata."
+  3. `rani@temukos.id` masuk ke shell pemilik lima menu; Profil membaca seed (pemilik,
+     aktif, "Disetujui 26 Jul 2026" = hari ini WITA − 150 hari).
+  4. Force-stop lalu buka ulang: sesi bertahan langsung ke Dashboard.
+  5. Salinan DB dari perangkat setelah 4× buka aplikasi: user_version 1, users 13, kos 6,
+     kamar 21, penghuni 12 (10 aktif), email duplikat 0 — seed tidak berulang.
+  6. Logout berkonfirmasi lalu `alya@temukos.id` masuk ke shell pencari.
+  Batas yang terlihat dan sesuai status paket lain: tab Dashboard/Kamar pemilik
+  "Halaman belum tersedia" (B8/R2–R4), Beranda pencari error/retry karena adapter
+  KosDao R2/R5 belum ada. Ini bukan klaim UI fitur bisnis selesai. HP fisik belum diuji.
 - Dependensi terbuka: schema B1 pengajuan, B4 tagihan, B3 pembayaran, B6/B7 sewa
   lanjutan, A5 favorit/ulasan, A6 barang didaftarkan ke `AppSchema.current` saat PR
   masing-masing masuk main (versi naik + `since`). Trigger irisan reservasi = R5.
