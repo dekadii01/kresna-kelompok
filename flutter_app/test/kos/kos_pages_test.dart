@@ -95,6 +95,18 @@ void main() {
     await tester.pump();
     expect(find.text('Isi nama kos, maksimal 80 karakter.'), findsOneWidget);
     expect(find.text('Pilih tipe kos.'), findsOneWidget);
+    // Koordinat manual: kolom harus angka, lalu titiknya harus di Bali.
+    final lat = find.widgetWithText(TextFormField, '-8.685400');
+    await tester.scrollUntilVisible(
+      lat,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Pilih titik lokasi kos di wilayah Bali.'), findsOne);
+    await tester.enterText(lat, '-8.6.8');
+    await tester.pump();
+    expect(find.text('Pilih titik lokasi kos di wilayah Bali.'), findsNothing);
+    expect(find.text('Isi angka yang valid.'), findsOne);
     await tester.runAsync(() async {
       expect(await count(AppDatabase.instance.db, 'kos'), 6);
     });

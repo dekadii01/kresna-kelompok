@@ -514,10 +514,13 @@ class _KosFormState extends State<_KosForm> {
     const SizedBox(height: 12),
     FormField<String>(
       validator: (_) =>
-          V.validPoint(
-            double.tryParse(_lat.text.trim()),
-            double.tryParse(_lng.text.trim()),
-          )
+          // Isian bukan angka sudah dijelaskan pada kolomnya sendiri.
+          _coordError(_lat.text) != null ||
+              _coordError(_lng.text) != null ||
+              V.validPoint(
+                double.tryParse(_lat.text.trim()),
+                double.tryParse(_lng.text.trim()),
+              )
           ? null
           : 'Pilih titik lokasi kos di wilayah Bali.',
       builder: (state) => Column(
@@ -553,6 +556,13 @@ class _KosFormState extends State<_KosForm> {
     ),
   ];
 
+  static String? _coordError(String? value) {
+    final text = (value ?? '').trim();
+    return text.isEmpty || double.tryParse(text) != null
+        ? null
+        : 'Isi angka yang valid.';
+  }
+
   Widget _coordField(
     String label,
     TextEditingController c,
@@ -565,7 +575,7 @@ class _KosFormState extends State<_KosForm> {
       const SizedBox(height: 8),
       Semantics(
         label: label,
-        child: TextField(
+        child: TextFormField(
           controller: c,
           keyboardType: const TextInputType.numberWithOptions(
             decimal: true,
@@ -577,6 +587,7 @@ class _KosFormState extends State<_KosForm> {
           ],
           style: T.s(13, height: 24),
           decoration: fieldDecoration(hint: hint),
+          validator: _coordError,
           onChanged: (_) {
             _manualPoint();
             if (state.hasError) state.validate();

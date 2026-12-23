@@ -142,6 +142,8 @@ void main() {
         matching: find.byType(AppIcon),
       );
       expect(icons, findsNWidgets(5));
+      expect(find.byType(BottomNavigationBar), findsOneWidget);
+      expect(tester.getSize(find.byType(RoleBottomNav)).height, 73);
       final centers = [
         for (var i = 0; i < 5; i++) tester.getCenter(icons.at(i)).dx,
       ];

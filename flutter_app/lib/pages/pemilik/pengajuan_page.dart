@@ -417,6 +417,7 @@ class _RejectSheet extends StatefulWidget {
 }
 
 class _RejectSheetState extends State<_RejectSheet> {
+  final _form = GlobalKey<FormState>();
   final _reason = TextEditingController();
 
   @override
@@ -428,52 +429,60 @@ class _RejectSheetState extends State<_RejectSheet> {
   @override
   Widget build(BuildContext context) {
     final p = widget.item;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SheetObjectCard(
-          title: p.nama,
-          subtitle: '${p.kosNama} · Kamar ${p.kamarNomor}',
-        ),
-        const SizedBox(height: 16),
-        Text(
-          'Pencari melihat status Ditolak beserta alasanmu di Kos Saya.',
-          style: T.s(13, color: AppColors.inkMuted, height: 24),
-        ),
-        const SizedBox(height: 16),
-        const FieldLabel('Alasan (opsional)', required: false, size: 12),
-        const SizedBox(height: 8),
-        TextField(
-          controller: _reason,
-          maxLines: 3,
-          maxLength: AlasanPengajuan.maxLength,
-          style: T.s(13, height: 24),
-          decoration: fieldDecoration(
-            hint: 'Mis. kamar sudah dipesan langsung…',
+    return Form(
+      key: _form,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SheetObjectCard(
+            title: p.nama,
+            subtitle: '${p.kosNama} · Kamar ${p.kamarNomor}',
           ),
-        ),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: PillButton(
-                label: 'Batal',
-                variant: PillVariant.secondary,
-                expand: true,
-                onPressed: () => Navigator.of(context).pop(),
-              ),
+          const SizedBox(height: 16),
+          Text(
+            'Pencari melihat status Ditolak beserta alasanmu di Kos Saya.',
+            style: T.s(13, color: AppColors.inkMuted, height: 24),
+          ),
+          const SizedBox(height: 16),
+          const FieldLabel('Alasan (opsional)', required: false, size: 12),
+          const SizedBox(height: 8),
+          TextFormField(
+            controller: _reason,
+            maxLines: 3,
+            maxLength: AlasanPengajuan.maxLength,
+            validator: AlasanPengajuan.validateTolak,
+            style: T.s(13, height: 24),
+            decoration: fieldDecoration(
+              hint: 'Mis. kamar sudah dipesan langsung…',
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: PillButton(
-                label: 'Ya, Tolak',
-                expand: true,
-                onPressed: () => Navigator.of(context).pop(_reason.text.trim()),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: PillButton(
+                  label: 'Batal',
+                  variant: PillVariant.secondary,
+                  expand: true,
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
               ),
-            ),
-          ],
-        ),
-      ],
+              const SizedBox(width: 12),
+              Expanded(
+                child: PillButton(
+                  label: 'Ya, Tolak',
+                  expand: true,
+                  onPressed: () {
+                    if (_form.currentState?.validate() ?? false) {
+                      Navigator.of(context).pop(_reason.text.trim());
+                    }
+                  },
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

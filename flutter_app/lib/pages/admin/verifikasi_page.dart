@@ -421,6 +421,7 @@ class _DecisionSheet extends StatefulWidget {
 }
 
 class _DecisionSheetState extends State<_DecisionSheet> {
+  final _form = GlobalKey<FormState>();
   final _note = TextEditingController();
   bool _sent = false;
 
@@ -431,74 +432,81 @@ class _DecisionSheetState extends State<_DecisionSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      SheetObjectCard(title: widget.owner.nama, subtitle: widget.owner.email),
-      const SizedBox(height: 16),
-      Text(
-        widget.approve
-            ? 'Akun akan ditandai terverifikasi. Kosnya dapat tampil di '
-                  'pencarian setelah memiliki kamar kosong.'
-            : 'Pengajuan akan dipindahkan ke riwayat ditolak. Kos pemilik tidak '
-                  'ditampilkan di pencarian. Status aktif akun tidak berubah.',
-        style: T.s(13, color: AppColors.inkMuted, height: 24),
-      ),
-      if (!widget.approve) ...[
+  Widget build(BuildContext context) => Form(
+    key: _form,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SheetObjectCard(title: widget.owner.nama, subtitle: widget.owner.email),
         const SizedBox(height: 16),
-        const FieldLabel(
-          'Catatan penolakan (opsional)',
-          required: false,
-          size: 12,
+        Text(
+          widget.approve
+              ? 'Akun akan ditandai terverifikasi. Kosnya dapat tampil di '
+                    'pencarian setelah memiliki kamar kosong.'
+              : 'Pengajuan akan dipindahkan ke riwayat ditolak. Kos pemilik tidak '
+                    'ditampilkan di pencarian. Status aktif akun tidak berubah.',
+          style: T.s(13, color: AppColors.inkMuted, height: 24),
         ),
-        const SizedBox(height: 8),
-        TextField(
-          controller: _note,
-          maxLines: 3,
-          maxLength: 240,
-          style: T.s(13, color: AppColors.ink, height: 24),
-          decoration: fieldDecoration(hint: 'Tulis alasan singkat…'),
+        if (!widget.approve) ...[
+          const SizedBox(height: 16),
+          const FieldLabel(
+            'Catatan penolakan (opsional)',
+            required: false,
+            size: 12,
+          ),
+          const SizedBox(height: 8),
+          TextFormField(
+            controller: _note,
+            maxLines: 3,
+            maxLength: 240,
+            validator: (v) => (v ?? '').trim().length > 240
+                ? 'Catatan maksimal 240 karakter.'
+                : null,
+            style: T.s(13, color: AppColors.ink, height: 24),
+            decoration: fieldDecoration(hint: 'Tulis alasan singkat…'),
+          ),
+        ],
+        const SizedBox(height: 20),
+        Row(
+          children: [
+            Expanded(
+              child: PillButton(
+                label: 'Batal',
+                variant: PillVariant.secondary,
+                expand: true,
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: PillButton(
+                label: widget.approve ? 'Ya, Setujui' : 'Ya, Tolak',
+                expand: true,
+                // Cegah keputusan terkirim dua kali.
+                onPressed: _sent
+                    ? null
+                    : () {
+                        if (!(_form.currentState?.validate() ?? false)) return;
+                        setState(() => _sent = true);
+                        Navigator.of(context).pop(_note.text.trim());
+                      },
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const AppIcon('shield', size: 12, color: AppColors.subtle),
+            const SizedBox(width: 6),
+            Text(
+              'Tanggal keputusan dicatat otomatis.',
+              style: T.s(10, color: AppColors.subtle),
+            ),
+          ],
         ),
       ],
-      const SizedBox(height: 20),
-      Row(
-        children: [
-          Expanded(
-            child: PillButton(
-              label: 'Batal',
-              variant: PillVariant.secondary,
-              expand: true,
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: PillButton(
-              label: widget.approve ? 'Ya, Setujui' : 'Ya, Tolak',
-              expand: true,
-              // Cegah keputusan terkirim dua kali.
-              onPressed: _sent
-                  ? null
-                  : () {
-                      setState(() => _sent = true);
-                      Navigator.of(context).pop(_note.text.trim());
-                    },
-            ),
-          ),
-        ],
-      ),
-      const SizedBox(height: 4),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const AppIcon('shield', size: 12, color: AppColors.subtle),
-          const SizedBox(width: 6),
-          Text(
-            'Tanggal keputusan dicatat otomatis.',
-            style: T.s(10, color: AppColors.subtle),
-          ),
-        ],
-      ),
-    ],
+    ),
   );
 }

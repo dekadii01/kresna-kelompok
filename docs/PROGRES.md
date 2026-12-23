@@ -860,6 +860,14 @@ Selesai hanya karena source telah dipush.
   Teksnya sama dengan referensi, jadi tidak diubah.
 - Belum dicoba manual: deposit bernominal, pembatalan reservasi, tidak datang, dan HP fisik.
 
+### 23 Desember 2026 — Saya / penyesuaian ketentuan dosen
+
+- Menu bawah semua role memakai `BottomNavigationBar`; ukuran dan posisi ikon/teks sama dengan sebelumnya (diukur lewat tes widget, dan tangkapan layar menu pencari di emulator identik).
+- Ulasan, koordinat kos, alasan penolakan pengajuan, catatan penolakan verifikasi, dan filter harga memakai `Form` + `TextFormField` dengan validator. Kolom pencarian daftar tetap `TextField` karena bukan form.
+- Pesan error ulasan kini tampil di bawah kolom komentar; koordinat yang bukan angka mendapat pesan sendiri.
+- Pemeriksaan: 409 tes lulus setelah perubahan kode aplikasi; tes navigasi, ulasan, dan kos yang ditambah sesudahnya lulus; build APK release berhasil.
+- Di emulator sudah dilihat: menu pencari, filter harga, dan validasi ulasan. Form koordinat, kedua form penolakan, serta menu pemilik/admin belum dilihat di emulator.
+
 ### 23 Desember 2026 — Saya / uji seluruh fitur dan perbaikan hasil uji
 
 - Emulator Android 15 (AVD Koskoo_API35), APK release. Semua paket A1–A8, R1–R7, dan B1–B8

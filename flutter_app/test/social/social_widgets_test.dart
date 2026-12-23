@@ -156,7 +156,10 @@ void main() {
       });
       await tester.pumpAndSettle();
       expect(find.text('Pilih 1–5 bintang.'), findsOneWidget);
+      expect(find.byType(TextFormField), findsOneWidget);
       await tester.tap(find.bySemanticsLabel('4 bintang'));
+      await tester.pump();
+      expect(find.text('Tulis komentar minimal 5 karakter.'), findsOneWidget);
       await tester.enterText(find.byType(TextField), 'Kamar bersih dan nyaman');
       await tester.ensureVisible(find.text('Simpan ulasan'));
       await tester.runAsync(() async {
