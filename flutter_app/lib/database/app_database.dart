@@ -6,7 +6,13 @@ import 'package:sqflite/sqflite.dart';
 import '../models/user.dart';
 import '../utils/clock.dart';
 import 'admin_dao.dart';
+import 'dashboard_dao.dart';
+import 'deposit_dao.dart';
 import 'favorit_dao.dart';
+import 'pembayaran_dao.dart';
+import 'pengajuan_dao.dart';
+import 'sewa_lanjutan_dao.dart';
+import 'tagihan_dao.dart';
 import 'ulasan_dao.dart';
 import 'app_exception.dart';
 import 'schema.dart';
@@ -26,7 +32,7 @@ import 'user_dao.dart';
 /// - Kegagalan membuka diteruskan ke Splash A1 (error/retry); percobaan
 ///   berikutnya membuka ulang dari awal.
 ///
-/// DAO domain lain didaftarkan sebagai field di sini saat PR-nya masuk main.
+/// DAO setiap domain didaftarkan sebagai field di sini.
 /// Diadaptasi dari `referensi/koswata/flutter_app/lib/database/db_helper.dart`.
 class AppDatabase {
   AppDatabase._(this.db)
@@ -36,7 +42,14 @@ class AppDatabase {
       penghuni = PenghuniDao(db),
       admin = AdminDao(db),
       favorit = FavoritDao(db),
-      ulasan = UlasanDao(db, today: Clock.today);
+      ulasan = UlasanDao(db, today: Clock.today),
+      pengajuan = PengajuanDao(db),
+      tagihan = TagihanDao(db),
+      pembayaran = PembayaranDao(db),
+      deposit = DepositDao(db),
+      sewaLanjutan = SewaLanjutanDao(db) {
+    TagihanDao.registerHooks();
+  }
 
   static const fileName = 'koswata.db';
 
@@ -69,6 +82,20 @@ class AppDatabase {
   /// Favorit dan ulasan (A5). `BarangDao` A6 dibuat di `ConnectedServices`.
   final FavoritDao favorit;
   final UlasanDao ulasan;
+
+  /// Pengajuan sewa, reservasi dan check-in (B1/B2).
+  final PengajuanDao pengajuan;
+
+  /// Tagihan (B4), pembayaran (B3) dan catatan deposit (B5).
+  final TagihanDao tagihan;
+  final PembayaranDao pembayaran;
+  final DepositDao deposit;
+
+  /// Perpanjangan dan pengajuan keluar (B6/B7).
+  final SewaLanjutanDao sewaLanjutan;
+
+  /// Ringkasan Dashboard pemilik (B8), disusun dari DAO di atas.
+  late final DashboardDao dashboard = DashboardDao(this);
 
   /// Membuka (dan bila baru: membuat schema + seed) database.
   ///

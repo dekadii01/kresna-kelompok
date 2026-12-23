@@ -109,15 +109,16 @@ void main() {
       },
     );
 
-    test('hapus akun melepas relasi tanpa menghapus hunian/barang', () async {
+    test('hapus akun melepas relasi tanpa menghapus hunian/barang/uang', () async {
       final admin = await user('admin');
       final alya = await user('alya');
       final services = ConnectedServices.fromDatabase(app);
-      expect(DbTables.has('pengajuan'), isFalse);
+      final bayar = await count(app.db, 'pembayaran');
       await services.adminUsers!.deleteUser(admin, alya);
       expect(await count(app.db, 'users', 'id = $alya'), 0);
       expect(await count(app.db, 'favorit', 'user_id = $alya'), 0);
       expect(await count(app.db, 'barang'), 14);
+      expect(await count(app.db, 'pembayaran'), bayar);
       expect(
         await count(
           app.db,

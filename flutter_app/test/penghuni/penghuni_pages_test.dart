@@ -10,6 +10,7 @@ import 'package:temu_kos/pages/pemilik/penghuni_list_page.dart';
 import 'package:temu_kos/widgets/common.dart';
 
 import '../database/fixture.dart';
+import '../support/settle.dart';
 
 /// Alur UI R4 pada SQLite sungguhan (hari ini 2026-12-23 WITA).
 void main() {
@@ -27,14 +28,7 @@ void main() {
   });
   tearDown(() => fx.dispose());
 
-  Future<void> settle(WidgetTester tester) async {
-    for (var i = 0; i < 25; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 25)),
-      );
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-  }
+  Future<void> settle(WidgetTester tester) => settleDb(tester);
 
   Future<void> tap(WidgetTester tester, Finder finder) async {
     await tester.ensureVisible(finder);

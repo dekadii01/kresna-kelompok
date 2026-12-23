@@ -1,62 +1,10 @@
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:temu_kos/database/availability_schema.dart';
 import 'package:temu_kos/database/schema.dart';
 
 import '../database/fixture.dart';
 
-/// **Fixture tes saja.** Salinan ringkas DDL kontrak B1 `PengajuanSchema`
-/// dan B6/B7 `SewaLanjutanSchema` (branch Bima, belum di main) agar mesin
-/// R5 dapat diuji pada SQLite sungguhan. Runtime tidak memakai salinan ini;
-/// saat PR Bima masuk main, R1 mendaftarkan schema asli milik Bima.
-const _pengajuan = '''
-CREATE TABLE pengajuan (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  kamar_id INTEGER NOT NULL REFERENCES kamar(id) ON DELETE CASCADE,
-  nama TEXT NOT NULL,
-  no_hp TEXT NOT NULL,
-  asal TEXT NOT NULL,
-  rencana_masuk TEXT NOT NULL,
-  durasi_bulan INTEGER NOT NULL DEFAULT 1,
-  akhir_sewa TEXT NOT NULL CHECK (akhir_sewa > rencana_masuk),
-  harga_sewa INTEGER NOT NULL,
-  status TEXT NOT NULL DEFAULT 'menunggu'
-    CHECK (status IN ('menunggu', 'diterima', 'ditolak', 'dibatalkan')),
-  tidak_datang INTEGER NOT NULL DEFAULT 0,
-  penghuni_id INTEGER NULL REFERENCES penghuni(id) ON DELETE SET NULL,
-  dibuat_pada TEXT NOT NULL
-)''';
-
-const _sewaLanjutan = '''
-CREATE TABLE sewa_lanjutan (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  penghuni_id INTEGER NOT NULL REFERENCES penghuni(id) ON DELETE RESTRICT,
-  jenis TEXT NOT NULL CHECK (jenis IN ('perpanjangan', 'keluar')),
-  status TEXT NOT NULL
-    CHECK (status IN ('menunggu', 'disetujui', 'ditolak', 'dibatalkan', 'selesai')),
-  mulai TEXT NOT NULL,
-  selesai TEXT,
-  alasan TEXT,
-  diputuskan_pada TEXT,
-  keluar_aktual TEXT,
-  dibuat_pada TEXT NOT NULL
-)''';
-
-final _next = AppSchema.current.version + 1;
-
-final availabilityPlan = SchemaPlan(
-  version: _next,
-  parts: [
-    ...AppSchema.current.parts,
-    SchemaPart('pengajuan (fixture B1)', [_pengajuan], since: _next),
-    SchemaPart('sewa_lanjutan (fixture B6/B7)', [_sewaLanjutan], since: _next),
-    SchemaPart(
-      'ketersediaan (R5)',
-      AvailabilitySchema.statements,
-      since: _next,
-    ),
-  ],
-);
+/// Skema produksi lengkap (pengajuan, sewa_lanjutan dan trigger R5).
+final availabilityPlan = AppSchema.current;
 
 /// Data kecil: satu pemilik, dua kos, kamar sesuai kebutuhan tes.
 class AvailabilityData {
@@ -129,6 +77,9 @@ class AvailabilityData {
     String status = 'disetujui',
   }) => db.insert('sewa_lanjutan', {
     'penghuni_id': penghuniId,
+    'pemohon_nama': 'Penghuni',
+    'kos_nama_snapshot': 'Kos',
+    'kamar_nomor_snapshot': 'K',
     'jenis': 'keluar',
     'status': status,
     'mulai': tanggal,

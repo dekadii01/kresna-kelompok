@@ -1,3 +1,4 @@
+import '../models/kalender_sewa.dart';
 import '../models/search.dart';
 
 /// Waktu aplikasi mengikuti Asia/Makassar (WITA, UTC+8, tanpa DST).
@@ -107,10 +108,10 @@ class Clock {
 /// (`today/addDays/addMonths/isDate`) ke [Clock] WITA.
 ///
 /// Dipakai pencarian A3 (`SearchCalendar`), detail A4 dan reservasi B1
-/// (`KalenderSewa`, setelah branch B1 masuk main) sesuai kesepakatan
+/// (`KalenderSewa`) sesuai kesepakatan
 /// kalender 16 Desember 2026 di `docs/KONTRAK_MODUL.md`. Tidak ada
 /// algoritme akhir bulan kedua: semua operasi mendelegasikan ke [Clock].
-class WitaCalendar implements SearchCalendar {
+class WitaCalendar implements SearchCalendar, KalenderSewa {
   const WitaCalendar();
 
   @override

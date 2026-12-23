@@ -40,6 +40,10 @@ void main() {
         'favorit',
         'ulasan',
         'barang',
+        'pengajuan',
+        'tagihan',
+        'pembayaran',
+        'sewa_lanjutan',
       });
       final indexes = (await app.db.rawQuery(
         "SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'ux_%'",

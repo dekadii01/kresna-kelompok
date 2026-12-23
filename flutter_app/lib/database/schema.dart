@@ -1,9 +1,14 @@
 import 'package:sqflite/sqflite.dart';
 
 import 'auth_schema.dart';
+import 'availability_schema.dart';
 import 'barang_schema.dart';
 import 'core_schema.dart';
+import 'pembayaran_schema.dart';
+import 'pengajuan_schema.dart';
+import 'sewa_lanjutan_schema.dart';
 import 'social_schema.dart';
+import 'tagihan_schema.dart';
 
 /// Satu kelompok DDL domain beserta versi database saat ditambahkan.
 ///
@@ -83,15 +88,13 @@ class AppSchema {
 
   /// v1: users (A1) + kos/kamar/penghuni (R1) sebagai schema final.
   /// v2: favorit/ulasan (A5) dan barang (A6).
+  /// v3: pengajuan (B1/B2), tagihan (B4), pembayaran (B3), sewa_lanjutan
+  /// (B6/B7) dan trigger reservasi R5. Deposit B5 memakai kolom penghuni v1.
   ///
-  /// Saat PR domain masuk main, tambahkan part sesuai urutan FK:
-  /// `PengajuanSchema` (B1, setelah penghuni), `TagihanSchema` (B4),
-  /// `PembayaranSchema` (B3), `SewaLanjutanSchema` (B6/B7) dan trigger
-  /// ketersediaan R5. Selama belum ada
-  /// rilis ke pengguna, part baru tetap boleh dengan versi naik + `since`
-  /// sehingga perangkat penguji juga menerima tabelnya lewat onUpgrade.
+  /// Part baru: naikkan versi + `since` agar perangkat lama menerimanya
+  /// lewat onUpgrade; jangan mengubah part yang sudah ada.
   static final current = SchemaPlan(
-    version: 2,
+    version: 3,
     parts: [
       const SchemaPart('users (A1)', [AuthSchema.createUsers]),
       SchemaPart('kos/kamar/penghuni (R1)', CoreSchema.statements),
@@ -103,6 +106,23 @@ class AppSchema {
         BarangSchema.create,
         BarangSchema.index,
       ], since: 2),
+      const SchemaPart(
+        'pengajuan (B1/B2)',
+        PengajuanSchema.statements,
+        since: 3,
+      ),
+      const SchemaPart('tagihan (B4)', TagihanSchema.statements, since: 3),
+      const SchemaPart(
+        'pembayaran (B3)',
+        PembayaranSchema.statements,
+        since: 3,
+      ),
+      const SchemaPart(
+        'sewa_lanjutan (B6/B7)',
+        SewaLanjutanSchema.statements,
+        since: 3,
+      ),
+      SchemaPart('ketersediaan (R5)', AvailabilitySchema.statements, since: 3),
     ],
   );
 }

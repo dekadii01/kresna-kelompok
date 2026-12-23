@@ -2,6 +2,8 @@ import 'package:sqflite/sqflite.dart';
 
 import '../utils/clock.dart';
 import '../utils/password.dart';
+import 'schema.dart';
+import 'tagihan_dao.dart';
 
 /// ID baris seed menurut kunci yang stabil (email akun, nama kos,
 /// nomor kamar, nama penghuni). Dipakai seed domain lain saat integrasi
@@ -18,8 +20,7 @@ class SeedRefs {
 /// Tanggal relatif terhadap hari pertama aplikasi dibuka (WITA). Password
 /// demo disimpan sebagai hash + salt; kredensial dicatat di README target.
 /// Diadaptasi dari `referensi/koswata/flutter_app/lib/database/seed_data.dart`
-/// bagian akun, kos, kamar, penghuni, barang, ulasan dan favorit. Data
-/// pembayaran/pengajuan referensi menyusul bersama tabel domainnya.
+/// termasuk riwayat tagihan/pembayaran dan contoh pengajuan sewa.
 class SeedData {
   SeedData._();
 
@@ -570,6 +571,117 @@ class SeedData {
     await db.insert('favorit', {'user_id': alya, 'kos_id': sela});
     await db.insert('favorit', {'user_id': nadia, 'kos_id': teduh});
 
+    // Skema uji tanpa domain sewa (v1/v2) berhenti di sini.
+    await DbTables.detect(db);
+    if (DbTables.has('tagihan')) await _sewa(db, refs, harga);
+
     return refs;
+  }
+
+  /// Riwayat tagihan/pembayaran (B3/B4) dan contoh pengajuan (B1).
+  static Future<void> _sewa(
+    DatabaseExecutor db,
+    SeedRefs refs,
+    Map<int, int> harga,
+  ) async {
+    final today = Clock.today();
+    final month = Clock.currentMonth();
+    String daysAgo(int n) => Clock.dayOffset(today, -n);
+
+    /// Bulan [offsets] lunas (0 = bulan berjalan) pada tanggal [day].
+    Future<void> lunas(
+      String nama,
+      String nomor,
+      List<int> offsets, {
+      int day = 3,
+    }) async {
+      final jumlah = harga[refs.kamar[nomor]!]!;
+      for (final offset in offsets) {
+        final bulan = Clock.monthOffset(month, offset);
+        final bayar = '$bulan-${day.toString().padLeft(2, '0')}';
+        await db.insert('tagihan', {
+          'penghuni_id': refs.penghuni[nama],
+          'bulan': bulan,
+          'mulai': '$bulan-01',
+          'selesai': '${Clock.monthOffset(bulan, 1)}-01',
+          'jatuh_tempo': '$bulan-01',
+          'jumlah': jumlah,
+          'kamar_nomor': nomor,
+        });
+        await db.insert('pembayaran', {
+          'penghuni_id': refs.penghuni[nama],
+          'bulan': bulan,
+          'jumlah': jumlah,
+          'tanggal_bayar': bayar.compareTo(today) > 0 ? today : bayar,
+          'nomor_kamar_snapshot': nomor,
+        });
+      }
+    }
+
+    await lunas('Bima Pratama', 'A2', [-6, -5, -4]);
+    await lunas('Citra Maharani', 'B1', [-5, -4, -3]);
+    await lunas('Gede Wirawan', 'A4', [-2, -1, 0], day: 2);
+    await lunas('Sari Wulandari', 'B2', [-2, -1, 0], day: 1);
+    await lunas('Wayan Sudarma', 'C3', [-2, -1, 0]);
+    await lunas('Ketut Arya', 'C4', [-1, 0], day: 1);
+    await lunas('Luh Sekar', 'D2', [-2, -1, 0], day: 2);
+    await lunas('Dewa Made', 'E3', [-1, 0], day: 1);
+    // Belum membayar bulan berjalan.
+    await lunas('Komang Adi', 'A2', [-3, -2, -1]);
+    await lunas('Alya Putri', 'A5', [-1]);
+    await lunas('Putu Ayu', 'B4', [-2, -1]);
+    await lunas('Novi Anggraini', 'D4', [-1]);
+    await TagihanDao.syncIn(db);
+
+    Future<void> pengajuan(
+      String email,
+      String nomor,
+      String nama,
+      String hp,
+      String asal,
+      String masuk,
+      Map<String, Object?> lainnya,
+    ) => db.insert('pengajuan', {
+      'user_id': refs.users[email],
+      'kamar_id': refs.kamar[nomor],
+      'nama': nama,
+      'no_hp': hp,
+      'asal': asal,
+      'rencana_masuk': masuk,
+      'durasi_bulan': 1,
+      'akhir_sewa': Clock.addMonths(masuk, 1),
+      'harga_sewa': harga[refs.kamar[nomor]!],
+      ...lainnya,
+    });
+
+    // Satu menunggu keputusan Rani, satu sudah ditolak Arif.
+    await pengajuan(
+      'nadia@temukos.id',
+      'A1',
+      'Nadia Paramita',
+      '081300000001',
+      'Denpasar',
+      Clock.dayOffset(today, 7),
+      {
+        'catatan': 'Ingin survei dulu akhir pekan ini.',
+        'status': 'menunggu',
+        'dibuat_pada': daysAgo(1),
+      },
+    );
+    await pengajuan(
+      'sinta@temukos.id',
+      'B3',
+      'Sinta Dewi',
+      '081300000002',
+      'Tabanan',
+      daysAgo(2),
+      {
+        'status': 'ditolak',
+        'alasan_tolak':
+            'Kamar sudah dipesan calon penghuni lain secara langsung.',
+        'dibuat_pada': daysAgo(9),
+        'diputuskan_pada': daysAgo(8),
+      },
+    );
   }
 }

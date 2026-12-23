@@ -63,7 +63,7 @@ void main() {
     await fx.dispose();
   });
 
-  group('schema produksi v1', () {
+  group('schema produksi', () {
     setUp(() => openWith());
 
     test(
@@ -82,7 +82,7 @@ void main() {
         expect(komang.harga, 1400000);
         expect(komang.kamarNomor, 'A2');
         expect(komang.isActive, isTrue);
-        expect(komang.hasHistory, isFalse);
+        expect(komang.hasHistory, isTrue);
         final alya = list.firstWhere((p) => p.nama == 'Alya Putri');
         expect(alya.userEmail, 'alya@temukos.id');
         expect(
@@ -250,7 +250,8 @@ void main() {
       expect((await row())['harga_sewa'], 2222000);
       expect((await row())['deposit_wajib'], 777000);
       p = await app.penghuni.getOwned(u('rani'), id);
-      expect(p.harga, 2222000);
+      // Harga berlaku = tagihan bulan berjalan; tarif baru mulai bulan depan.
+      expect(p.harga, 1400000);
 
       // Deposit yang sudah diterima tidak diganti.
       await app.db.update(
@@ -512,8 +513,13 @@ void main() {
         app.penghuni.delete(u('arif'), people['Komang Adi']!),
         throwsA(isA<AccessDenied>()),
       );
-      await app.penghuni.delete(u('rani'), people['Komang Adi']!);
-      expect(await count(app.db, 'penghuni', "nama = 'Komang Adi'"), 0);
+      await expectLater(
+        app.penghuni.delete(u('rani'), people['Komang Adi']!),
+        throwsA(isA<DataException>()),
+      );
+      final baru = await app.penghuni.create(u('rani'), input('A1'));
+      await app.penghuni.delete(u('rani'), baru);
+      expect(await count(app.db, 'penghuni', 'id = $baru'), 0);
     });
 
     test('relasi aktif untuk Kos Saya', () async {
@@ -531,16 +537,21 @@ void main() {
     });
   });
 
-  group('schema lengkap (fixture B1/B6)', () {
+  group('pengajuan B1/B6/B7', () {
     setUp(() => openWith(schema: availabilityPlan));
 
     Future<int> lanjutan(int penghuni, String jenis, String status) =>
         app.db.insert('sewa_lanjutan', {
           'penghuni_id': penghuni,
+          'pemohon_nama': 'Penghuni',
+          'kos_nama_snapshot': 'Kos Teduh',
+          'kamar_nomor_snapshot': 'A',
           'jenis': jenis,
           'status': status,
           'mulai': '2027-01-10',
           'selesai': jenis == 'perpanjangan' ? '2027-04-10' : null,
+          'durasi': jenis == 'perpanjangan' ? 3 : 0,
+          'harga': jenis == 'perpanjangan' ? 1050000 : 0,
           'dibuat_pada': '2026-12-20',
         });
 
@@ -607,9 +618,9 @@ void main() {
 
     test('kamar direservasi dan akun pemegang reservasi ditolak', () async {
       await app.db.insert('pengajuan', {
-        'user_id': u('nadia'),
+        'user_id': u('dimas'),
         'kamar_id': rooms['A1'],
-        'nama': 'Nadia',
+        'nama': 'Dimas',
         'no_hp': '081300000001',
         'asal': 'Denpasar',
         'rencana_masuk': '2027-01-10',
@@ -629,7 +640,7 @@ void main() {
         ),
       );
       await expectLater(
-        app.penghuni.create(u('rani'), input('A3', userId: u('nadia'))),
+        app.penghuni.create(u('rani'), input('A3', userId: u('dimas'))),
         throwsA(
           isA<DataException>().having(
             (e) => e.message,
@@ -639,7 +650,7 @@ void main() {
         ),
       );
       await expectLater(
-        app.penghuni.findLinkable(u('rani'), 'nadia@temukos.id'),
+        app.penghuni.findLinkable(u('rani'), 'dimas@temukos.id'),
         throwsA(isA<DataException>()),
       );
     });

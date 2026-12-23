@@ -27,6 +27,7 @@ import 'package:temu_kos/widgets/sheet.dart';
 
 import '../auth/fixture.dart';
 import '../detail/fixture.dart';
+import '../support/settle.dart';
 
 void main() {
   late AuthFixture f;
@@ -66,20 +67,7 @@ void main() {
     state.dispose();
     await f.dispose();
   });
-  Future<void> settle(WidgetTester tester) async {
-    for (var i = 0; i < 100; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 25)),
-      );
-      await tester.pump(const Duration(milliseconds: 250));
-      if (i >= 10 &&
-          !tester.binding.hasScheduledFrame &&
-          find.byType(CircularProgressIndicator).evaluate().isEmpty) {
-        break;
-      }
-    }
-    await tester.pumpAndSettle();
-  }
+  Future<void> settle(WidgetTester tester) => settleDb(tester);
 
   Future<void> show(
     WidgetTester tester,

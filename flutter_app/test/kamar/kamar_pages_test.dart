@@ -17,6 +17,7 @@ import 'package:temu_kos/utils/clock.dart';
 import 'package:temu_kos/widgets/common.dart';
 
 import '../database/fixture.dart';
+import '../support/settle.dart';
 
 /// Alur UI R3 dengan konfigurasi `main()` pada SQLite sungguhan.
 void main() {
@@ -45,14 +46,7 @@ void main() {
   });
   tearDown(() => fx.dispose());
 
-  Future<void> settle(WidgetTester tester) async {
-    for (var i = 0; i < 25; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 25)),
-      );
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-  }
+  Future<void> settle(WidgetTester tester) => settleDb(tester);
 
   Future<void> tapText(WidgetTester tester, String text) async {
     final finder = find.text(text).last;

@@ -50,13 +50,12 @@ void main() {
   setUp(() async => fx = await DbFixture.create()); // 2026-12-23 WITA
   tearDown(() => fx.dispose());
 
-  group('schema produksi (tanpa tabel domain B1)', () {
+  group('schema produksi', () {
     setUp(() => openWith());
 
     test(
       'pencarian: hanya kos publik berkamar kosong, kamar urut harga',
       () async {
-        expect(DbTables.has('pengajuan'), isFalse);
         expect(DbTables.has('ulasan'), isTrue);
         final rows = await app.kos.searchable();
         expect(rows.map((l) => l.kos.nama), [
@@ -291,7 +290,7 @@ void main() {
     );
   });
 
-  group('schema lengkap (fixture B1/B6)', () {
+  group('reservasi B1', () {
     setUp(() => openWith(schema: availabilityPlan));
 
     test(
@@ -302,7 +301,7 @@ void main() {
             (await app.db.query('kamar', where: "nomor = 'A1'")).single['id']
                 as int;
         await app.db.insert('pengajuan', {
-          'user_id': u('nadia'),
+          'user_id': u('dimas'),
           'kamar_id': a1,
           'nama': 'Nadia',
           'no_hp': '081300000001',

@@ -47,7 +47,7 @@ void main() {
   setUp(() async => fx = await DbFixture.create());
   tearDown(() => fx.dispose());
 
-  group('schema produksi v1', () {
+  group('schema produksi', () {
     setUp(() => openWith());
 
     test(
@@ -192,8 +192,8 @@ void main() {
           app.kamar.delete(u('arif'), rooms['A1']!),
           throwsA(isA<AccessDenied>()),
         );
-        await app.kamar.delete(u('rani'), rooms['A1']!);
-        expect(await count(app.db, 'kamar', "nomor = 'A1'"), 0);
+        await app.kamar.delete(u('rani'), rooms['A3']!);
+        expect(await count(app.db, 'kamar', "nomor = 'A3'"), 0);
       },
     );
 
@@ -253,12 +253,12 @@ void main() {
     });
   });
 
-  group('schema lengkap (fixture B1/B6)', () {
+  group('reservasi dan pengajuan B1', () {
     setUp(() => openWith(schema: availabilityPlan));
 
     test('kamar direservasi: status, filter kosong dan guard hapus', () async {
       await app.db.insert('pengajuan', {
-        'user_id': u('nadia'),
+        'user_id': u('dimas'),
         'kamar_id': rooms['A1'],
         'nama': 'Nadia',
         'no_hp': '081300000001',
@@ -292,18 +292,13 @@ void main() {
     });
 
     test('hapus kamar ditolak selama ada pengajuan menunggu', () async {
-      final id = await app.db.insert('pengajuan', {
-        'user_id': u('nadia'),
-        'kamar_id': rooms['A1'],
-        'nama': 'Nadia',
-        'no_hp': '081300000001',
-        'asal': 'Denpasar',
-        'rencana_masuk': '2027-01-10',
-        'akhir_sewa': '2027-02-10',
-        'harga_sewa': 1200000,
-        'status': 'menunggu',
-        'dibuat_pada': '2026-12-22',
-      });
+      // Seed: Nadia menunggu keputusan untuk A1.
+      final id =
+          (await app.db.query(
+                'pengajuan',
+                where: "status = 'menunggu'",
+              )).single['id']
+              as int;
       await expectLater(
         app.kamar.delete(u('rani'), rooms['A1']!),
         throwsA(
@@ -314,7 +309,7 @@ void main() {
           ),
         ),
       );
-      expect(await count(app.db, 'pengajuan'), 1);
+      expect(await count(app.db, 'pengajuan'), 2);
       await app.db.update(
         'pengajuan',
         {'status': 'ditolak'},

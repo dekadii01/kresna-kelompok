@@ -11,6 +11,7 @@ import 'package:temu_kos/pages/admin/verifikasi_page.dart';
 import 'package:temu_kos/widgets/common.dart';
 
 import '../database/fixture.dart';
+import '../support/settle.dart';
 
 /// Alur UI R6 pada SQLite sungguhan dengan konfigurasi `main()`.
 void main() {
@@ -28,14 +29,7 @@ void main() {
   });
   tearDown(() => fx.dispose());
 
-  Future<void> settle(WidgetTester tester) async {
-    for (var i = 0; i < 25; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 25)),
-      );
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-  }
+  Future<void> settle(WidgetTester tester) => settleDb(tester);
 
   Future<void> tap(WidgetTester tester, Finder finder) async {
     await tester.ensureVisible(finder);

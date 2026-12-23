@@ -15,6 +15,7 @@ import 'package:temu_kos/pages/pemilik/kos_list_page.dart';
 import 'package:temu_kos/utils/clock.dart';
 
 import '../database/fixture.dart';
+import '../support/settle.dart';
 
 /// Alur UI R2 pada SQLite sungguhan dengan konfigurasi yang sama seperti
 /// `main()`: sesi dari preferences, AppDatabase R1, adapter pencarian R2.
@@ -46,14 +47,7 @@ void main() {
   });
   tearDown(() => fx.dispose());
 
-  Future<void> settle(WidgetTester tester) async {
-    for (var i = 0; i < 25; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 25)),
-      );
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-  }
+  Future<void> settle(WidgetTester tester) => settleDb(tester);
 
   Future<void> start(WidgetTester tester, String email) async {
     SharedPreferences.setMockInitialValues({
