@@ -367,6 +367,7 @@ class _FilterSheet extends StatefulWidget {
 class _FilterSheetState extends State<_FilterSheet> {
   late String? _city = widget.initial.city;
   late String? _type = widget.initial.type;
+  final _form = GlobalKey<FormState>();
   late final _min = TextEditingController(
     text: widget.initial.min?.toString() ?? '',
   );
@@ -397,6 +398,7 @@ class _FilterSheetState extends State<_FilterSheet> {
       );
       return;
     }
+    if (!(_form.currentState?.validate() ?? false)) return;
     final min = int.tryParse(_min.text.trim());
     final max = int.tryParse(_max.text.trim());
     if (min != null && max != null && min > max) {
@@ -428,7 +430,7 @@ class _FilterSheetState extends State<_FilterSheet> {
         children: [
           Text(label, style: T.s(11, color: AppColors.ink)),
           const SizedBox(height: 4),
-          TextField(
+          TextFormField(
             controller: c,
             keyboardType: TextInputType.number,
             inputFormatters: [
@@ -437,6 +439,12 @@ class _FilterSheetState extends State<_FilterSheet> {
             ],
             style: T.s(13, color: Colors.black),
             decoration: fieldDecoration(hint: hint),
+            validator: (v) {
+              final text = (v ?? '').trim();
+              return text.isEmpty || int.tryParse(text) != null
+                  ? null
+                  : 'Isi angka yang valid.';
+            },
             onChanged: (_) => setState(() => _error = null),
           ),
         ],
@@ -444,174 +452,183 @@ class _FilterSheetState extends State<_FilterSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          'Pilih kebutuhan dan periode sewamu. Kita carikan kamar yang tersedia.',
-          style: T.s(13, color: AppColors.inkMuted, height: 24),
-        ),
-        const SizedBox(height: 20),
-        DateField(
-          label: 'Tanggal masuk (pilih untuk cek periode)',
-          value: _start == null ? null : DateTime.parse(_start!),
-          firstDate: DateTime.parse(SearchScope.read(context).clock.today()),
-          lastDate: DateTime.parse(
-            SearchScope.read(context).clock
-                .addDays(SearchScope.read(context).clock.today(), 90),
-          ),
-          onChanged: (v) => setState(
-            () => _start =
-                '${v.year.toString().padLeft(4, '0')}-${v.month.toString().padLeft(2, '0')}-${v.day.toString().padLeft(2, '0')}',
-          ),
-        ),
-        const SizedBox(height: 16),
-        SelectField<int>(
-          label: 'Durasi sewa',
-          value: _months,
-          options: [for (var i = 1; i <= 12; i++) SelectOption(i, '$i bulan')],
-          onChanged: (v) => setState(() => _months = v ?? 1),
-        ),
-        if (_start != null)
+    return Form(
+      key: _form,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           Text(
-            'Sampai ${Fmt.date(SearchScope.read(context).clock.addMonths(_start!, _months))} (check-out). '
-            'Ketersediaan mengikuti jadwal. Check-in tetap menunggu kamar benar-benar kosong.',
-            style: T.body(),
+            'Pilih kebutuhan dan periode sewamu. Kita carikan kamar yang tersedia.',
+            style: T.s(13, color: AppColors.inkMuted, height: 24),
           ),
-        TextLink(
-          label: 'Tanpa filter periode',
-          onTap: () => setState(() => _start = null),
-        ),
-        const SizedBox(height: 20),
-        SelectField<String?>(
-          label: 'Wilayah Bali',
-          required: false,
-          value: _city,
-          hint: 'Seluruh Bali',
-          options: [
-            const SelectOption<String?>(null, 'Seluruh Bali'),
-            for (final c in SearchOptions.regions) SelectOption<String?>(c, c),
-          ],
-          onChanged: (v) => setState(() => _city = v),
-        ),
-        const SizedBox(height: 20),
-        Text(
-          'Tipe kos',
-          style: T.s(13, weight: T.w500, color: AppColors.toast),
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final t in <String?>[null, ...SearchOptions.types])
-              ChoicePill(
-                label: t ?? 'Semua',
-                selected: _type == t,
-                minHeight: 36,
-                onTap: () => setState(() => _type = t),
-              ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        Text(
-          'Budget per bulan',
-          style: T.s(13, weight: T.w500, color: AppColors.toast),
-        ),
-        const SizedBox(height: 8),
-        Row(
-          children: [
-            Expanded(child: _budgetField('Minimum', _min, 'Rp 0')),
-            const SizedBox(width: 12),
-            Expanded(child: _budgetField('Maksimum', _max, 'Tanpa batas')),
-          ],
-        ),
-        if (_error != null) ...[
-          const SizedBox(height: 8),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              _error!,
-              style: T.s(12, color: AppColors.toast, height: 20),
+          const SizedBox(height: 20),
+          DateField(
+            label: 'Tanggal masuk (pilih untuk cek periode)',
+            value: _start == null ? null : DateTime.parse(_start!),
+            firstDate: DateTime.parse(SearchScope.read(context).clock.today()),
+            lastDate: DateTime.parse(
+              SearchScope.read(context).clock
+                  .addDays(SearchScope.read(context).clock.today(), 90),
+            ),
+            onChanged: (v) => setState(
+              () => _start =
+                  '${v.year.toString().padLeft(4, '0')}-${v.month.toString().padLeft(2, '0')}-${v.day.toString().padLeft(2, '0')}',
             ),
           ),
-        ],
-        const SizedBox(height: 20),
-        Text(
-          'Fasilitas kamar',
-          style: T.s(13, weight: T.w500, color: AppColors.toast),
-        ),
-        const SizedBox(height: 8),
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          childAspectRatio: 3.2,
-          children: [
-            for (final f in SearchOptions.facilities)
-              Material(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                child: InkWell(
+          const SizedBox(height: 16),
+          SelectField<int>(
+            label: 'Durasi sewa',
+            value: _months,
+            options: [
+              for (var i = 1; i <= 12; i++) SelectOption(i, '$i bulan'),
+            ],
+            onChanged: (v) => setState(() => _months = v ?? 1),
+          ),
+          if (_start != null)
+            Text(
+              'Sampai ${Fmt.date(SearchScope.read(context).clock.addMonths(_start!, _months))} (check-out). '
+              'Ketersediaan mengikuti jadwal. Check-in tetap menunggu kamar benar-benar kosong.',
+              style: T.body(),
+            ),
+          TextLink(
+            label: 'Tanpa filter periode',
+            onTap: () => setState(() => _start = null),
+          ),
+          const SizedBox(height: 20),
+          SelectField<String?>(
+            label: 'Wilayah Bali',
+            required: false,
+            value: _city,
+            hint: 'Seluruh Bali',
+            options: [
+              const SelectOption<String?>(null, 'Seluruh Bali'),
+              for (final c in SearchOptions.regions)
+                SelectOption<String?>(c, c),
+            ],
+            onChanged: (v) => setState(() => _city = v),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            'Tipe kos',
+            style: T.s(13, weight: T.w500, color: AppColors.toast),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final t in <String?>[null, ...SearchOptions.types])
+                ChoicePill(
+                  label: t ?? 'Semua',
+                  selected: _type == t,
+                  minHeight: 36,
+                  onTap: () => setState(() => _type = t),
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Text(
+            'Budget per bulan',
+            style: T.s(13, weight: T.w500, color: AppColors.toast),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(child: _budgetField('Minimum', _min, 'Rp 0')),
+              const SizedBox(width: 12),
+              Expanded(child: _budgetField('Maksimum', _max, 'Tanpa batas')),
+            ],
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 8),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                _error!,
+                style: T.s(12, color: AppColors.toast, height: 20),
+              ),
+            ),
+          ],
+          const SizedBox(height: 20),
+          Text(
+            'Fasilitas kamar',
+            style: T.s(13, weight: T.w500, color: AppColors.toast),
+          ),
+          const SizedBox(height: 8),
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            childAspectRatio: 3.2,
+            children: [
+              for (final f in SearchOptions.facilities)
+                Material(
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
-                  onTap: () => setState(
-                    () => _facilities.contains(f)
-                        ? _facilities.remove(f)
-                        : _facilities.add(f),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Row(
-                      children: [
-                        Checkbox(
-                          value: _facilities.contains(f),
-                          activeColor: Colors.black,
-                          onChanged: (_) => setState(
-                            () => _facilities.contains(f)
-                                ? _facilities.remove(f)
-                                : _facilities.add(f),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () => setState(
+                      () => _facilities.contains(f)
+                          ? _facilities.remove(f)
+                          : _facilities.add(f),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Row(
+                        children: [
+                          Checkbox(
+                            value: _facilities.contains(f),
+                            activeColor: Colors.black,
+                            onChanged: (_) => setState(
+                              () => _facilities.contains(f)
+                                  ? _facilities.remove(f)
+                                  : _facilities.add(f),
+                            ),
                           ),
-                        ),
-                        Expanded(
-                          child: Text(f, style: T.s(12, color: AppColors.ink)),
-                        ),
-                      ],
+                          Expanded(
+                            child: Text(
+                              f,
+                              style: T.s(12, color: AppColors.ink),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              PillButton(
+                label: 'Reset',
+                variant: PillVariant.secondary,
+                onPressed: () => setState(() {
+                  _city = null;
+                  _start = null;
+                  _months = 1;
+                  _type = null;
+                  _min.clear();
+                  _max.clear();
+                  _facilities.clear();
+                  _error = null;
+                }),
               ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        Row(
-          children: [
-            PillButton(
-              label: 'Reset',
-              variant: PillVariant.secondary,
-              onPressed: () => setState(() {
-                _city = null;
-                _start = null;
-                _months = 1;
-                _type = null;
-                _min.clear();
-                _max.clear();
-                _facilities.clear();
-                _error = null;
-              }),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: PillButton(
-                label: 'Tampilkan kos',
-                expand: true,
-                onPressed: _submit,
+              const SizedBox(width: 12),
+              Expanded(
+                child: PillButton(
+                  label: 'Tampilkan kos',
+                  expand: true,
+                  onPressed: _submit,
+                ),
               ),
-            ),
-          ],
-        ),
-      ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
