@@ -859,3 +859,19 @@ Selesai hanya karena source telah dipush.
 - Catatan: setelah check-out, kartu pengajuan lama di Kos Saya masih bertuliskan "Sudah check-in".
   Teksnya sama dengan referensi, jadi tidak diubah.
 - Belum dicoba manual: deposit bernominal, pembatalan reservasi, tidak datang, dan HP fisik.
+
+### 23 Desember 2026 — Saya / uji seluruh fitur dan perbaikan hasil uji
+
+- Emulator Android 15 (AVD Koskoo_API35), APK release. Semua paket A1–A8, R1–R7, dan B1–B8
+  dijalankan dari UI sambil direkam (video disimpan di luar repo).
+- Menutup butir yang sebelumnya belum dicoba: deposit Rp 500.000 diterima saat check-in dan
+  dikembalikan setelah check-out; pembatalan oleh pencari dan oleh pemilik dengan alasan;
+  tidak datang. Status dan alasan tampil di daftar pengajuan.
+- Perbaikan 1: kalender tanpa pilihan kini terbuka di hari ini (dibatasi rentang), bukan di
+  tanggal terakhir. Dua tes yang memakai perilaku lama disesuaikan dengan jam tes tetap.
+- Perbaikan 2: kembali dari Maps/WhatsApp tidak lagi memuat ulang halaman bila akun dan hari
+  tidak berubah, sehingga posisi gulir Detail Kos bertahan. Ada tes baru di `app_state_test.dart`.
+- Kedua perilaku lama itu juga ada di referensi; ini penyimpangan yang disengaja.
+- Belum dicoba: HP fisik dan mengambil foto dengan kamera (foto galeri berhasil).
+- Validasi: format dan analyze bersih, 409 tes lulus. Setelah APK rekaman dibuat, sumber tanggal
+  kalender diganti dari jam perangkat ke Clock WITA; bagian ini hanya diperiksa lewat tes.

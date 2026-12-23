@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/user.dart';
+import '../utils/clock.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 final rootMessengerKey = GlobalKey<ScaffoldMessengerState>();
@@ -22,6 +23,7 @@ class AppState extends ChangeNotifier {
   AppUser? _user;
   bool _guest = false;
   int _version = 0;
+  String? _day;
   String? _notice;
   bool _disposed = false;
   int _sessionGeneration = 0;
@@ -114,9 +116,19 @@ class AppState extends ChangeNotifier {
       await signOut(notice: 'Sesi akun berubah. Silakan masuk kembali.');
       return;
     }
+    // Kembali dari Maps/WhatsApp memanggil ini. Tanpa perubahan akun atau hari,
+    // halaman tidak dimuat ulang supaya posisi gulir dan isian tidak hilang.
+    if (_sameAccount(fresh, current) && Clock.today() == _day) return;
     _user = fresh;
     bump();
   }
+
+  static bool _sameAccount(AppUser a, AppUser b) =>
+      a.nama == b.nama &&
+      a.email == b.email &&
+      a.statusVerifikasi == b.statusVerifikasi &&
+      a.catatanPenolakan == b.catatanPenolakan &&
+      a.diverifikasiPada == b.diverifikasiPada;
 
   void _popToRoot() =>
       rootNavigatorKey.currentState?.popUntil((r) => r.isFirst);
@@ -136,6 +148,7 @@ class AppState extends ChangeNotifier {
   void bump() {
     if (_disposed) return;
     _version++;
+    _day = Clock.today();
     notifyListeners();
   }
 

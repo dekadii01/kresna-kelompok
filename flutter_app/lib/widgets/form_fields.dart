@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../app/theme.dart';
+import '../utils/clock.dart';
 import 'app_icon.dart';
 
 import 'sheet.dart';
@@ -431,7 +432,9 @@ class DateField extends StatelessWidget {
             onTap: !enabled
                 ? null
                 : () async {
-                    var initial = value ?? lastDate;
+                    // Tanpa pilihan, buka bulan berjalan; batas di bawah
+                    // tetap berlaku untuk rentang lampau/mendatang.
+                    var initial = value ?? DateTime.parse(Clock.today());
                     if (initial.isBefore(firstDate)) initial = firstDate;
                     if (initial.isAfter(lastDate)) initial = lastDate;
                     // Tanpa ini keyboard field sebelumnya muncul lagi setelah
