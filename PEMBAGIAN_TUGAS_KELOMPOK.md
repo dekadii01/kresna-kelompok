@@ -274,7 +274,7 @@ Isi satu baris per paket saat pekerjaan berjalan. Tautkan bukti GitHub yang nyat
 | Bima | B1–B8 | — | PR #5–#12; masuk main lewat [PR #24](https://github.com/dekadii01/kresna-kelompok/pull/24) | Commit asli Bima pada tiap PR | Model, aturan bisnis dan kontrak domain beserta tesnya; rincian docs/PROGRES.md | Sudah merge — menunggu uji HP |
 | Saya | B1–B8 (DAO, halaman, integrasi) | — | `codex/saya/b1-b8-integrasi`; masuk main lewat [PR #24](https://github.com/dekadii01/kresna-kelompok/pull/24) | Commit integrasi pada branch tersebut | Analyze bersih, 408 tes, APK debug, review emulator; HANDOFF_INTEGRASI_B1_B8.md | Sudah merge — menunggu uji HP |
 
-Seluruh paket masuk main pada 23 Desember 2026 (merge commit `c0967d2`). PR yang ditutup bukan ditolak; isinya sudah termasuk di PR #24. Status menjadi Selesai setelah uji HP fisik lulus.
+A1, A2, A3 dan A7 masuk main pada 16 Desember 2026; paket lainnya pada 23 Desember 2026 (merge commit `c0967d2`). PR yang ditutup bukan ditolak; isinya sudah termasuk di PR #24. Status menjadi Selesai setelah uji HP fisik lulus.
 
 Saat menyiapkan presentasi, setiap anggota mendemokan dan menjelaskan fitur miliknya, menunjukkan commit/PR, serta menjelaskan aturan database dan pengujiannya. Dokumentasi akhir memuat kontribusi ketiganya beserta pekerjaan integrasi yang benar-benar dilakukan.
 
