@@ -10,16 +10,16 @@ commit (bukan squash) agar author dan riwayat tetap utuh.
 PR 8 (konfigurasi Android) **berdiri sendiri** dari `main` dan boleh di-merge kapan saja;
 sudah dicek tanpa konflik terhadap rantai R6 dan branch A4.
 
-| Urutan | Paket | Head → Base | Commit | Reviewer |
-| --- | --- | --- | --- | --- |
-| 1 | R7 Waktu, validator, exception | `codex/rezya/r7-validasi-waktu` → `main` | `34f5e98` | Saya |
-| 2 | R1 Database, schema, seed | `codex/rezya/r1-database-seed` → `codex/rezya/r7-validasi-waktu` | `737a758`, `07e13f7`, `7995428` | Saya |
-| 3 | R5 Ketersediaan periode | `codex/rezya/r5-ketersediaan` → `codex/rezya/r1-database-seed` | `20c86a5` | Saya + Bima |
-| 4 | R2 Kelola kos | `codex/rezya/r2-kelola-kos` → `codex/rezya/r5-ketersediaan` | `e175310` | Saya |
-| 5 | R3 Kamar dan biaya | `codex/rezya/r3-kamar-biaya` → `codex/rezya/r2-kelola-kos` | `26b2bd6` | Saya + Bima |
-| 6 | R4 Penghuni dan check-out | `codex/rezya/r4-penghuni` → `codex/rezya/r3-kamar-biaya` | `c0ff3da` | Saya + Bima |
-| 7 | R6 Admin | `codex/rezya/r6-admin` → `codex/rezya/r4-penghuni` | `53e54ac` | Saya |
-| 8 (bebas) | Izin INTERNET + queries url_launcher | `codex/rezya/izin-internet` → `main` | `86acd6c`, `1e104f6` | Saya |
+| Urutan | PR | Paket | Head → Base | Commit | Reviewer |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [#16](https://github.com/dekadii01/kresna-kelompok/pull/16) | R7 Waktu, validator, exception | `codex/rezya/r7-validasi-waktu` → `main` | `34f5e98` | Saya |
+| 2 | [#17](https://github.com/dekadii01/kresna-kelompok/pull/17) | R1 Database, schema, seed | `codex/rezya/r1-database-seed` → `codex/rezya/r7-validasi-waktu` | `737a758`, `07e13f7`, `7995428` | Saya |
+| 3 | [#18](https://github.com/dekadii01/kresna-kelompok/pull/18) | R5 Ketersediaan periode | `codex/rezya/r5-ketersediaan` → `codex/rezya/r1-database-seed` | `20c86a5` | Saya + Bima |
+| 4 | [#19](https://github.com/dekadii01/kresna-kelompok/pull/19) | R2 Kelola kos | `codex/rezya/r2-kelola-kos` → `codex/rezya/r5-ketersediaan` | `e175310` | Saya |
+| 5 | [#20](https://github.com/dekadii01/kresna-kelompok/pull/20) | R3 Kamar dan biaya | `codex/rezya/r3-kamar-biaya` → `codex/rezya/r2-kelola-kos` | `26b2bd6` | Saya + Bima |
+| 6 | [#21](https://github.com/dekadii01/kresna-kelompok/pull/21) | R4 Penghuni dan check-out | `codex/rezya/r4-penghuni` → `codex/rezya/r3-kamar-biaya` | `c0ff3da` | Saya + Bima |
+| 7 | [#22](https://github.com/dekadii01/kresna-kelompok/pull/22) | R6 Admin | `codex/rezya/r6-admin` → `codex/rezya/r4-penghuni` | `53e54ac` | Saya |
+| 8 (bebas) | [#23](https://github.com/dekadii01/kresna-kelompok/pull/23) | Izin INTERNET + queries url_launcher | `codex/rezya/izin-internet` → `main` | `86acd6c`, `1e104f6` | Saya |
 
 Cara uji umum (dari folder `flutter_app/`, Flutter 3.47.2):
 
@@ -38,7 +38,7 @@ Di bawah ini, teks di dalam setiap blok siap ditempel sebagai deskripsi PR.
 
 ---
 
-## PR 1 — R7
+## PR 1 — R7 · [#16](https://github.com/dekadii01/kresna-kelompok/pull/16)
 
 **Judul:** `feat(validasi): Clock WITA, validator dan exception bersama (R7)`
 
@@ -66,7 +66,7 @@ Paket **R7** (Rezya): utilitas bersama yang dipakai form dan DAO semua anggota.
 
 ---
 
-## PR 2 — R1
+## PR 2 — R1 · [#17](https://github.com/dekadii01/kresna-kelompok/pull/17)
 
 **Judul:** `feat(database): AppDatabase, schema inti dan seed sekali (R1)`
 
@@ -95,7 +95,7 @@ Paket **R1** (Rezya), berantai dari R7. Database SQLite bersama yang membuat apl
 
 ---
 
-## PR 3 — R5
+## PR 3 — R5 · [#18](https://github.com/dekadii01/kresna-kelompok/pull/18)
 
 **Judul:** `feat(ketersediaan): mesin ketersediaan kamar per periode (R5)`
 
@@ -125,7 +125,7 @@ Paket **R5** (Rezya), berantai dari R1. Satu aturan irisan periode untuk pencari
 
 ---
 
-## PR 4 — R2
+## PR 4 — R2 · [#19](https://github.com/dekadii01/kresna-kelompok/pull/19)
 
 **Judul:** `feat(kos): pengelolaan kos dan data pencarian SQLite (R2)`
 
@@ -154,7 +154,7 @@ Paket **R2** (Rezya), berantai dari R5. **Beranda/Cari pencari kini memuat kos n
 
 ---
 
-## PR 5 — R3
+## PR 5 — R3 · [#20](https://github.com/dekadii01/kresna-kelompok/pull/20)
 
 **Judul:** `feat(kamar): kamar dan aturan biaya (R3)`
 
@@ -180,7 +180,7 @@ Paket **R3** (Rezya), berantai dari R2. Tab **Kamar** pemilik sesuai referensi.
 
 ---
 
-## PR 6 — R4
+## PR 6 — R4 · [#21](https://github.com/dekadii01/kresna-kelompok/pull/21)
 
 **Judul:** `feat(penghuni): penghuni dan check-out aktual bersama (R4)`
 
@@ -210,7 +210,7 @@ Paket **R4** (Rezya), berantai dari R3. Tab **Penghuni** pemilik dan proses chec
 
 ---
 
-## PR 7 — R6
+## PR 7 — R6 · [#22](https://github.com/dekadii01/kresna-kelompok/pull/22)
 
 **Judul:** `feat(admin): dashboard, verifikasi pemilik dan kelola kos (R6)`
 
@@ -236,7 +236,7 @@ Paket **R6** (Rezya), berantai dari R4. Tab Dashboard, Verifikasi dan Kos Super 
 
 ---
 
-## PR 8 — Konfigurasi Android (berdiri sendiri)
+## PR 8 — Konfigurasi Android (berdiri sendiri) · [#23](https://github.com/dekadii01/kresna-kelompok/pull/23)
 
 **Judul:** `fix(android): izin INTERNET dan queries url_launcher`
 
