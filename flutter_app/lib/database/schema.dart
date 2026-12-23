@@ -51,6 +51,31 @@ class SchemaPlan {
   }
 }
 
+/// Tabel yang benar-benar ada pada koneksi aktif.
+///
+/// Diisi `AppDatabase.open` dari `sqlite_master`. Query bersama yang
+/// membaca tabel domain anggota lain (mis. `pengajuan` B1, `ulasan` A5)
+/// memakai [has] agar tetap benar ketika domain itu belum diintegrasikan:
+/// tabel yang belum ada diperlakukan sebagai tabel kosong, bukan error.
+/// Setelah part domain didaftarkan, query lengkap otomatis dipakai.
+class DbTables {
+  DbTables._();
+
+  /// `null` = belum dideteksi; dianggap lengkap (semua tabel ada).
+  static Set<String>? _present;
+
+  static bool has(String table) => _present?.contains(table) ?? true;
+
+  static Future<void> detect(DatabaseExecutor db) async {
+    final rows = await db.rawQuery(
+      "SELECT name FROM sqlite_master WHERE type = 'table'",
+    );
+    _present = {for (final r in rows) r['name'] as String};
+  }
+
+  static void reset() => _present = null;
+}
+
 class AppSchema {
   AppSchema._();
 

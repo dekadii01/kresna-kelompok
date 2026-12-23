@@ -8,6 +8,7 @@ import '../utils/clock.dart';
 import 'app_exception.dart';
 import 'schema.dart';
 import 'seed_data.dart';
+import 'kos_dao.dart';
 import 'user_dao.dart';
 
 /// Pembuka database SQLite tunggal dan registry DAO bersama (R1).
@@ -23,7 +24,9 @@ import 'user_dao.dart';
 /// DAO domain lain didaftarkan sebagai field di sini saat PR-nya masuk main.
 /// Diadaptasi dari `referensi/koswata/flutter_app/lib/database/db_helper.dart`.
 class AppDatabase {
-  AppDatabase._(this.db) : users = UserDao(db, today: Clock.today);
+  AppDatabase._(this.db)
+    : users = UserDao(db, today: Clock.today),
+      kos = KosDao(db);
 
   static const fileName = 'koswata.db';
 
@@ -40,6 +43,9 @@ class AppDatabase {
 
   /// Auth/sesi A1 pada koneksi yang sama.
   final UserDao users;
+
+  /// Kos publik dan milik pemilik (R2).
+  final KosDao kos;
 
   /// Membuka (dan bila baru: membuat schema + seed) database.
   ///
@@ -84,6 +90,7 @@ class AppDatabase {
         ),
       ),
     );
+    await DbTables.detect(database);
     return _instance = AppDatabase._(database);
   }
 
@@ -91,6 +98,7 @@ class AppDatabase {
   static Future<void> close() async {
     final value = _instance;
     _instance = null;
+    DbTables.reset();
     await value?.db.close();
   }
 }

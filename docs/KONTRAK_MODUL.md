@@ -154,3 +154,17 @@ Branch `codex/rezya/r5-ketersediaan` (berantai R1). Rincian di [HANDOFF_R5.md](H
 | `countRooms(db, {ownerId, kosIds}) → RoomCounts` | B8 dashboard, R6 statistik | Terisi > direservasi > kosong; pemanggil memeriksa aktor. |
 | `holds(db, kamarId) → List<RoomHold>`, `KetersediaanKamar`, `describeHolds` | R3 detail kamar, A4 bila perlu | Penjelasan jadwal; selesai eksklusif tampil sebagai tanggal check-out. |
 | `AvailabilitySchema.statements` | R1 | Trigger pada `pengajuan`; didaftarkan setelah `PengajuanSchema` B1. |
+
+## R2 — Kos publik dan milik pemilik (23 Desember 2026)
+
+Branch `codex/rezya/r2-kelola-kos` (berantai R5). Rincian di [HANDOFF_R2.md](HANDOFF_R2.md).
+
+| API | Pemakai | Catatan |
+| --- | --- | --- |
+| `KosDao.searchable({start, end})`, `listListings`, `publicDetail(kosId, {start, end})` → `KosListing` | A3 (lewat `KosSearchRepository`), A4 detail, B1 form | Publik = pemilik aktif + disetujui. `emptyRooms` = kamar tersedia (R5). Detail kos pemilik belum disetujui → `AccessDenied`, hilang → `NotFound`. |
+| `KosSearchRepository(() => AppDatabase.instance.kos)` | `main()` / A3 | Memetakan ke `SearchListing/SearchKos/SearchRoom` sesuai HANDOFF_A3. |
+| `KosDao.listOwned/getOwned/roomsOwned/create/update/delete/photoUsage`, `KosInput` | UI pemilik R2, R3, B8 | Semua memanggil `requireActor(pemilik)` + scope `owner_id`. |
+| `KosDao.ownedIn(txn, ownerId, kosId)` | R3 KamarDao, R4 PenghuniDao | Cek kepemilikan di dalam transaksi pemanggil. |
+| `KosDao.deleteGuarded(txn, kos)` | R6 hapus kos admin | Tolak bila berkamar; hapus favorit/ulasan bila tabelnya ada. |
+| `DbTables.has(table)` | Query bersama lintas domain | Tabel domain yang belum diintegrasikan diperlakukan kosong. |
+| `PhotoStorage.save/deleteIfOwned` | R2, A4 | File identik dengan branch A4. |

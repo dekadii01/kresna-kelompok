@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../utils/clock.dart';
 import 'app_exception.dart';
+import 'schema.dart';
 
 /// Mesin ketersediaan kamar per periode (R5) — satu-satunya aturan irisan
 /// yang dipakai pencarian (A3/R2), pengajuan/keputusan/check-in (B1/B2),
@@ -20,32 +21,44 @@ import 'app_exception.dart';
 ///   `checkoutIn` R4, dan check-in hari ini tetap menunggu kamar kosong.
 ///
 /// Tabel yang dibaca: `kamar`, `penghuni` (R1), `pengajuan` (B1) dan
-/// `sewa_lanjutan` (B6/B7). Hanya valid setelah schema domain tersebut
-/// terdaftar di `AppSchema.current`.
+/// `sewa_lanjutan` (B6/B7). Selama tabel B1/B6 belum diintegrasikan
+/// ([DbTables.has] false), tabel itu diperlakukan kosong: tidak ada
+/// reservasi dan tidak ada rencana keluar. Jumlah placeholder tetap sama
+/// sehingga [args] tidak berubah.
 class Availability {
   Availability._();
 
   static const _blockedMessage =
       'Kamar tidak tersedia selama periode ini. Pilih tanggal atau kamar lain.';
 
+  static bool get _hasReservations => DbTables.has('pengajuan');
+  static bool get _hasExitPlans => DbTables.has('sewa_lanjutan');
+
+  /// Mengonsumsi tiga placeholder tanpa memengaruhi hasil (selalu true).
+  static const _ignore3 = 'COALESCE(?, ?, ?, 1) IS NOT NULL';
+
   /// Hunian aktif pada kamar `km` yang tidak dilepas oleh rencana keluar
   /// disetujui. Placeholder: exceptResident, start, start, today.
-  static const _residentBlocks = '''
+  static String get _residentBlocks =>
+      '''
 EXISTS (SELECT 1 FROM penghuni ph WHERE ph.kamar_id = km.id
   AND ph.id <> ? AND ph.tanggal_keluar IS NULL
-  AND NOT EXISTS (SELECT 1 FROM sewa_lanjutan sl WHERE sl.penghuni_id = ph.id
+  AND ${_hasExitPlans ? '''NOT EXISTS (SELECT 1 FROM sewa_lanjutan sl WHERE sl.penghuni_id = ph.id
     AND sl.jenis = 'keluar' AND sl.status = 'disetujui'
-    AND sl.mulai <= ? AND ? > ?))''';
+    AND sl.mulai <= ? AND ? > ?)''' : _ignore3})''';
 
   /// Reservasi lain yang beririsan. Placeholder: exceptRequest, end, start.
-  static const _reservationBlocks = '''
+  static String get _reservationBlocks => _hasReservations
+      ? '''
 EXISTS (SELECT 1 FROM pengajuan pj WHERE pj.kamar_id = km.id
   AND pj.id <> ? AND pj.status = 'diterima' AND pj.penghuni_id IS NULL
-  AND pj.rencana_masuk < ? AND COALESCE(pj.akhir_sewa, '9999-12-31') > ?)''';
+  AND pj.rencana_masuk < ? AND COALESCE(pj.akhir_sewa, '9999-12-31') > ?)'''
+      : '(0 AND $_ignore3)';
 
   /// Fragment SQL untuk alias `km` (tabel `kamar`): true bila kamar bebas
   /// pada periode. Pasangkan selalu dengan [args] dengan urutan yang sama.
-  static const predicate = 'NOT $_residentBlocks AND NOT $_reservationBlocks';
+  static String get predicate =>
+      'NOT $_residentBlocks AND NOT $_reservationBlocks';
 
   /// Argumen [predicate]. [today] hanya diganti pada pengujian.
   static List<Object?> args(
@@ -156,16 +169,17 @@ EXISTS (SELECT 1 FROM pengajuan pj WHERE pj.kamar_id = km.id
       'AND ph.tanggal_keluar IS NULL)';
 
   /// Kamar `km` memiliki reservasi terbuka (kapan pun).
-  static const sqlReserved =
-      "EXISTS (SELECT 1 FROM pengajuan pj WHERE pj.kamar_id = km.id "
-      "AND pj.status = 'diterima' AND pj.penghuni_id IS NULL)";
+  static String get sqlReserved => _hasReservations
+      ? "EXISTS (SELECT 1 FROM pengajuan pj WHERE pj.kamar_id = km.id "
+            "AND pj.status = 'diterima' AND pj.penghuni_id IS NULL)"
+      : '0';
 
   /// Kamar `km` kosong dan tidak direservasi (status "Kosong").
-  static const sqlRoomIsEmpty = '$sqlVacantNow AND NOT $sqlReserved';
+  static String get sqlRoomIsEmpty => '$sqlVacantNow AND NOT $sqlReserved';
 
   /// Kolom status terhitung untuk `Kamar.fromMap` (alias `km`). Status kamar
   /// tidak disimpan di tabel sehingga tidak ada sumber kedua yang berbeda.
-  static const statusColumns =
+  static String get statusColumns =>
       '''
 (SELECT ph.id FROM penghuni ph WHERE ph.kamar_id = km.id
   AND ph.tanggal_keluar IS NULL) AS active_penghuni_id,
@@ -202,6 +216,7 @@ $sqlReserved AS reserved,
     int roomId, {
     int exceptRequest = -1,
   }) async {
+    if (!_hasReservations) return;
     final rows = await txn.query(
       'pengajuan',
       columns: ['id'],
@@ -263,19 +278,21 @@ FROM kamar km${where.isEmpty ? '' : ' WHERE ${where.join(' AND ')}'}''',
     final residents = await db.rawQuery(
       '''
 SELECT ph.id, ph.nama, ph.tanggal_masuk, ph.akhir_sewa,
-  (SELECT sl.mulai FROM sewa_lanjutan sl WHERE sl.penghuni_id = ph.id
+  ${_hasExitPlans ? '''(SELECT sl.mulai FROM sewa_lanjutan sl WHERE sl.penghuni_id = ph.id
     AND sl.jenis = 'keluar' AND sl.status = 'disetujui'
-    ORDER BY sl.id DESC LIMIT 1) AS rencana_keluar
+    ORDER BY sl.id DESC LIMIT 1)''' : 'NULL'} AS rencana_keluar
 FROM penghuni ph WHERE ph.kamar_id = ? AND ph.tanggal_keluar IS NULL''',
       [roomId],
     );
-    final reservations = await db.rawQuery(
-      '''
+    final reservations = !_hasReservations
+        ? const <Map<String, Object?>>[]
+        : await db.rawQuery(
+            '''
 SELECT pj.id, pj.nama, pj.rencana_masuk, pj.akhir_sewa FROM pengajuan pj
 WHERE pj.kamar_id = ? AND pj.status = 'diterima' AND pj.penghuni_id IS NULL
 ORDER BY pj.rencana_masuk, pj.id''',
-      [roomId],
-    );
+            [roomId],
+          );
     return [
       for (final r in residents)
         RoomHold.resident(

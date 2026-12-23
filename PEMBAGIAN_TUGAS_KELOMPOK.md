@@ -262,7 +262,8 @@ Isi satu baris per paket saat pekerjaan berjalan. Tautkan bukti GitHub yang nyat
 | Rezya | R7 | — | `codex/rezya/r7-validasi-waktu` | Commit R7 pada branch tersebut | Analyze bersih, 75 tes lulus; HANDOFF_R7.md | Siap review Saya |
 | Rezya | R1 | — | `codex/rezya/r1-database-seed` (berantai R7) | Commit R1 pada branch tersebut | Analyze bersih, 93 tes lulus, APK debug, review emulator; HANDOFF_R1.md | Berjalan — menunggu merge R7 dan schema domain |
 | Rezya | R5 | — | `codex/rezya/r5-ketersediaan` (berantai R1) | Commit R5 pada branch tersebut | Analyze bersih, 111 tes lulus; HANDOFF_R5.md | Berjalan — menunggu B1/B6 dan R2/R3 |
-| Rezya | R2–R4, R6 | — | — | — | — | Belum dimulai |
+| Rezya | R2 | — | `codex/rezya/r2-kelola-kos` (berantai R5) | Commit R2 pada branch tersebut | Analyze bersih, 122 tes, APK debug, review emulator; HANDOFF_R2.md | Berjalan — menunggu R3/A4/R6 |
+| Rezya | R3, R4, R6 | — | — | — | — | Belum dimulai |
 | Bima | B1–B8; isi satu baris per paket | — | — | — | — | Belum dimulai |
 
 Saat menyiapkan presentasi, setiap anggota mendemokan dan menjelaskan fitur miliknya, menunjukkan commit/PR, serta menjelaskan aturan database dan pengujiannya. Dokumentasi akhir memuat kontribusi ketiganya beserta pekerjaan integrasi yang benar-benar dilakukan.

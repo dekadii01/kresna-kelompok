@@ -1,3 +1,5 @@
+import 'kamar.dart';
+
 /// Baris tabel `kos` (model dasar R1).
 ///
 /// Proyeksi gabungan untuk pencarian/pemilik/admin (`KosListing`,
@@ -78,4 +80,54 @@ class Kos {
     luasKamar: m['luas_kamar'] as int?,
     dibuatPada: m['dibuat_pada'] as String,
   );
+}
+
+/// Kos untuk publik/pencari (R2): kamar tersedia pada periode query dan
+/// rating terhitung. Dipetakan A3 ke `SearchListing` tanpa model kedua.
+class KosListing {
+  const KosListing({
+    required this.kos,
+    required this.ownerNama,
+    required this.emptyRooms,
+    required this.totalRooms,
+    required this.isPublic,
+    this.ratingAvg,
+    this.reviewCount = 0,
+  });
+
+  final Kos kos;
+  final String ownerNama;
+
+  /// Kamar tersedia (kosong sekarang, atau bebas pada periode bila diminta).
+  final List<Kamar> emptyRooms;
+  final int totalRooms;
+  final double? ratingAvg;
+  final int reviewCount;
+
+  /// Pemilik aktif dan terverifikasi.
+  final bool isPublic;
+
+  bool get hasEmptyRoom => emptyRooms.isNotEmpty;
+
+  /// Tampil di pencarian: pemilik aktif + terverifikasi + ada kamar tersedia.
+  bool get isSearchable => isPublic && hasEmptyRoom;
+
+  int? get minPrice => emptyRooms.isEmpty
+      ? null
+      : emptyRooms.map((r) => r.harga).reduce((a, b) => a < b ? a : b);
+}
+
+/// Kos milik pemilik dengan hitungan kamar tanpa duplikasi (R5).
+class OwnedKos {
+  const OwnedKos({
+    required this.kos,
+    required this.totalRooms,
+    required this.occupiedRooms,
+    this.reservedRooms = 0,
+  });
+  final Kos kos;
+  final int totalRooms;
+  final int occupiedRooms;
+  final int reservedRooms;
+  int get emptyRooms => totalRooms - occupiedRooms - reservedRooms;
 }

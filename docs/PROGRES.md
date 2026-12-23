@@ -15,7 +15,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | `codex/saya/a7-profil-navigasi` (berantai A1/A2, belum PR) | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
 | A8 | Saya | Admin kelola user | Belum dimulai | — | — |
 | R1 | Rezya | Database/schema/seed | Berjalan — menunggu merge R7 dan schema domain B1–B7/A5/A6 | `codex/rezya/r1-database-seed` (berantai R7, belum PR) | 23 Desember 2026: AppDatabase, schema inti, seed sekali, requireActor, model dasar; analyze bersih, 93 tes lulus, APK debug berhasil; lihat HANDOFF_R1.md. |
-| R2 | Rezya | Kelola kos | Belum dimulai | — | — |
+| R2 | Rezya | Kelola kos | Berjalan — menunggu R3 (tab Kamar), A4 (detail/MapPin), R6 (admin) | `codex/rezya/r2-kelola-kos` (berantai R5 ← R1 ← R7, belum PR) | 23 Desember 2026: KosDao, adapter pencarian A3, Daftar/Form/Ringkasan/Hapus Kos; analyze bersih, 122 tes lulus; APK + review emulator; lihat HANDOFF_R2.md. |
 | R3 | Rezya | Kamar dan biaya | Belum dimulai | — | — |
 | R4 | Rezya | Penghuni dan checkout aktual | Belum dimulai | — | — |
 | R5 | Rezya | Ketersediaan periode | Berjalan — menunggu B1/B6 masuk main, R2/R3 memasang | `codex/rezya/r5-ketersediaan` (berantai R1 ← R7, belum PR) | 23 Desember 2026: Availability, trigger, status/hitungan, penjelasan jadwal; analyze bersih, 111 tes lulus (18 R5); lihat HANDOFF_R5.md. |
@@ -251,3 +251,49 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   `statusColumns` + `KetersediaanKamar`, B8 memakai `countRooms`.
 - Tidak ada perubahan Android/dependensi/jalur runtime; APK dan review emulator tidak
   diulang untuk paket ini.
+
+### 23 Desember 2026 — Rezya / R2 (pengelolaan kos)
+
+- Branch `codex/rezya/r2-kelola-kos` **berantai R5 ← R1 ← R7** (`20c86a5`), belum di main.
+- `database/kos_dao.dart`: `KosInput` (validasi R7 diulang di DAO, normalisasi WA),
+  `KosDao.listListings/searchable/publicDetail` (kos publik = pemilik aktif +
+  disetujui; kamar tersedia sekarang atau per periode lewat R5), `listOwned`
+  (hitungan terisi/direservasi/kosong tanpa duplikasi), `getOwned/ownedIn`
+  (scope pemilik, akses ID langsung ditolak), `roomsOwned`, `create/update`
+  (foto lama dikembalikan untuk dibersihkan), `delete` + `deleteGuarded` (ditolak
+  bila masih berkamar; favorit/ulasan ikut dihapus bila tabelnya ada), `photoUsage`.
+  Registry `AppDatabase.instance.kos`.
+- `database/kos_search_repository.dart`: adapter produksi `SearchRepository` A3 →
+  `KosDao.searchable`, dipasang di `main()`. **Beranda/Cari pencari kini memuat kos
+  dari SQLite** (sebelumnya error/retry).
+- `DbTables` (R1, `schema.dart`): daftar tabel nyata dari `sqlite_master` saat open.
+  Query R2/R5 memperlakukan tabel domain yang belum diintegrasikan (`pengajuan`,
+  `sewa_lanjutan`, `ulasan`, `favorit`) sebagai tabel kosong, bukan error; setelah
+  schema domain didaftarkan, query lengkap otomatis aktif (diuji dua mode).
+- UI `pages/pemilik/`: `KosListPage` (statistik, cari, urut, kartu, ringkasan kamar,
+  hapus berkonfirmasi), `KosFormPage` (foto galeri/kamera → `PhotoStorage`, tipe,
+  WA, deskripsi, luas, wilayah Bali, alamat, `KosMapPicker` + koordinat manual,
+  validasi inline, cegah simpan ganda), `KosMapPicker`. `utils/photo_storage.dart`
+  **byte-identik** dengan versi A4 (merge add/add bersih, satu file).
+- **Sementara:** tab Kamar pemilik memuat Daftar Kos sampai halaman Kamar R3 dibuat
+  (referensi: Daftar Kos dibuka dari Dashboard B8/halaman Kamar). Tombol "Lihat
+  kamar" referensi diganti "Ringkasan" sampai R3. Pin peta digambar lokal sampai
+  `MapPin` A4 masuk main. Operasi admin kos = R6.
+- Validasi: `flutter analyze --no-pub --fatal-infos` **No issues found**;
+  `flutter test --no-pub` **122 tes lulus** (111 + 11 R2: pencarian publik/urutan
+  harga, periode/validasi, detail publik & pemilik pending/nonaktif, daftar milik
+  sendiri + isolasi/role/nonaktif, create validasi/normalisasi/WITA/persisten,
+  update + foto lama, delete guard/milik orang lain/sukses, adapter A3, schema
+  lengkap dengan reservasi; widget: Daftar Kos pemilik + cari + form validasi,
+  Beranda pencari dari SQLite).
+- `flutter build apk --debug --no-pub` berhasil. Review emulator Pixel_9_Pro
+  (Android 17), screenshot [docs/bukti/r2](bukti/r2/): Beranda pencari menampilkan
+  4 kos seed (Kos Lumbung, 2 kamar kosong, Rp 900.000); Daftar Kos Rani 3 kos/9
+  kamar/4 kosong; ringkasan + konfirmasi lalu hapus Kos Bukit Asri; Kos Teduh tombol
+  hapus nonaktif "masih memiliki 5 kamar"; form tambah kos dengan peta OSM monokrom
+  dan pin mengikuti koordinat manual; kos baru tersimpan dan tetap ada setelah
+  restart. Salinan DB perangkat: WA `0812 9988 7766` → `081299887766`, tanggal
+  2026-12-23, pemilik Rani. Pilih/ambil foto belum diuji di emulator (galeri kosong).
+- Temuan lintas modul: `AndroidManifest.xml` utama belum memiliki izin INTERNET
+  (hanya debug), sehingga peta OSM tidak termuat di build release. Perlu keputusan
+  pemilik konfigurasi Android/A4; tidak diubah oleh R2.
