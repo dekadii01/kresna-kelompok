@@ -7,15 +7,17 @@ import 'app/feature_pages.dart';
 import 'app/search_services.dart';
 import 'app/root_gate.dart';
 import 'app/theme.dart';
+import 'database/app_database.dart';
 import 'models/auth.dart';
 import 'pages/auth/splash_page.dart';
 import 'utils/clock.dart';
 import 'widgets/sheet.dart';
 
-/// Kalender produksi R7 (Clock WITA) dipasang satu kali untuk pencarian.
+/// Produksi: database bersama R1 untuk auth/sesi dan kalender WITA R7.
 void main() => runApp(
-  const KoswataBootstrapApp(
-    searchServices: SearchServices(calendar: WitaCalendar()),
+  KoswataBootstrapApp(
+    openAuth: () async => (await AppDatabase.open()).users,
+    searchServices: const SearchServices(calendar: WitaCalendar()),
   ),
 );
 

@@ -14,7 +14,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | A6 | Saya | Barang penghuni | Belum dimulai | — | — |
 | A7 | Saya | Profil dan navigasi | Berjalan — menunggu R1 dan integrasi halaman/data | `codex/saya/a7-profil-navigasi` (berantai A1/A2, belum PR) | Shell/profil tersedia; analyze bersih, 41 tes target lulus, APK debug berhasil; lihat HANDOFF_A7.md. |
 | A8 | Saya | Admin kelola user | Belum dimulai | — | — |
-| R1 | Rezya | Database/schema/seed | Belum dimulai | — | — |
+| R1 | Rezya | Database/schema/seed | Berjalan — menunggu merge R7 dan schema domain B1–B7/A5/A6 | `codex/rezya/r1-database-seed` (berantai R7, belum PR) | 23 Desember 2026: AppDatabase, schema inti, seed sekali, requireActor, model dasar; analyze bersih, 93 tes lulus; lihat HANDOFF_R1.md. |
 | R2 | Rezya | Kelola kos | Belum dimulai | — | — |
 | R3 | Rezya | Kamar dan biaya | Belum dimulai | — | — |
 | R4 | Rezya | Penghuni dan checkout aktual | Belum dimulai | — | — |
@@ -157,3 +157,41 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   untuk paket utilitas ini. Setelah B1 masuk main, `WitaCalendar` ditambah
   `implements KalenderSewa` (satu baris) — belum dilakukan karena B1 belum di main.
 - Reviewer: Saya (rotasi Rezya → Saya). R1 dilanjutkan di branch berantai R7.
+
+### 23 Desember 2026 — Rezya / R1 (database, schema inti, seed)
+
+- Branch `codex/rezya/r1-database-seed` **berantai dari R7** (`34f5e98`), belum di main.
+  Urutan review/integrasi: R7 → R1. Identitas commit `Zyaasat` (akun Rezya).
+- `database/app_database.dart`: `AppDatabase.open/instance/isOpen/close`, satu file
+  `koswata.db`, `PRAGMA foreign_keys = ON`, open bersamaan berbagi satu proses, gagal
+  open dapat diulang (Splash A1 retry), downgrade ditolak tanpa menghapus data,
+  registry `users` = `UserDao(db, today: Clock.today)`, serta `requireActor(executor,
+  actorId, {roles})` yang bekerja di dalam transaksi.
+- `database/schema.dart`: `SchemaPart(name, statements, since)` + `SchemaPlan(version,
+  parts)`; onCreate menjalankan semua part lalu seed, onUpgrade hanya part `since >
+  oldVersion`. `AppSchema.current` v1 = users (A1) + `CoreSchema` (R1).
+- `database/core_schema.dart`: `kos`, `kamar` (harga/deposit/listrik/air), `penghuni`
+  (akhir_sewa, kontrak_mulai, tagihan_mulai, harga_sewa, kolom deposit B5) setara v5,
+  CHECK wilayah/jenis/titik Bali/WA/tanggal/nominal, UNIQUE nomor kamar per kos tanpa
+  beda kapital, satu hunian aktif per kamar/akun, FK RESTRICT/SET NULL, index.
+- `database/seed_data.dart`: seed sekali di onCreate (13 akun, 6 kos, 21 kamar, 12
+  hunian: 10 aktif + 2 riwayat), tanggal relatif WITA, password hash+salt,
+  `SeedRefs` untuk seed domain berikutnya. Data pembayaran/barang/ulasan/favorit/
+  pengajuan referensi menyusul bersama tabel domainnya.
+- `models/kos.dart`, `kamar.dart`, `biaya_sewa.dart`, `penghuni.dart`: model dasar
+  (fromMap). KosListing/OwnedKos/AdminKos/Tenancy tetap R2/R4/R6.
+- `main()` kini membuka AppDatabase untuk auth/sesi: splash → login nyata dengan akun
+  demo. Tab bisnis lain tetap menampilkan slot belum tersedia/error-retry sampai paketnya.
+- Validasi: `flutter analyze --no-pub --fatal-infos` **No issues found**;
+  `flutter test --no-pub` **93 tes lulus** (75 sebelumnya + 18 R1: schema/FK/versi,
+  open bersamaan, retry, upgrade tanpa seed ulang, downgrade ditolak, seed sekali
+  setelah restart dan penghapusan, konsistensi seed, login demo/nonaktif, register
+  tanggal WITA persisten, requireActor role/nonaktif/transaksi, nomor kamar unik,
+  hunian ganda, guard hapus kos/kamar/pemilik, FK, CHECK, deposit, users).
+- `flutter build apk --debug` **belum berhasil di mesin ini**: JDK gagal membuat pipe
+  loopback (diatasi sementara dengan `jdk.net.unixdomain.tmpdir`), lalu Gradle tidak
+  dapat menghapus `build/` yang terkunci (repo berada di folder OneDrive). R1 tidak
+  mengubah Android/dependensi. Tidak ada perangkat/emulator Android; review HP belum.
+- Dependensi terbuka: schema B1 pengajuan, B4 tagihan, B3 pembayaran, B6/B7 sewa
+  lanjutan, A5 favorit/ulasan, A6 barang didaftarkan ke `AppSchema.current` saat PR
+  masing-masing masuk main (versi naik + `since`). Trigger irisan reservasi = R5.

@@ -54,3 +54,13 @@ Beranda/Cari mengikuti UI referensi dan terpasang pada shell A7 di branch
 urutan dan periode tersedia dengan kontrak data. Baca [handoff A3](../docs/HANDOFF_A3.md).
 Produksi tetap menunggu adapter KosDao/Clock Rezya serta detail/favorit A4/A5.
 Tidak ada database pencarian atau seed kedua; fixture uji tidak ikut runtime.
+
+## R7/R1 — Waktu, validator dan database bersama
+
+Branch Rezya `codex/rezya/r7-validasi-waktu` (Clock WITA, validator, exception) dan
+`codex/rezya/r1-database-seed` (berantai R7). Dengan R1, `flutter run` membuka SQLite
+`koswata.db`, membuat schema dan seed demo **sekali**, lalu splash menuju login nyata.
+Akun demo (password `temukos123`): `admin@temukos.id`, `rani@temukos.id`,
+`kadek@temukos.id` (pending), `alya@temukos.id` (penghuni), `yoga@temukos.id`
+(nonaktif). Daftar lengkap dan kontrak ada di [HANDOFF_R1](../docs/HANDOFF_R1.md)
+dan [HANDOFF_R7](../docs/HANDOFF_R7.md).

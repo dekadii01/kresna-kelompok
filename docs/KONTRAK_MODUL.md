@@ -126,3 +126,16 @@ Branch `codex/rezya/r7-validasi-waktu` (base main). Rincian di [HANDOFF_R7.md](H
 | `WitaCalendar` (`today/addDays/addMonths/isDate`) | `lib/utils/clock.dart` | Adapter produksi tunggal kontrak kalender. Kini `implements SearchCalendar`; ditambah `KalenderSewa` saat B1 masuk main. |
 | `Ref.*`, `V.*` | `lib/utils/validators.dart` | Mengembalikan pesan Indonesia atau null; DAO memanggil ulang validator yang sama. `V.startDate` dan `V.months` memakai pesan yang sama dengan filter A3. |
 | `DataException`, `AccessDenied`, `SessionInvalid`, `NotFound`, `friendlyDbError`, `errorMessage` | `lib/database/app_exception.dart` | DAO melempar DataException; UI menampilkan `errorMessage(e)`. Error SQL mentah tidak ditampilkan. |
+
+## R1 — Database bersama (23 Desember 2026)
+
+Branch `codex/rezya/r1-database-seed` (berantai R7). Rincian di [HANDOFF_R1.md](HANDOFF_R1.md).
+
+| API | Lokasi | Catatan pemakai |
+| --- | --- | --- |
+| `AppDatabase.open({factory, path, seed, schema})`, `instance`, `isOpen`, `close`, `db`, `users` | `lib/database/app_database.dart` | Satu koneksi untuk semua DAO. DAO domain baru ditambahkan sebagai field registry saat PR-nya masuk main. Tes memakai `databaseFactoryFfi` + path sementara. |
+| `requireActor(DatabaseExecutor, actorId, {roles})` | `lib/database/app_database.dart` | Panggil dengan `db` atau `txn` yang sama; melempar `SessionInvalid`/`AccessDenied` R7. Kepemilikan tetap diperiksa DAO. |
+| `SchemaPart(name, statements, since)`, `SchemaPlan`, `AppSchema.current` | `lib/database/schema.dart` | Pemilik domain menulis `XxxSchema.statements`; R1 mendaftarkan sesuai urutan FK. Setelah ada data perangkat: naikkan versi dan beri `since` baru. |
+| `CoreSchema` (`kos`, `kamar`, `penghuni`) | `lib/database/core_schema.dart` | `penghuni` sudah memuat `akhir_sewa`, `kontrak_mulai`, `tagihan_mulai`, `harga_sewa` dan kolom `DepositSchema.columns` (permintaan B2/B5). |
+| `SeedData.run(executor) → SeedRefs`, `SeedData.demoPassword` | `lib/database/seed_data.dart` | Seed hanya di onCreate. Seed domain lain memakai `SeedRefs` (email/nama kos/nomor kamar/nama penghuni). |
+| `Kos`, `Kamar`, `BiayaSewa`, `Penghuni` | `lib/models/` | Model dasar; proyeksi gabungan R2–R6 dibangun di atasnya. |
