@@ -42,6 +42,11 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   `flutter build apk --release --no-pub` berhasil (52,7 MB) dan `aapt dump permissions`
   menampilkan `uses-permission: android.permission.INTERNET`. Tidak ada perubahan Dart;
   data bisnis tetap SQLite lokal. Peta baru terlihat setelah R2/A4 masuk main.
+  Ditambah `<queries>` intent `android.intent.action.VIEW` skema `https` untuk
+  `url_launcher` (package visibility Android 11+): tombol WhatsApp `https://wa.me/...`
+  dan Maps `https://www.google.com/maps/...` pada detail A4. Diverifikasi lewat
+  `aapt dump xmltree` APK release (queries memuat PROCESS_TEXT dan VIEW https).
+  Uji tombol di perangkat menunggu A4 masuk main.
 
 
 ### 14 Desember 2026 — Saya / A2
