@@ -5,6 +5,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../models/user.dart';
 import '../utils/clock.dart';
+import 'admin_dao.dart';
 import 'app_exception.dart';
 import 'schema.dart';
 import 'seed_data.dart';
@@ -30,7 +31,8 @@ class AppDatabase {
     : users = UserDao(db, today: Clock.today),
       kos = KosDao(db),
       kamar = KamarDao(db),
-      penghuni = PenghuniDao(db);
+      penghuni = PenghuniDao(db),
+      admin = AdminDao(db);
 
   static const fileName = 'koswata.db';
 
@@ -56,6 +58,9 @@ class AppDatabase {
 
   /// Penghuni, penautan akun dan check-out aktual (R4).
   final PenghuniDao penghuni;
+
+  /// Statistik, verifikasi pemilik dan kelola kos Super Admin (R6).
+  final AdminDao admin;
 
   /// Membuka (dan bila baru: membuat schema + seed) database.
   ///

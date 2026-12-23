@@ -195,3 +195,15 @@ Branch `codex/rezya/r4-penghuni` (berantai R3). Rincian di [HANDOFF_R4.md](HANDO
 | `PenghuniDao.listForOwner/getOwned/forKos`, `PenghuniDao.ownedIn(txn, ownerId, id)` | UI R4, B3 form pembayaran, B5 deposit | Scope pemilik; `Penghuni.harga` = harga berlaku. |
 | `PenghuniDao.create/update/delete`, `PenghuniInput`, `linkableSeekers` | UI R4 | Hunian manual = bulanan (tanpa `akhir_sewa`). Check-in reservasi tetap B2. |
 | `Penghuni.hasHistory/historyParts/hasFixedContract`, `TenancyDetail` | Semua | Model di `lib/models/penghuni.dart`. |
+
+## R6 — Admin: statistik, verifikasi, kelola kos (23 Desember 2026)
+
+Branch `codex/rezya/r6-admin` (berantai R4). Rincian di [HANDOFF_R6.md](HANDOFF_R6.md).
+
+| API | Pemakai | Catatan |
+| --- | --- | --- |
+| `AdminDao.stats(actorId) → AdminStats` | Dashboard admin | `requireActor(admin)`. |
+| `AdminDao.owners(actorId) → List<UserSummary>`, `decideOwner(actorId, ownerId, {approve, note})` | Verifikasi | Hanya status pending; tidak mengubah `status_aktif`. Persetujuan langsung memengaruhi `KosDao.searchable/publicDetail`. |
+| `AdminDao.listKos(actorId) → List<AdminKos>`, `deleteKos(actorId, kosId)` | Kelola Kos | Status tampil = pemilik aktif + disetujui + ada kamar kosong. Hapus memakai guard kamar R2. |
+| `KelolaKosPage({moderateReviews})`, `typedef ReviewModeration(BuildContext, AdminKos)` | A5 | A5 memasok sheet/operasi moderasi ulasan; R6 hanya memasang titik masuknya. |
+| `AdminStats`, `AdminKos` | Admin | `lib/models/admin.dart`. |

@@ -19,7 +19,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | R3 | Rezya | Kamar dan biaya | Berjalan — menunggu B1/B2 memakai penawaran, B8 Dashboard, merge rantai | `codex/rezya/r3-kamar-biaya` (berantai R2 ← R5 ← R1 ← R7, belum PR) | 23 Desember 2026: KamarDao, Daftar/Form/Rincian Kamar, tab Kamar; analyze bersih, 132 tes lulus; APK + review emulator; lihat HANDOFF_R3.md. |
 | R4 | Rezya | Penghuni dan checkout aktual | Berjalan — menunggu B2/B4/B7 memakai checkoutIn/hook, B8/A6 memakai tenancyDetail | `codex/rezya/r4-penghuni` (berantai R3 ← R2 ← R5 ← R1 ← R7, belum PR) | 23 Desember 2026: PenghuniDao + checkoutIn bersama, Daftar/Form Penghuni, tab Penghuni; analyze bersih, 146 tes lulus; APK + review emulator; lihat HANDOFF_R4.md. |
 | R5 | Rezya | Ketersediaan periode | Berjalan — menunggu B1/B6 masuk main, R2/R3 memasang | `codex/rezya/r5-ketersediaan` (berantai R1 ← R7, belum PR) | 23 Desember 2026: Availability, trigger, status/hitungan, penjelasan jadwal; analyze bersih, 111 tes lulus (18 R5); lihat HANDOFF_R5.md. |
-| R6 | Rezya | Admin dashboard/verifikasi/kos | Belum dimulai | — | — |
+| R6 | Rezya | Admin dashboard/verifikasi/kos | Berjalan — menunggu A5 (moderasi ulasan), A8 (tab User), merge rantai | `codex/rezya/r6-admin` (berantai R4 ← R3 ← R2 ← R5 ← R1 ← R7, belum PR) | 23 Desember 2026: AdminDao, Dashboard/Verifikasi/Kelola Kos admin; analyze bersih, 153 tes lulus; APK + review emulator; lihat HANDOFF_R6.md. |
 | R7 | Rezya | Waktu/validator/exception bersama | Siap review | `codex/rezya/r7-validasi-waktu` (base main, belum PR) | 23 Desember 2026: Clock WITA, WitaCalendar, validator, exception; analyze bersih, 75 tes lulus (22 tes R7); lihat HANDOFF_R7.md. |
 | B1 | Bima | Pengajuan sewa dan reservasi | Belum dimulai | — | — |
 | B2 | Bima | Check-in/pembatalan/no-show | Belum dimulai | — | — |
@@ -380,3 +380,35 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   transaksinya; B2 check-in membuat baris penghuni berkontrak sendiri; B8/A6 memakai
   `activeTenancy/tenancyDetail`. Tombol "Lihat pengajuan sewa" dan "Perpanjangan &
   pengajuan keluar" referensi menunggu halaman B1/B6–B7.
+
+### 23 Desember 2026 — Rezya / R6 (admin: dashboard, verifikasi, kelola kos)
+
+- Branch `codex/rezya/r6-admin` **berantai R4 ← R3 ← R2 ← R5 ← R1 ← R7** (`c0ff3da`), belum di main.
+- `database/admin_dao.dart` (dipisah dari `UserDao` A1/A8 sesuai pembagian):
+  `AdminDao.stats` (akun per role, aktif, kos, pemilik disetujui/pending),
+  `owners` (pemilik + jumlah kos), `decideOwner` (hanya pending; setuju/tolak +
+  catatan ≤ 240, tanggal WITA, status aktif tidak berubah), `listKos` (pemilik,
+  kamar total/kosong R5, rating bila tabel ulasan ada, status tampil), `deleteKos`
+  (guard kamar `KosDao.deleteGuarded` R2). Registry `AppDatabase.instance.admin`.
+  Model `lib/models/admin.dart` (`AdminStats`, `AdminKos` + `visible/visibilityReason`).
+- UI `pages/admin/`: `AdminDashboardPage`, `VerifikasiPage` (ringkasan, cari, filter
+  Menunggu/Disetujui/Ditolak, detail, keputusan dengan sheet konfirmasi dan catatan,
+  cegah kirim ganda), `KelolaKosPage` (statistik, cari, filter wilayah, status tampil,
+  detail, hapus terjaga). Tab Dashboard/Verifikasi/Kos admin dipasang di `main()`;
+  tab User tetap A8.
+- Moderasi ulasan A5: `KelolaKosPage(moderateReviews: ...)` adalah titik pasang;
+  tombol "Kelola ulasan" hanya muncul bila A5 memasok komponennya (A5 belum di main).
+- Validasi: `flutter analyze --no-pub --fatal-infos` **No issues found**;
+  `flutter test --no-pub` **153 tes lulus** (146 + 7 R6: statistik dan guard aktor,
+  daftar pemilik, persetujuan membuat Kos Pesisir tampil di pencarian/detail publik
+  dan tidak bisa diulang, penolakan dengan catatan + validasi target/aktor + pemilik
+  ditolak tetap bisa login, status tampil per alasan termasuk pemilik nonaktif,
+  hapus kos admin terjaga; widget: dashboard → setujui Kadek → antrean kosong →
+  Kelola Kos menunjukkan "Tampil di pencarian", tanpa tombol moderasi saat A5 absen).
+- `flutter build apk --debug --no-pub` berhasil. Review emulator Pixel_9_Pro Android 17,
+  screenshot [docs/bukti/r6](bukti/r6/): dashboard admin (13 akun: 8/4/1, 6 kos, 2
+  terverifikasi, 1 menunggu); detail pengajuan Kadek → Setujui → antrean kosong;
+  Kelola Kos: Kos Pesisir "Tampil di pencarian"; akun pencari: "6 kos · 12 kamar
+  tersedia" termasuk Kos Pesisir (Rp 800.000).
+- Dependensi: A5 memasang moderasi ulasan via `moderateReviews`; A8 mengisi tab User;
+  statistik/verifikasi tidak menyentuh `user_dao.dart`.
