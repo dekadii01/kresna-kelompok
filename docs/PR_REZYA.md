@@ -1,11 +1,14 @@
-# Ringkasan PR — Paket Rezya (R1–R7)
+# Ringkasan PR — Paket Rezya (R1–R7) dan konfigurasi Android
 
 23 Desember 2026 · Rezya (GitHub `Zyaasat`) · Repository `dekadii01/kresna-kelompok`
 
-Ketujuh branch **berantai**. Buka PR dengan base sesuai tabel agar diff tiap PR hanya
-berisi paketnya sendiri, lalu review dan merge berurutan. Setelah satu PR masuk `main`,
-ubah base PR berikutnya ke `main` (GitHub menyesuaikan diff otomatis). Gunakan merge commit
-(bukan squash) agar author dan riwayat tetap utuh.
+Ketujuh branch paket (PR 1–7) **berantai**. Buka PR dengan base sesuai tabel agar diff tiap
+PR hanya berisi paketnya sendiri, lalu review dan merge berurutan. Setelah satu PR masuk
+`main`, ubah base PR berikutnya ke `main` (GitHub menyesuaikan diff otomatis). Gunakan merge
+commit (bukan squash) agar author dan riwayat tetap utuh.
+
+PR 8 (konfigurasi Android) **berdiri sendiri** dari `main` dan boleh di-merge kapan saja;
+sudah dicek tanpa konflik terhadap rantai R6 dan branch A4.
 
 | Urutan | Paket | Head → Base | Commit | Reviewer |
 | --- | --- | --- | --- | --- |
@@ -16,6 +19,7 @@ ubah base PR berikutnya ke `main` (GitHub menyesuaikan diff otomatis). Gunakan m
 | 5 | R3 Kamar dan biaya | `codex/rezya/r3-kamar-biaya` → `codex/rezya/r2-kelola-kos` | `26b2bd6` | Saya + Bima |
 | 6 | R4 Penghuni dan check-out | `codex/rezya/r4-penghuni` → `codex/rezya/r3-kamar-biaya` | `c0ff3da` | Saya + Bima |
 | 7 | R6 Admin | `codex/rezya/r6-admin` → `codex/rezya/r4-penghuni` | `53e54ac` | Saya |
+| 8 (bebas) | Izin INTERNET + queries url_launcher | `codex/rezya/izin-internet` → `main` | `86acd6c`, `1e104f6` | Saya |
 
 Cara uji umum (dari folder `flutter_app/`, Flutter 3.47.2):
 
@@ -232,9 +236,39 @@ Paket **R6** (Rezya), berantai dari R4. Tab Dashboard, Verifikasi dan Kos Super 
 
 ---
 
+## PR 8 — Konfigurasi Android (berdiri sendiri)
+
+**Judul:** `fix(android): izin INTERNET dan queries url_launcher`
+
+**Head → Base:** `codex/rezya/izin-internet` → `main`
+
+````markdown
+## Ringkasan
+Konfigurasi Android untuk fitur yang memakai jaringan dan aplikasi eksternal:
+- `android.permission.INTERNET` di manifest utama — tile peta OpenStreetMap (form kos R2, detail A4) dan foto fallback termuat di build release, bukan hanya debug/profile.
+- `<queries>` `ACTION_VIEW` skema `https` untuk `url_launcher` (package visibility Android 11+) — tombol WhatsApp `https://wa.me/...` dan Maps `https://www.google.com/maps/...` di detail kos A4.
+
+Tidak ada perubahan Dart; data bisnis tetap SQLite lokal.
+
+## Validasi
+- `flutter build apk --release --no-pub` berhasil (52,7 MB)
+- `aapt dump permissions` → `android.permission.INTERNET`
+- `aapt dump xmltree … AndroidManifest.xml` → queries memuat `PROCESS_TEXT` dan `VIEW` + `https`
+- Tidak konflik dengan rantai `codex/rezya/r*` maupun `codex/saya/a4-detail-peta-kontak`
+- Uji tombol WhatsApp/Maps di perangkat menunggu A4 masuk main
+
+## Catatan review
+- Build debug tidak membuktikan perubahan ini karena manifest debug sudah memiliki INTERNET; bukti memakai APK release.
+- Hanya skema `https` yang ditambahkan karena A4 menolak skema lain (`tel:`, `geo:` tidak dipakai).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+````
+
+---
+
 ## Setelah semua merge
 
 1. Integrasikan schema domain Bima/Saya ke `AppSchema.current` (urutan FK di `docs/HANDOFF_R1.md`) beserta trigger R5.
 2. B4 mendaftarkan hook tagihan ke `checkoutIn`; B1/B2/B6 memanggil `Availability.ensureIn` dan `KamarDao.offerIn`.
 3. A4 memasang `detailBuilder` dan `MapPin`; A5 memasang moderasi ulasan; A8 mengisi tab User.
-4. Putuskan izin INTERNET pada `AndroidManifest.xml` utama untuk peta di build release.
+4. Setelah PR 8 dan A4 masuk main, uji tombol WhatsApp/Maps dan peta di APK release pada perangkat.
