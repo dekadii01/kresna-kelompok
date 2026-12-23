@@ -10,6 +10,7 @@ import 'package:temu_kos/models/search.dart';
 import 'package:temu_kos/pages/pencari/beranda_page.dart';
 import 'package:temu_kos/pages/pencari/cari_kos_page.dart';
 import 'package:temu_kos/pages/pencari/card_deck.dart';
+import 'package:temu_kos/utils/clock.dart';
 import 'package:temu_kos/widgets/kos_cards.dart';
 
 import 'fixture.dart';
@@ -91,6 +92,8 @@ void main() {
   testWidgets('filter tanggal dan durasi diteruskan ke repository dan detail', (
     tester,
   ) async {
+    addTearDown(Clock.useSystemTime);
+    Clock.nowProvider = () => DateTime.utc(2026, 12, 14, 4);
     String? sentStart;
     int? sentMonths;
     await show(
@@ -116,7 +119,7 @@ void main() {
     await tap(tester, find.text('Pilih tanggal'));
     await tap(tester, find.text('Pilih'));
     await tap(tester, find.text('Tampilkan kos'));
-    final start = clock.addDays(clock.today(), 90);
+    final start = clock.today();
     expect(repo.calls.last, (start, clock.addMonths(start, 1)));
     await tap(tester, find.byType(KosCard).first);
     expect(find.text('Detail fixture'), findsOneWidget);

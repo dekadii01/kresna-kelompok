@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:temu_kos/app/app_state.dart';
 import 'package:temu_kos/models/user.dart';
+import 'package:temu_kos/utils/clock.dart';
 
 AppUser account({String role = Role.pencari, String status = 'aktif'}) =>
     AppUser(
@@ -88,6 +89,22 @@ void main() {
     await state.refreshSession();
     expect(state.signedIn, false);
     expect(gateway.stored, isNull);
+  });
+  test('refresh tanpa perubahan akun tidak memuat ulang halaman', () async {
+    addTearDown(Clock.useSystemTime);
+    Clock.nowProvider = () => DateTime.utc(2026, 12, 23, 4);
+    final gateway = FakeSessions();
+    final state = AppState(sessions: gateway);
+    addTearDown(state.dispose);
+    await state.signIn(account());
+    final version = state.version;
+
+    await state.refreshSession();
+    expect(state.version, version);
+
+    Clock.nowProvider = () => DateTime.utc(2026, 12, 24, 4);
+    await state.refreshSession();
+    expect(state.version, version + 1);
   });
   test('refresh terlambat tidak memulihkan user setelah logout', () async {
     final gateway = FakeSessions();

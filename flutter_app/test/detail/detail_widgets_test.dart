@@ -11,6 +11,7 @@ import 'package:temu_kos/models/detail.dart';
 import 'package:temu_kos/models/user.dart';
 import 'package:temu_kos/pages/pencari/detail_kos_page.dart';
 import 'package:temu_kos/pages/pencari/cari_kos_page.dart';
+import 'package:temu_kos/utils/clock.dart';
 import 'package:temu_kos/widgets/kos_cards.dart';
 import 'package:temu_kos/widgets/bottom_nav.dart';
 import 'package:temu_kos/widgets/common.dart';
@@ -105,6 +106,8 @@ void main() {
   testWidgets('pencarian A3 membuka detail A4 dengan periode yang sama', (
     tester,
   ) async {
+    addTearDown(Clock.useSystemTime);
+    Clock.nowProvider = () => DateTime.utc(2026, 12, 14, 4);
     final searchRepo = SearchFixture();
     await show(
       tester,
@@ -123,7 +126,7 @@ void main() {
     await tap(tester, find.text('Tampilkan kos'));
     await tap(tester, find.byType(KosCard).first);
     expect(find.byType(DetailKosPage), findsOneWidget);
-    final start = clock.addDays(clock.today(), 90);
+    final start = clock.today();
     expect(source.calls.last, (1, start, clock.addMonths(start, 1)));
     expect(find.text('Hubungi WhatsApp'), findsOneWidget);
   });

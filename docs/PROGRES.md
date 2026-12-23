@@ -841,3 +841,37 @@ Selesai hanya karena source telah dipush.
 - CI main lulus: format, analyze dan seluruh tes.
 - Belum: uji di HP fisik, peta dengan internet, serta pembayaran, perpanjangan dan check-out
   secara manual (baru lewat tes otomatis). Status menjadi Selesai setelah itu lulus.
+
+### 23 Desember 2026 — Saya / uji manual alur sewa di emulator
+
+- Emulator Android 15 (AVD Koskoo_API35) dengan internet, APK debug dengan kode yang sama dengan
+  main. Pencari Dimas dan pemilik Rani, Kos Lumbung kamar D1.
+- Peta: petak OpenStreetMap dan pin tampil; Buka di Google Maps membuka Google Maps; Buka
+  WhatsApp membuka tautan wa.me di Chrome (WhatsApp tidak terpasang, tidak ada pesan terkirim).
+- Pembayaran: nominal di atas tagihan ditolak; Rp 400.000 dari Rp 950.000 menjadi Dibayar
+  sebagian, sisa Rp 550.000; setelah dilunasi hilang dari Belum lunas dan pencari melihat Lunas.
+- Perpanjangan 1 bulan: akhir kontrak 23 Jan menjadi 23 Feb 2027, tagihan tambahan dibuat, tagihan
+  lama tetap Lunas. Selama satu pengajuan masih terbuka, pengajuan lain terkunci.
+- Keluar: setelah rencana disetujui kamar tetap terisi (6 aktif). Setelah check-out aktual kamar
+  kosong 3 menjadi 4 dan terisi 6 menjadi 5, tagihan mendatang yang belum dibayar batal, riwayat
+  lama tetap terbaca oleh Dimas.
+- Tidak ada crash atau galat aplikasi di log. Bukti: `docs/bukti/integrasi-b1-b8/uji-*.png`.
+- Catatan: setelah check-out, kartu pengajuan lama di Kos Saya masih bertuliskan "Sudah check-in".
+  Teksnya sama dengan referensi, jadi tidak diubah.
+- Belum dicoba manual: deposit bernominal, pembatalan reservasi, tidak datang, dan HP fisik.
+
+### 23 Desember 2026 — Saya / uji seluruh fitur dan perbaikan hasil uji
+
+- Emulator Android 15 (AVD Koskoo_API35), APK release. Semua paket A1–A8, R1–R7, dan B1–B8
+  dijalankan dari UI sambil direkam (video disimpan di luar repo).
+- Menutup butir yang sebelumnya belum dicoba: deposit Rp 500.000 diterima saat check-in dan
+  dikembalikan setelah check-out; pembatalan oleh pencari dan oleh pemilik dengan alasan;
+  tidak datang. Status dan alasan tampil di daftar pengajuan.
+- Perbaikan 1: kalender tanpa pilihan kini terbuka di hari ini (dibatasi rentang), bukan di
+  tanggal terakhir. Dua tes yang memakai perilaku lama disesuaikan dengan jam tes tetap.
+- Perbaikan 2: kembali dari Maps/WhatsApp tidak lagi memuat ulang halaman bila akun dan hari
+  tidak berubah, sehingga posisi gulir Detail Kos bertahan. Ada tes baru di `app_state_test.dart`.
+- Kedua perilaku lama itu juga ada di referensi; ini penyimpangan yang disengaja.
+- Belum dicoba: HP fisik dan mengambil foto dengan kamera (foto galeri berhasil).
+- Validasi: format dan analyze bersih, 409 tes lulus. Setelah APK rekaman dibuat, sumber tanggal
+  kalender diganti dari jam perangkat ke Clock WITA; bagian ini hanya diperiksa lewat tes.
