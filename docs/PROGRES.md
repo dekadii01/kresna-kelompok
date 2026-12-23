@@ -35,6 +35,13 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 - Belum ada PR fitur yang digabung setelah bootstrap.
 - Semua anggota memakai identitas sendiri dan branch paket sesuai AGENTS.
 - Simpan keputusan perubahan kontrak di KONTRAK_MODUL; catatan pengerjaan nyata dapat ditambahkan di bawah dengan tanggal, anggota, ID, hasil dan dependensi.
+- 23 Desember 2026 (Rezya, atas permintaan pengguna, branch `codex/rezya/izin-internet`
+  dari main): `android/app/src/main/AndroidManifest.xml` kini memiliki
+  `android.permission.INTERNET` agar tile peta OpenStreetMap (form kos R2, detail A4)
+  dan foto fallback termuat di build release, bukan hanya debug/profile. Bukti:
+  `flutter build apk --release --no-pub` berhasil (52,7 MB) dan `aapt dump permissions`
+  menampilkan `uses-permission: android.permission.INTERNET`. Tidak ada perubahan Dart;
+  data bisnis tetap SQLite lokal. Peta baru terlihat setelah R2/A4 masuk main.
 
 
 ### 14 Desember 2026 — Saya / A2

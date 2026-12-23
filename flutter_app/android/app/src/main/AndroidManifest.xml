@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Tile peta OpenStreetMap (form kos R2, detail kos A4) dan foto ilustrasi
+         fallback memerlukan internet di semua build, bukan hanya debug/profile.
+         Data bisnis tetap di SQLite lokal; tidak ada backend. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Koswata"
         android:name="${applicationName}"
