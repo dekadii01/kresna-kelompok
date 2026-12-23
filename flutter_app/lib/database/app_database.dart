@@ -10,6 +10,7 @@ import 'schema.dart';
 import 'seed_data.dart';
 import 'kamar_dao.dart';
 import 'kos_dao.dart';
+import 'penghuni_dao.dart';
 import 'user_dao.dart';
 
 /// Pembuka database SQLite tunggal dan registry DAO bersama (R1).
@@ -28,7 +29,8 @@ class AppDatabase {
   AppDatabase._(this.db)
     : users = UserDao(db, today: Clock.today),
       kos = KosDao(db),
-      kamar = KamarDao(db);
+      kamar = KamarDao(db),
+      penghuni = PenghuniDao(db);
 
   static const fileName = 'koswata.db';
 
@@ -51,6 +53,9 @@ class AppDatabase {
 
   /// Kamar dan aturan biaya (R3).
   final KamarDao kamar;
+
+  /// Penghuni, penautan akun dan check-out aktual (R4).
+  final PenghuniDao penghuni;
 
   /// Membuka (dan bila baru: membuat schema + seed) database.
   ///

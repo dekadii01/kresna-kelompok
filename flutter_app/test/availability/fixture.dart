@@ -36,6 +36,9 @@ CREATE TABLE sewa_lanjutan (
     CHECK (status IN ('menunggu', 'disetujui', 'ditolak', 'dibatalkan', 'selesai')),
   mulai TEXT NOT NULL,
   selesai TEXT,
+  alasan TEXT,
+  diputuskan_pada TEXT,
+  keluar_aktual TEXT,
   dibuat_pada TEXT NOT NULL
 )''';
 

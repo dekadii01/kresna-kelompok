@@ -182,3 +182,16 @@ Branch `codex/rezya/r3-kamar-biaya` (berantai R2). Rincian di [HANDOFF_R3.md](HA
 | `KamarDao.holdsOwned(actorId, kamarId)` | R3 rincian kamar | Jadwal R5 untuk `KetersediaanKamar`. |
 | `KosPicker`, `kosFilterOptions`, `ownerBack`, `KosUnavailable` | Halaman pemilik R2–R4, B3 | `lib/pages/pemilik/owner_common.dart`. |
 | `KamarListPage({kosId, asTab, initialStatus})`, `KamarFormPage({kosId, kamarId})` | B8 tautan Dashboard | Tab Kamar = `KamarListPage(asTab: true)`. |
+
+## R4 — Penghuni dan check-out aktual (23 Desember 2026)
+
+Branch `codex/rezya/r4-penghuni` (berantai R3). Rincian di [HANDOFF_R4.md](HANDOFF_R4.md).
+
+| API | Pemakai | Catatan |
+| --- | --- | --- |
+| `PenghuniDao.checkoutIn(txn, actorId, penghuniId, tanggalKeluar)` | B7 `confirmCheckout`, R4 UI | Tanpa transaksi bersarang. Validasi tanggal (≥ masuk, ≤ hari ini WITA), set `tanggal_keluar`, `sewa_lanjutan` keluar terbuka → `selesai` + `keluar_aktual`, perpanjangan menunggu → `dibatalkan`, lalu `checkoutHooks`. Gagal di mana pun = rollback. |
+| `PenghuniDao.checkoutHooks` (`CheckoutHook(txn, penghuni, tanggalKeluar)`) | B4 | Daftarkan penyelarasan tagihan (`JadwalTagihan.dihapusSaatCheckout`) sekali saat integrasi. |
+| `PenghuniDao.activeTenancy(userId)`, `tenancyDetail(userId) → TenancyDetail` | B8 Kos Saya, A6 Barang, A7 profil | Null bila akun bukan pencari atau belum terhubung. |
+| `PenghuniDao.listForOwner/getOwned/forKos`, `PenghuniDao.ownedIn(txn, ownerId, id)` | UI R4, B3 form pembayaran, B5 deposit | Scope pemilik; `Penghuni.harga` = harga berlaku. |
+| `PenghuniDao.create/update/delete`, `PenghuniInput`, `linkableSeekers` | UI R4 | Hunian manual = bulanan (tanpa `akhir_sewa`). Check-in reservasi tetap B2. |
+| `Penghuni.hasHistory/historyParts/hasFixedContract`, `TenancyDetail` | Semua | Model di `lib/models/penghuni.dart`. |

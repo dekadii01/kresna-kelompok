@@ -17,7 +17,7 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
 | R1 | Rezya | Database/schema/seed | Berjalan — menunggu merge R7 dan schema domain B1–B7/A5/A6 | `codex/rezya/r1-database-seed` (berantai R7, belum PR) | 23 Desember 2026: AppDatabase, schema inti, seed sekali, requireActor, model dasar; analyze bersih, 93 tes lulus, APK debug berhasil; lihat HANDOFF_R1.md. |
 | R2 | Rezya | Kelola kos | Berjalan — menunggu A4 (detail/MapPin), R6 (admin); tab Kamar kini R3 | `codex/rezya/r2-kelola-kos` (berantai R5 ← R1 ← R7, belum PR) | 23 Desember 2026: KosDao, adapter pencarian A3, Daftar/Form/Ringkasan/Hapus Kos; analyze bersih, 122 tes lulus; APK + review emulator; lihat HANDOFF_R2.md. |
 | R3 | Rezya | Kamar dan biaya | Berjalan — menunggu B1/B2 memakai penawaran, B8 Dashboard, merge rantai | `codex/rezya/r3-kamar-biaya` (berantai R2 ← R5 ← R1 ← R7, belum PR) | 23 Desember 2026: KamarDao, Daftar/Form/Rincian Kamar, tab Kamar; analyze bersih, 132 tes lulus; APK + review emulator; lihat HANDOFF_R3.md. |
-| R4 | Rezya | Penghuni dan checkout aktual | Belum dimulai | — | — |
+| R4 | Rezya | Penghuni dan checkout aktual | Berjalan — menunggu B2/B4/B7 memakai checkoutIn/hook, B8/A6 memakai tenancyDetail | `codex/rezya/r4-penghuni` (berantai R3 ← R2 ← R5 ← R1 ← R7, belum PR) | 23 Desember 2026: PenghuniDao + checkoutIn bersama, Daftar/Form Penghuni, tab Penghuni; analyze bersih, 146 tes lulus; APK + review emulator; lihat HANDOFF_R4.md. |
 | R5 | Rezya | Ketersediaan periode | Berjalan — menunggu B1/B6 masuk main, R2/R3 memasang | `codex/rezya/r5-ketersediaan` (berantai R1 ← R7, belum PR) | 23 Desember 2026: Availability, trigger, status/hitungan, penjelasan jadwal; analyze bersih, 111 tes lulus (18 R5); lihat HANDOFF_R5.md. |
 | R6 | Rezya | Admin dashboard/verifikasi/kos | Belum dimulai | — | — |
 | R7 | Rezya | Waktu/validator/exception bersama | Siap review | `codex/rezya/r7-validasi-waktu` (base main, belum PR) | 23 Desember 2026: Clock WITA, WitaCalendar, validator, exception; analyze bersih, 75 tes lulus (22 tes R7); lihat HANDOFF_R7.md. |
@@ -335,3 +335,48 @@ Status yang dipakai: **Belum dimulai**, **Berjalan**, **Berjalan — menunggu <I
   Cari menampilkan "5 kos · 10 kamar tersedia" termasuk Kos Uji Emulator.
 - Dependensi: B1/B6 memakai `KamarDao.offerIn` untuk snapshot; B8 Dashboard menjadi pintu
   Daftar Kos; label "Lihat Pengajuan Sewa" referensi pada kamar direservasi menunggu B1.
+
+### 23 Desember 2026 — Rezya / R4 (penghuni dan check-out aktual)
+
+- Branch `codex/rezya/r4-penghuni` **berantai R3 ← R2 ← R5 ← R1 ← R7** (`26b2bd6`), belum di main.
+- `models/penghuni.dart`: `Penghuni` (+ harga berlaku, hitungan riwayat pembayaran/
+  barang/tagihan/pengajuan/deposit, `hasHistory`, `historyParts`, `hasFixedContract`)
+  dan `TenancyDetail`.
+- `database/penghuni_dao.dart`: `PenghuniInput`; `PenghuniDao.listForOwner({kosId})`,
+  `getOwned`, `ownedIn`, `forKos` (B3), `create` (kamar kosong aktual + tidak direservasi,
+  snapshot `harga_sewa`/`deposit_wajib` dari `KamarDao.offerIn`, hunian bulanan tanpa
+  akhir kontrak), `update` (pindah kamar hanya ke kamar kosong di kos sama; hunian
+  berkontrak terkunci kamar/tanggal check-in; riwayat keluar hanya data pribadi;
+  pengajuan kelanjutan terbuka mengunci perubahan struktural), `checkout` +
+  **`checkoutIn(txn, actorId, id, tanggalKeluar)`** bersama (tanggal keluar aktual
+  divalidasi, pengajuan keluar terbuka → `selesai` + `keluar_aktual`, perpanjangan
+  menunggu → `dibatalkan`, lalu `checkoutHooks` domain lain di transaksi yang sama),
+  `delete` (ditolak bila ada riwayat), `linkableSeekers` (penautan akun pencari aktif
+  tanpa hunian aktif/reservasi), `activeTenancy`, `tenancyDetail`. Registry
+  `AppDatabase.instance.penghuni`. Tabel domain lain dibaca lewat `DbTables`.
+- UI `pages/pemilik/`: `PenghuniListPage` (pemilih kos, ringkasan aktif/keluar, cari,
+  filter Aktif/Sudah Keluar, kartu dengan harga/akhir kontrak/akun, Penghuni Keluar
+  via sheet tanggal, hapus terjaga dengan penjelasan riwayat) dan `PenghuniFormPage`
+  (data pribadi, tanggal masuk, kos, kamar kosong/saat ini, tautan akun). Tab Penghuni
+  pemilik terpasang di `main()`.
+- Validasi: `flutter analyze --no-pub --fatal-infos` **No issues found**;
+  `flutter test --no-pub` **146 tes lulus** (132 + 14 R4: daftar/harga/scope, tambah ke
+  kamar terisi ditolak + snapshot, validasi input & penautan akun, pindah kamar,
+  kontrak terkunci, riwayat keluar, check-out tanggal/kamar kosong/akun bisa ditaut ulang,
+  `checkoutIn` di transaksi pemanggil + hook + rollback, hapus dengan deposit,
+  relasi aktif; schema lengkap: check-out menutup pengajuan keluar/membatalkan
+  perpanjangan, pengajuan terbuka mengunci perubahan, kamar/akun reservasi ditolak;
+  widget: ringkasan, filter, check-out via sheet, validasi form). Fixture tes
+  `sewa_lanjutan` dilengkapi kolom kontrak `alasan/diputuskan_pada/keluar_aktual`.
+- `flutter build apk --debug --no-pub` berhasil. Review emulator Pixel_9_Pro Android 17,
+  screenshot [docs/bukti/r4](bukti/r4/): Daftar Penghuni Rani (5 aktif, 1 keluar);
+  tambah Nadia ke Kamar U1 Kos Uji Emulator dengan akun Nadia (pilihan akun tidak memuat
+  Alya/Gede yang sudah aktif, Yoga nonaktif, pemilik/admin) → 6 aktif; check-out Nadia
+  lewat sheet → Sudah Keluar 2 dengan tanggal keluar 23 Des 2026.
+- Catatan UI lintas modul: setelah sheet `SelectField` A2 ditutup, fokus kembali ke
+  kolom teks terakhir sehingga keyboard muncul lagi (perilaku pemulihan fokus Flutter).
+- Dependensi: B4 mendaftarkan `PenghuniDao.checkoutHooks` untuk
+  `JadwalTagihan.dihapusSaatCheckout`; B7 `confirmCheckout` memanggil `checkoutIn` di
+  transaksinya; B2 check-in membuat baris penghuni berkontrak sendiri; B8/A6 memakai
+  `activeTenancy/tenancyDetail`. Tombol "Lihat pengajuan sewa" dan "Perpanjangan &
+  pengajuan keluar" referensi menunggu halaman B1/B6–B7.
