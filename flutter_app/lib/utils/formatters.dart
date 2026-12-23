@@ -18,6 +18,12 @@ class Fmt {
     return date == null ? '-' : DateFormat('dd MMM yyyy', 'id_ID').format(date);
   }
 
+  /// Periode `YYYY-MM` menjadi mis. "Desember 2026".
+  static String month(String value) {
+    final date = DateTime.tryParse('$value-01');
+    return date == null ? value : DateFormat('MMMM yyyy', 'id_ID').format(date);
+  }
+
   static String initials(String name) {
     final parts = name
         .trim()

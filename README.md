@@ -78,7 +78,7 @@ Android application ID kelompok adalah `com.kresna.koswata`, sehingga instalasi 
 | --- | --- | --- | --- |
 | Anggota pertama / Saya | `dekadii01`; nama lengkap diisi oleh pemilik | A1–A8 | A2: fondasi UI/state bersama |
 | Rezya | Diisi Rezya memakai akun sendiri | R1–R7 | R7: waktu/validator, lalu R1: database/schema/seed |
-| Bima | Diisi Bima memakai akun sendiri | B1–B8 | Bagian mandiri B1: model/status/input reservasi dan kontrak transaksi |
+| Bima | `Bmntr77` (Bimantara Giri) | B1–B8 | Bagian mandiri B1: model/status/input reservasi dan kontrak transaksi |
 
 Branch fitur: `codex/<anggota>/<paket>-<ringkasan>`. Agent melakukan commit dan push otomatis setelah satu hasil yang terukur selesai dan validasi sesuai aturan lulus. Update `docs/PROGRES.md` pada commit yang sama; hash bisa dicatat sesudah tersedia tanpa membuat rangkaian commit hanya untuk memperbarui hash sendiri.
 
@@ -130,3 +130,32 @@ Branch `codex/saya/a3-beranda-pencarian` menyediakan UI Beranda/pencarian dan
 kontrak data untuk KosDao/Clock serta detail/favorit. [Handoff A3](docs/HANDOFF_A3.md)
 menjelaskan adapter dan periode yang diteruskan ke A4/Bima. Runtime penuh masih
 menunggu dependency kelompok; tidak ada fitur bisnis palsu atau merge main otomatis.
+
+## Progres A4
+
+Branch `codex/saya/a4-detail-peta-kontak` berantai A3 menyediakan Detail Kos,
+peta/kontak dan callback pilihan kamar/periode/biaya ke form B1. Baca
+[handoff A4](docs/HANDOFF_A4.md) untuk wiring detail publik R2/R5, ulasan A5,
+kalender, helper foto R2 dan batas validasi produksi. Dependency kelompok tetap
+harus dihubungkan sebelum alur produksi dianggap selesai.
+
+## Progres A5
+
+Branch `codex/saya/a5-favorit-ulasan` berantai A4 menyediakan DAO SQLite favorit/ulasan,
+UI favorit, editor dan komponen moderasi admin. Baca [handoff A5](docs/HANDOFF_A5.md)
+untuk DDL bersama, wiring SocialServices, query rating dan titik masuk R6.
+Produksi masih menunggu R1/R2/R7 dan pemasangan R6; tidak ada DB bisnis kedua.
+
+## Progres A6
+
+Branch `codex/saya/a6-barang-penghuni` menyediakan model/DDL/DAO SQLite barang
+dan daftar/form/detail sesuai referensi. Baca [handoff A6](docs/HANDOFF_A6.md)
+untuk wiring BarangDao/BarangScope dan tombol Barang Saya pada Kos Saya B8.
+Produksi menunggu R1/R4/R7 dan pemasangan B8; tidak ada database/hunian kedua.
+
+## Progres A8
+
+Branch `codex/saya/a8-admin-user` berantai A6 menyediakan operasi admin pada
+UserDao A1 serta UI daftar/filter/detail/aktif/nonaktif/hapus pada tab User A7.
+Baca [handoff A8](docs/HANDOFF_A8.md) untuk wiring adminUsers ke DB bersama dan aturan
+preservasi riwayat. Produksi menunggu R1/R4/schema bersama; tidak ada DB kedua.
